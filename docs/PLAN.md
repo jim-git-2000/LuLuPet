@@ -1,5 +1,7 @@
 # LuluPet Windows 桌面宠物开发计划
 
+> 历史计划：本文对应的基础阶段已经实施。当前功能、运行和发布方式以 `README.md`、当前代码及 `.github/workflows/build-windows.yml` 为准；本文只保留设计与阶段复盘价值。
+
 > 建议直接保存为 `docs/PLAN.md`。本文以**第一人称**编写，默认项目名为 **LuluPet**，目标产品为 **Windows 桌面宠物：水豚噜噜**。
 
 ## Executive Summary

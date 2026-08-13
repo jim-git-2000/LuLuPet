@@ -18,11 +18,11 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 
 ## 宠物操作逻辑
 
-- 左键单击宠物：播放 `Happy` 动作，并显示随机气泡文本。
+- 左键单击宠物：随机播放 `Happy` 或 `Surprised` 动作（资源缺失时自动回退），并显示随机气泡文本。
 - 左键双击宠物：播放 `Angry` 动作，并显示 `人，再敲打你哦！`。
 - 右键单击宠物：播放 `Eat` 动作，并显示 `开饭啦！`。
 - 左键拖拽宠物：窗口跟随鼠标移动，并播放 `Drag` 动作；向左拖动时宠物会镜像。
-- 自动状态：宠物会在 `Idle`、`Walk`、`Sleep` 之间切换。
+- 自动状态：宠物会在 `Idle`、`Sleep` 之间切换；开启散步模式后还会自动进入 `Walk`。
 - Walk 状态：进入 Walk 时随机一次行走方向，单次 Walk 不会中途拐弯；到达屏幕边界后回到 Idle，并显示 `（桌面巡逻中）`。
 - 快捷键：`I` 强制 Idle，`W` 强制 Walk，`S` 强制 Sleep。
 - 主窗口激活时按 `F`：在噜噜右侧打开提醒面板，再按 `F` 可关闭。
@@ -155,8 +155,9 @@ assets/
 tests/
   LuluPet.Core.Tests/
 docs/
-  PLAN.md
+  PLAN.md/PLAN2.md/PLAN3.md  已实施阶段的历史计划
   acceptance/       各阶段静态验收和发布检查记录
+  releases/         各版本发布说明
 ```
 
 核心数据流：
@@ -172,7 +173,7 @@ PetStateMachine
 
 交互动作不会进入核心状态机枚举，而是由 `MainWindow` 作为临时动作播放：
 
-- click -> `Happy`
+- click -> `Happy` / `Surprised`（随机选择并自动回退）
 - double click -> `Angry`
 - right click -> `Eat`
 - drag -> `Drag`
@@ -224,12 +225,14 @@ Ubuntu 本机如果缺少 `Microsoft.NET.Sdk.WindowsDesktop`，完整 WPF 构建
 
 GitHub Release 页面还会自动提供该 tag 对应的 Source code zip/tar.gz。
 
-发布 `v1.2.0`：
+准备新版本时，将下例中的版本号替换为尚未存在的新版本号：
 
 ```bash
-git tag v1.2.0
-git push origin v1.2.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
+
+远端已存在的标签不要重复创建或移动。当前 `v1.2.0` 标签指向功能提交 `9b4f2bc`；其后的 `915363f` 仅补充 README、发布说明和验收记录。
 
 回滚策略：
 

@@ -1,4 +1,6 @@
-# LuluPet v1.2.0 发布前检查清单
+# LuluPet v1.2.0 发布检查记录
+
+> 2026-08-13 知识收尾复核：远端 `v1.2.0` 标签已存在并指向功能提交 `9b4f2bc`；`main` 为 `915363f`，后一个提交只补充 README、本文件和 `docs/releases/v1.2.0.md`。因此标签源码包含 v1.2.0 功能，但不包含这两份 v1.2.0 发布文档。
 
 ## 版本目标
 
@@ -16,9 +18,9 @@
 | 项目 | 结果 |
 |---|---|
 | `git diff --check` | 通过 |
-| `git tag --list 'v1.2.0'` | 本地无已存在 tag |
-| Linux WPF build | 不适用，缺 `Microsoft.NET.Sdk.WindowsDesktop`，完整发布以 Windows CI 为准 |
-| NuGet restore / Core test | 当前沙箱网络受限，待 GitHub Actions 验证 |
+| 本地与远端 `v1.2.0` 标签 | 已验证，均指向 `9b4f2bc` |
+| Linux WPF build | 本轮未运行；完整发布以 Windows CI 为准 |
+| Core test | 2026-08-13 运行 `dotnet test tests/LuluPet.Core.Tests/LuluPet.Core.Tests.csproj --no-restore --configuration Release -m:1 /nodeReuse:false`，返回 `exit:0` |
 
 ## Windows CI 检查
 
@@ -28,9 +30,9 @@
 | `dotnet test --configuration Release --no-restore` | 待 GitHub Actions 验证 |
 | `dotnet publish ... -o publish/win-x64` | 待 GitHub Actions 验证 |
 | artifact zip 包含 `LuluPet.exe`、`Assets/`、`settings.json` | 待 GitHub Actions 验证 |
-| Release asset `LuluPet-win-x64-v1.2.0.zip` | tag 发布后验证 |
-| Release asset SHA256 | tag 发布后验证 |
-| GitHub Release 正文读取 `docs/releases/v1.2.0.md` | tag 发布后验证 |
+| Release asset `LuluPet-win-x64-v1.2.0.zip` | 待验证；匿名 GitHub API 无权访问，本机没有 `gh` |
+| Release asset SHA256 | 待验证；同上 |
+| GitHub Release 正文 | 待验证；标签不含 `docs/releases/v1.2.0.md`，若 tag workflow 已运行，应使用工作流内置的通用正文 |
 
 ## Windows 手动验收
 
@@ -47,14 +49,9 @@
 | 未打开剪切板面板时复制文本，再打开 `C` 面板能看到历史 | 待验收 |
 | 重启后 `interaction.walkMode` 设置按 `settings.json` 恢复 | 待验收 |
 
-## 发布命令
+## 标签状态
 
-```bash
-git tag v1.2.0
-git push origin v1.2.0
-```
-
-GitHub Actions 会创建：
+`v1.2.0` 已存在，不应重复创建或移动。该标签触发的工作流按配置应创建：
 
 - `LuluPet-win-x64-v1.2.0.zip`
 - `LuluPet-win-x64-v1.2.0.zip.sha256.txt`

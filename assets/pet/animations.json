@@ -1,0 +1,35 @@
+{
+  "fps": 24,
+  "canvas": [
+    512,
+    512
+  ],
+  "ground_anchor": [
+    256,
+    464
+  ],
+  "counts": {
+    "idle": 84,
+    "walk": 24,
+    "sleep": 72,
+    "happy": 48,
+    "eat": 60,
+    "drag": 48,
+    "angry": 48,
+    "surprised": 48
+  },
+  "source_sha256": {
+    "idle/lulu_idle_0001.png": "9f69fd6f4b6531149dafbd977a55133518819d1f449c282fdeae4dde43c2d0fa",
+    "idle/lulu_idle_0009.png": "e779c6984ba1ecabe84ced57fd61df9920fad9fe090f8554dace1fc9a4e2ab52",
+    "walk/lulu_walk_0004.png": "4abc78e30ff64544f0029a25fb6dae2bc57b2958133b555206ef4b001e96ff27",
+    "sleep/lulu_sleep_0001.png": "69110978a957243c864f5835df0cb93ee94c15b944509ee0e4285171d8bbfb50",
+    "happy/lulu_happy_0005.png": "ceb8d01fe21faec8738b81eb78c44a9bd0952590be5befee81fc1e0348c904f8",
+    "eat/lulu_eat_0001.png": "82b76b03ca08d5735a7312c1b355d4581a837fc6b4ba63c20eca65e05a2326c4",
+    "eat/lulu_eat_0005.png": "22e0b9201c1a5e37c801b91195116e525a4ce3c88be7723a9d74aee0e7c12c6d",
+    "eat/lulu_eat_0012.png": "4ab5bbb6728295ca9f9cbfd2b11b03f6916462a12849b82f31dd416eb77a25e1",
+    "drag/lulu_drag_0001.png": "cbcb65370814d0010e9204b3a0bb7ac76a07730ecb3b520eaf3233e666fb5cde",
+    "angry/lulu_angry_0001.png": "083b86ed3854c5cae300ff37618f84e181662fa0633d12221895fda5d5a711b4",
+    "surprised/lulu_surprised_0008.png": "43ba04589c8f52b4d3880e8f1a70bfa3f5e5d43a285fa41cbf75e109d2c8852c"
+  },
+  "notes": "统一关键帧造型；呼吸固定脚底；开心轻跳、拖拽摆动、惊讶抬身保留有意位移。"
+}

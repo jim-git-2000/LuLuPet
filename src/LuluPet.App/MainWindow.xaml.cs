@@ -523,14 +523,14 @@ public partial class MainWindow : System.Windows.Window
     {
         _animationPlayer.FrameChanged += (_, args) => SetPetFrame(args.FramePath);
 
-        LoadAction("Idle", "idle", fps: 8);
-        LoadAction("Walk", "walk", fps: 12);
-        LoadAction("Sleep", "sleep", fps: 8);
-        LoadAction("Happy", "happy", fps: 10);
-        LoadAction("Eat", "eat", fps: 10);
-        LoadAction("Drag", "drag", fps: 12);
-        LoadAction("Angry", "angry", fps: 10);
-        LoadAction("Surprised", "surprised", fps: 10);
+        LoadAction("Idle", "idle", fps: 24);
+        LoadAction("Walk", "walk", fps: 24);
+        LoadAction("Sleep", "sleep", fps: 24);
+        LoadAction("Happy", "happy", fps: 24);
+        LoadAction("Eat", "eat", fps: 24);
+        LoadAction("Drag", "drag", fps: 24);
+        LoadAction("Angry", "angry", fps: 24);
+        LoadAction("Surprised", "surprised", fps: 24);
 
         _lastAnimationTick = DateTimeOffset.UtcNow;
 
@@ -1970,7 +1970,14 @@ public partial class MainWindow : System.Windows.Window
             return false;
         }
 
-        if (_frameCache.TryGetValue(framePath, out var cachedImage) && cachedImage is not null)
+        var decodeWidth = Math.Clamp(
+            (int)Math.Ceiling(BasePetImageSize * _settings.Appearance.Scale * VisualTreeHelper.GetDpi(this).DpiScaleX),
+            1,
+            512);
+
+        if (_frameCache.TryGetValue(framePath, out var cachedImage)
+            && cachedImage is not null
+            && cachedImage.PixelWidth == decodeWidth)
         {
             image = cachedImage;
             return true;
@@ -1981,6 +1988,7 @@ public partial class MainWindow : System.Windows.Window
             image = new BitmapImage();
             image.BeginInit();
             image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = decodeWidth;
             image.UriSource = new Uri(framePath, UriKind.Absolute);
             image.EndInit();
             image.Freeze();

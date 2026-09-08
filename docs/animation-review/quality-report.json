@@ -1,0 +1,6822 @@
+{
+  "before": {
+    "actions": {
+      "idle": {
+        "count": 28,
+        "max_difference": 2.2301,
+        "median_difference": 1.007,
+        "loop_difference": 1.8268,
+        "green_pixels": 17537,
+        "frames": [
+          {
+            "frame": "lulu_idle_0001.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 598,
+            "difference_from_previous": 1.8268
+          },
+          {
+            "frame": "lulu_idle_0002.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 611,
+            "difference_from_previous": 1.3493
+          },
+          {
+            "frame": "lulu_idle_0003.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 628,
+            "difference_from_previous": 0.9789
+          },
+          {
+            "frame": "lulu_idle_0004.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 651,
+            "difference_from_previous": 0.7143
+          },
+          {
+            "frame": "lulu_idle_0005.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 606,
+            "difference_from_previous": 0.6161
+          },
+          {
+            "frame": "lulu_idle_0006.png",
+            "bounds": [
+              130,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 599,
+            "difference_from_previous": 1.24
+          },
+          {
+            "frame": "lulu_idle_0007.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 617,
+            "difference_from_previous": 1.007
+          },
+          {
+            "frame": "lulu_idle_0008.png",
+            "bounds": [
+              128,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 686,
+            "difference_from_previous": 1.3935
+          },
+          {
+            "frame": "lulu_idle_0009.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 684,
+            "difference_from_previous": 1.9154
+          },
+          {
+            "frame": "lulu_idle_0010.png",
+            "bounds": [
+              128,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 642,
+            "difference_from_previous": 1.8943
+          },
+          {
+            "frame": "lulu_idle_0011.png",
+            "bounds": [
+              128,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 679,
+            "difference_from_previous": 0.8548
+          },
+          {
+            "frame": "lulu_idle_0012.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 669,
+            "difference_from_previous": 1.0587
+          },
+          {
+            "frame": "lulu_idle_0013.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 637,
+            "difference_from_previous": 0.9291
+          },
+          {
+            "frame": "lulu_idle_0014.png",
+            "bounds": [
+              129,
+              54,
+              383,
+              464
+            ],
+            "green_pixels": 664,
+            "difference_from_previous": 0.8899
+          },
+          {
+            "frame": "lulu_idle_0015.png",
+            "bounds": [
+              127,
+              54,
+              385,
+              464
+            ],
+            "green_pixels": 611,
+            "difference_from_previous": 1.5616
+          },
+          {
+            "frame": "lulu_idle_0016.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 596,
+            "difference_from_previous": 0.9755
+          },
+          {
+            "frame": "lulu_idle_0017.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 568,
+            "difference_from_previous": 0.734
+          },
+          {
+            "frame": "lulu_idle_0018.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 631,
+            "difference_from_previous": 0.6644
+          },
+          {
+            "frame": "lulu_idle_0019.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 575,
+            "difference_from_previous": 0.6342
+          },
+          {
+            "frame": "lulu_idle_0020.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 655,
+            "difference_from_previous": 0.9522
+          },
+          {
+            "frame": "lulu_idle_0021.png",
+            "bounds": [
+              127,
+              54,
+              385,
+              464
+            ],
+            "green_pixels": 645,
+            "difference_from_previous": 1.1857
+          },
+          {
+            "frame": "lulu_idle_0022.png",
+            "bounds": [
+              127,
+              54,
+              385,
+              464
+            ],
+            "green_pixels": 666,
+            "difference_from_previous": 1.0037
+          },
+          {
+            "frame": "lulu_idle_0023.png",
+            "bounds": [
+              127,
+              54,
+              385,
+              464
+            ],
+            "green_pixels": 628,
+            "difference_from_previous": 2.2301
+          },
+          {
+            "frame": "lulu_idle_0024.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 597,
+            "difference_from_previous": 2.1431
+          },
+          {
+            "frame": "lulu_idle_0025.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 570,
+            "difference_from_previous": 0.616
+          },
+          {
+            "frame": "lulu_idle_0026.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 607,
+            "difference_from_previous": 0.575
+          },
+          {
+            "frame": "lulu_idle_0027.png",
+            "bounds": [
+              128,
+              54,
+              385,
+              464
+            ],
+            "green_pixels": 573,
+            "difference_from_previous": 1.3883
+          },
+          {
+            "frame": "lulu_idle_0028.png",
+            "bounds": [
+              127,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 644,
+            "difference_from_previous": 1.2764
+          }
+        ]
+      },
+      "walk": {
+        "count": 6,
+        "max_difference": 5.7751,
+        "median_difference": 2.9709,
+        "loop_difference": 1.6099,
+        "green_pixels": 3203,
+        "frames": [
+          {
+            "frame": "lulu_walk_0001.png",
+            "bounds": [
+              118,
+              60,
+              394,
+              478
+            ],
+            "green_pixels": 542,
+            "difference_from_previous": 1.6099
+          },
+          {
+            "frame": "lulu_walk_0002.png",
+            "bounds": [
+              117,
+              58,
+              395,
+              478
+            ],
+            "green_pixels": 467,
+            "difference_from_previous": 1.0687
+          },
+          {
+            "frame": "lulu_walk_0003.png",
+            "bounds": [
+              122,
+              60,
+              390,
+              478
+            ],
+            "green_pixels": 520,
+            "difference_from_previous": 3.9825
+          },
+          {
+            "frame": "lulu_walk_0004.png",
+            "bounds": [
+              121,
+              60,
+              391,
+              478
+            ],
+            "green_pixels": 574,
+            "difference_from_previous": 1.8134
+          },
+          {
+            "frame": "lulu_walk_0005.png",
+            "bounds": [
+              120,
+              65,
+              391,
+              478
+            ],
+            "green_pixels": 580,
+            "difference_from_previous": 2.9709
+          },
+          {
+            "frame": "lulu_walk_0006.png",
+            "bounds": [
+              121,
+              58,
+              391,
+              478
+            ],
+            "green_pixels": 520,
+            "difference_from_previous": 5.7751
+          }
+        ]
+      },
+      "sleep": {
+        "count": 24,
+        "max_difference": 2.9971,
+        "median_difference": 1.5266,
+        "loop_difference": 1.7157,
+        "green_pixels": 18354,
+        "frames": [
+          {
+            "frame": "lulu_sleep_0001.png",
+            "bounds": [
+              44,
+              209,
+              469,
+              478
+            ],
+            "green_pixels": 757,
+            "difference_from_previous": 1.7157
+          },
+          {
+            "frame": "lulu_sleep_0002.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 737,
+            "difference_from_previous": 1.4358
+          },
+          {
+            "frame": "lulu_sleep_0003.png",
+            "bounds": [
+              42,
+              212,
+              470,
+              478
+            ],
+            "green_pixels": 706,
+            "difference_from_previous": 1.2087
+          },
+          {
+            "frame": "lulu_sleep_0004.png",
+            "bounds": [
+              41,
+              209,
+              471,
+              478
+            ],
+            "green_pixels": 751,
+            "difference_from_previous": 1.1425
+          },
+          {
+            "frame": "lulu_sleep_0005.png",
+            "bounds": [
+              42,
+              204,
+              470,
+              478
+            ],
+            "green_pixels": 827,
+            "difference_from_previous": 2.3557
+          },
+          {
+            "frame": "lulu_sleep_0006.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 697,
+            "difference_from_previous": 2.0918
+          },
+          {
+            "frame": "lulu_sleep_0007.png",
+            "bounds": [
+              42,
+              214,
+              470,
+              478
+            ],
+            "green_pixels": 653,
+            "difference_from_previous": 2.152
+          },
+          {
+            "frame": "lulu_sleep_0008.png",
+            "bounds": [
+              42,
+              212,
+              470,
+              478
+            ],
+            "green_pixels": 824,
+            "difference_from_previous": 1.1386
+          },
+          {
+            "frame": "lulu_sleep_0009.png",
+            "bounds": [
+              44,
+              209,
+              469,
+              478
+            ],
+            "green_pixels": 822,
+            "difference_from_previous": 2.3291
+          },
+          {
+            "frame": "lulu_sleep_0010.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 743,
+            "difference_from_previous": 1.5539
+          },
+          {
+            "frame": "lulu_sleep_0011.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 692,
+            "difference_from_previous": 1.0805
+          },
+          {
+            "frame": "lulu_sleep_0012.png",
+            "bounds": [
+              41,
+              209,
+              471,
+              478
+            ],
+            "green_pixels": 761,
+            "difference_from_previous": 1.2023
+          },
+          {
+            "frame": "lulu_sleep_0013.png",
+            "bounds": [
+              42,
+              207,
+              470,
+              478
+            ],
+            "green_pixels": 824,
+            "difference_from_previous": 1.3208
+          },
+          {
+            "frame": "lulu_sleep_0014.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 722,
+            "difference_from_previous": 1.5233
+          },
+          {
+            "frame": "lulu_sleep_0015.png",
+            "bounds": [
+              42,
+              214,
+              470,
+              478
+            ],
+            "green_pixels": 626,
+            "difference_from_previous": 1.8393
+          },
+          {
+            "frame": "lulu_sleep_0016.png",
+            "bounds": [
+              42,
+              212,
+              470,
+              478
+            ],
+            "green_pixels": 796,
+            "difference_from_previous": 1.2435
+          },
+          {
+            "frame": "lulu_sleep_0017.png",
+            "bounds": [
+              42,
+              207,
+              470,
+              478
+            ],
+            "green_pixels": 843,
+            "difference_from_previous": 2.9971
+          },
+          {
+            "frame": "lulu_sleep_0018.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 866,
+            "difference_from_previous": 2.1113
+          },
+          {
+            "frame": "lulu_sleep_0019.png",
+            "bounds": [
+              42,
+              212,
+              470,
+              478
+            ],
+            "green_pixels": 695,
+            "difference_from_previous": 1.0635
+          },
+          {
+            "frame": "lulu_sleep_0020.png",
+            "bounds": [
+              41,
+              209,
+              471,
+              478
+            ],
+            "green_pixels": 788,
+            "difference_from_previous": 1.2577
+          },
+          {
+            "frame": "lulu_sleep_0021.png",
+            "bounds": [
+              42,
+              208,
+              470,
+              478
+            ],
+            "green_pixels": 782,
+            "difference_from_previous": 1.2476
+          },
+          {
+            "frame": "lulu_sleep_0022.png",
+            "bounds": [
+              42,
+              209,
+              470,
+              478
+            ],
+            "green_pixels": 742,
+            "difference_from_previous": 1.5266
+          },
+          {
+            "frame": "lulu_sleep_0023.png",
+            "bounds": [
+              42,
+              212,
+              470,
+              478
+            ],
+            "green_pixels": 707,
+            "difference_from_previous": 1.6846
+          },
+          {
+            "frame": "lulu_sleep_0024.png",
+            "bounds": [
+              42,
+              207,
+              470,
+              478
+            ],
+            "green_pixels": 993,
+            "difference_from_previous": 2.284
+          }
+        ]
+      },
+      "happy": {
+        "count": 20,
+        "max_difference": 9.4662,
+        "median_difference": 1.7402,
+        "loop_difference": 1.7402,
+        "green_pixels": 9474,
+        "frames": [
+          {
+            "frame": "lulu_happy_0001.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 433,
+            "difference_from_previous": 1.7402
+          },
+          {
+            "frame": "lulu_happy_0002.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 414,
+            "difference_from_previous": 1.7977
+          },
+          {
+            "frame": "lulu_happy_0003.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 409,
+            "difference_from_previous": 2.013
+          },
+          {
+            "frame": "lulu_happy_0004.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 526,
+            "difference_from_previous": 1.2683
+          },
+          {
+            "frame": "lulu_happy_0005.png",
+            "bounds": [
+              87,
+              72,
+              425,
+              478
+            ],
+            "green_pixels": 529,
+            "difference_from_previous": 7.6795
+          },
+          {
+            "frame": "lulu_happy_0006.png",
+            "bounds": [
+              84,
+              74,
+              428,
+              478
+            ],
+            "green_pixels": 512,
+            "difference_from_previous": 1.5348
+          },
+          {
+            "frame": "lulu_happy_0007.png",
+            "bounds": [
+              80,
+              68,
+              432,
+              478
+            ],
+            "green_pixels": 514,
+            "difference_from_previous": 4.7346
+          },
+          {
+            "frame": "lulu_happy_0008.png",
+            "bounds": [
+              89,
+              66,
+              423,
+              478
+            ],
+            "green_pixels": 499,
+            "difference_from_previous": 3.8221
+          },
+          {
+            "frame": "lulu_happy_0009.png",
+            "bounds": [
+              89,
+              64,
+              423,
+              478
+            ],
+            "green_pixels": 477,
+            "difference_from_previous": 1.9535
+          },
+          {
+            "frame": "lulu_happy_0010.png",
+            "bounds": [
+              81,
+              74,
+              431,
+              478
+            ],
+            "green_pixels": 497,
+            "difference_from_previous": 5.3915
+          },
+          {
+            "frame": "lulu_happy_0011.png",
+            "bounds": [
+              79,
+              77,
+              433,
+              478
+            ],
+            "green_pixels": 593,
+            "difference_from_previous": 6.2113
+          },
+          {
+            "frame": "lulu_happy_0012.png",
+            "bounds": [
+              85,
+              78,
+              427,
+              478
+            ],
+            "green_pixels": 516,
+            "difference_from_previous": 1.6098
+          },
+          {
+            "frame": "lulu_happy_0013.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 417,
+            "difference_from_previous": 9.4662
+          },
+          {
+            "frame": "lulu_happy_0014.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 460,
+            "difference_from_previous": 1.0519
+          },
+          {
+            "frame": "lulu_happy_0015.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 431,
+            "difference_from_previous": 1.0269
+          },
+          {
+            "frame": "lulu_happy_0016.png",
+            "bounds": [
+              124,
+              56,
+              387,
+              478
+            ],
+            "green_pixels": 441,
+            "difference_from_previous": 0.874
+          },
+          {
+            "frame": "lulu_happy_0017.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 457,
+            "difference_from_previous": 1.0143
+          },
+          {
+            "frame": "lulu_happy_0018.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 436,
+            "difference_from_previous": 1.7092
+          },
+          {
+            "frame": "lulu_happy_0019.png",
+            "bounds": [
+              124,
+              57,
+              387,
+              478
+            ],
+            "green_pixels": 509,
+            "difference_from_previous": 1.2213
+          },
+          {
+            "frame": "lulu_happy_0020.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 404,
+            "difference_from_previous": 0.9657
+          }
+        ]
+      },
+      "eat": {
+        "count": 24,
+        "max_difference": 3.2106,
+        "median_difference": 1.4884,
+        "loop_difference": 3.2106,
+        "green_pixels": 10147,
+        "frames": [
+          {
+            "frame": "lulu_eat_0001.png",
+            "bounds": [
+              124,
+              56,
+              387,
+              478
+            ],
+            "green_pixels": 360,
+            "difference_from_previous": 3.2106
+          },
+          {
+            "frame": "lulu_eat_0002.png",
+            "bounds": [
+              124,
+              56,
+              389,
+              478
+            ],
+            "green_pixels": 456,
+            "difference_from_previous": 1.2132
+          },
+          {
+            "frame": "lulu_eat_0003.png",
+            "bounds": [
+              124,
+              56,
+              387,
+              478
+            ],
+            "green_pixels": 447,
+            "difference_from_previous": 1.1098
+          },
+          {
+            "frame": "lulu_eat_0004.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 441,
+            "difference_from_previous": 1.7242
+          },
+          {
+            "frame": "lulu_eat_0005.png",
+            "bounds": [
+              126,
+              57,
+              385,
+              478
+            ],
+            "green_pixels": 405,
+            "difference_from_previous": 1.4469
+          },
+          {
+            "frame": "lulu_eat_0006.png",
+            "bounds": [
+              126,
+              56,
+              387,
+              478
+            ],
+            "green_pixels": 427,
+            "difference_from_previous": 1.381
+          },
+          {
+            "frame": "lulu_eat_0007.png",
+            "bounds": [
+              127,
+              56,
+              385,
+              478
+            ],
+            "green_pixels": 436,
+            "difference_from_previous": 1.9821
+          },
+          {
+            "frame": "lulu_eat_0008.png",
+            "bounds": [
+              126,
+              57,
+              385,
+              478
+            ],
+            "green_pixels": 445,
+            "difference_from_previous": 1.2376
+          },
+          {
+            "frame": "lulu_eat_0009.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 392,
+            "difference_from_previous": 2.3085
+          },
+          {
+            "frame": "lulu_eat_0010.png",
+            "bounds": [
+              126,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 385,
+            "difference_from_previous": 1.6285
+          },
+          {
+            "frame": "lulu_eat_0011.png",
+            "bounds": [
+              126,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 431,
+            "difference_from_previous": 1.4884
+          },
+          {
+            "frame": "lulu_eat_0012.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 419,
+            "difference_from_previous": 2.1363
+          },
+          {
+            "frame": "lulu_eat_0013.png",
+            "bounds": [
+              128,
+              60,
+              385,
+              478
+            ],
+            "green_pixels": 358,
+            "difference_from_previous": 2.6285
+          },
+          {
+            "frame": "lulu_eat_0014.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 401,
+            "difference_from_previous": 1.5381
+          },
+          {
+            "frame": "lulu_eat_0015.png",
+            "bounds": [
+              126,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 461,
+            "difference_from_previous": 1.6819
+          },
+          {
+            "frame": "lulu_eat_0016.png",
+            "bounds": [
+              126,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 410,
+            "difference_from_previous": 1.1971
+          },
+          {
+            "frame": "lulu_eat_0017.png",
+            "bounds": [
+              126,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 457,
+            "difference_from_previous": 2.5256
+          },
+          {
+            "frame": "lulu_eat_0018.png",
+            "bounds": [
+              126,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 427,
+            "difference_from_previous": 0.9687
+          },
+          {
+            "frame": "lulu_eat_0019.png",
+            "bounds": [
+              126,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 475,
+            "difference_from_previous": 1.1058
+          },
+          {
+            "frame": "lulu_eat_0020.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 435,
+            "difference_from_previous": 1.9329
+          },
+          {
+            "frame": "lulu_eat_0021.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 369,
+            "difference_from_previous": 0.9655
+          },
+          {
+            "frame": "lulu_eat_0022.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 485,
+            "difference_from_previous": 1.0661
+          },
+          {
+            "frame": "lulu_eat_0023.png",
+            "bounds": [
+              128,
+              58,
+              385,
+              478
+            ],
+            "green_pixels": 420,
+            "difference_from_previous": 1.3147
+          },
+          {
+            "frame": "lulu_eat_0024.png",
+            "bounds": [
+              128,
+              59,
+              385,
+              478
+            ],
+            "green_pixels": 405,
+            "difference_from_previous": 1.0851
+          }
+        ]
+      },
+      "drag": {
+        "count": 24,
+        "max_difference": 3.3509,
+        "median_difference": 1.7655,
+        "loop_difference": 2.9618,
+        "green_pixels": 11641,
+        "frames": [
+          {
+            "frame": "lulu_drag_0001.png",
+            "bounds": [
+              113,
+              52,
+              399,
+              478
+            ],
+            "green_pixels": 481,
+            "difference_from_previous": 2.9618
+          },
+          {
+            "frame": "lulu_drag_0002.png",
+            "bounds": [
+              111,
+              52,
+              401,
+              478
+            ],
+            "green_pixels": 466,
+            "difference_from_previous": 1.8329
+          },
+          {
+            "frame": "lulu_drag_0003.png",
+            "bounds": [
+              109,
+              56,
+              403,
+              478
+            ],
+            "green_pixels": 489,
+            "difference_from_previous": 2.8979
+          },
+          {
+            "frame": "lulu_drag_0004.png",
+            "bounds": [
+              106,
+              58,
+              405,
+              478
+            ],
+            "green_pixels": 434,
+            "difference_from_previous": 3.023
+          },
+          {
+            "frame": "lulu_drag_0005.png",
+            "bounds": [
+              108,
+              58,
+              403,
+              478
+            ],
+            "green_pixels": 524,
+            "difference_from_previous": 2.0618
+          },
+          {
+            "frame": "lulu_drag_0006.png",
+            "bounds": [
+              109,
+              60,
+              403,
+              478
+            ],
+            "green_pixels": 424,
+            "difference_from_previous": 2.222
+          },
+          {
+            "frame": "lulu_drag_0007.png",
+            "bounds": [
+              110,
+              60,
+              402,
+              478
+            ],
+            "green_pixels": 438,
+            "difference_from_previous": 1.7655
+          },
+          {
+            "frame": "lulu_drag_0008.png",
+            "bounds": [
+              114,
+              60,
+              398,
+              478
+            ],
+            "green_pixels": 396,
+            "difference_from_previous": 3.3509
+          },
+          {
+            "frame": "lulu_drag_0009.png",
+            "bounds": [
+              110,
+              58,
+              402,
+              478
+            ],
+            "green_pixels": 549,
+            "difference_from_previous": 2.9368
+          },
+          {
+            "frame": "lulu_drag_0010.png",
+            "bounds": [
+              109,
+              58,
+              403,
+              478
+            ],
+            "green_pixels": 545,
+            "difference_from_previous": 1.5935
+          },
+          {
+            "frame": "lulu_drag_0011.png",
+            "bounds": [
+              110,
+              58,
+              402,
+              478
+            ],
+            "green_pixels": 526,
+            "difference_from_previous": 1.4545
+          },
+          {
+            "frame": "lulu_drag_0012.png",
+            "bounds": [
+              111,
+              58,
+              401,
+              478
+            ],
+            "green_pixels": 509,
+            "difference_from_previous": 1.591
+          },
+          {
+            "frame": "lulu_drag_0013.png",
+            "bounds": [
+              114,
+              58,
+              398,
+              478
+            ],
+            "green_pixels": 537,
+            "difference_from_previous": 2.8796
+          },
+          {
+            "frame": "lulu_drag_0014.png",
+            "bounds": [
+              114,
+              58,
+              398,
+              478
+            ],
+            "green_pixels": 428,
+            "difference_from_previous": 1.7429
+          },
+          {
+            "frame": "lulu_drag_0015.png",
+            "bounds": [
+              112,
+              58,
+              400,
+              478
+            ],
+            "green_pixels": 556,
+            "difference_from_previous": 2.0686
+          },
+          {
+            "frame": "lulu_drag_0016.png",
+            "bounds": [
+              114,
+              58,
+              398,
+              478
+            ],
+            "green_pixels": 453,
+            "difference_from_previous": 1.5971
+          },
+          {
+            "frame": "lulu_drag_0017.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              478
+            ],
+            "green_pixels": 498,
+            "difference_from_previous": 3.34
+          },
+          {
+            "frame": "lulu_drag_0018.png",
+            "bounds": [
+              114,
+              54,
+              398,
+              478
+            ],
+            "green_pixels": 446,
+            "difference_from_previous": 1.2009
+          },
+          {
+            "frame": "lulu_drag_0019.png",
+            "bounds": [
+              114,
+              54,
+              397,
+              478
+            ],
+            "green_pixels": 516,
+            "difference_from_previous": 1.1906
+          },
+          {
+            "frame": "lulu_drag_0020.png",
+            "bounds": [
+              114,
+              55,
+              398,
+              478
+            ],
+            "green_pixels": 523,
+            "difference_from_previous": 1.14
+          },
+          {
+            "frame": "lulu_drag_0021.png",
+            "bounds": [
+              114,
+              54,
+              398,
+              478
+            ],
+            "green_pixels": 507,
+            "difference_from_previous": 1.1939
+          },
+          {
+            "frame": "lulu_drag_0022.png",
+            "bounds": [
+              114,
+              55,
+              398,
+              478
+            ],
+            "green_pixels": 456,
+            "difference_from_previous": 1.7552
+          },
+          {
+            "frame": "lulu_drag_0023.png",
+            "bounds": [
+              113,
+              56,
+              400,
+              478
+            ],
+            "green_pixels": 501,
+            "difference_from_previous": 1.4081
+          },
+          {
+            "frame": "lulu_drag_0024.png",
+            "bounds": [
+              114,
+              56,
+              398,
+              478
+            ],
+            "green_pixels": 439,
+            "difference_from_previous": 1.4321
+          }
+        ]
+      },
+      "angry": {
+        "count": 24,
+        "max_difference": 6.8487,
+        "median_difference": 2.923,
+        "loop_difference": 2.114,
+        "green_pixels": 14614,
+        "frames": [
+          {
+            "frame": "lulu_angry_0001.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 592,
+            "difference_from_previous": 2.114
+          },
+          {
+            "frame": "lulu_angry_0002.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 527,
+            "difference_from_previous": 2.496
+          },
+          {
+            "frame": "lulu_angry_0003.png",
+            "bounds": [
+              114,
+              54,
+              399,
+              464
+            ],
+            "green_pixels": 645,
+            "difference_from_previous": 3.8456
+          },
+          {
+            "frame": "lulu_angry_0004.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 593,
+            "difference_from_previous": 3.6473
+          },
+          {
+            "frame": "lulu_angry_0005.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 567,
+            "difference_from_previous": 2.4189
+          },
+          {
+            "frame": "lulu_angry_0006.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 612,
+            "difference_from_previous": 3.9223
+          },
+          {
+            "frame": "lulu_angry_0007.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 536,
+            "difference_from_previous": 2.923
+          },
+          {
+            "frame": "lulu_angry_0008.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 591,
+            "difference_from_previous": 6.8487
+          },
+          {
+            "frame": "lulu_angry_0009.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 650,
+            "difference_from_previous": 4.2128
+          },
+          {
+            "frame": "lulu_angry_0010.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 616,
+            "difference_from_previous": 5.1089
+          },
+          {
+            "frame": "lulu_angry_0011.png",
+            "bounds": [
+              116,
+              55,
+              395,
+              464
+            ],
+            "green_pixels": 594,
+            "difference_from_previous": 6.357
+          },
+          {
+            "frame": "lulu_angry_0012.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 602,
+            "difference_from_previous": 6.1728
+          },
+          {
+            "frame": "lulu_angry_0013.png",
+            "bounds": [
+              118,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 586,
+            "difference_from_previous": 2.8669
+          },
+          {
+            "frame": "lulu_angry_0014.png",
+            "bounds": [
+              120,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 527,
+            "difference_from_previous": 2.4916
+          },
+          {
+            "frame": "lulu_angry_0015.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 605,
+            "difference_from_previous": 3.6155
+          },
+          {
+            "frame": "lulu_angry_0016.png",
+            "bounds": [
+              120,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 655,
+            "difference_from_previous": 2.7611
+          },
+          {
+            "frame": "lulu_angry_0017.png",
+            "bounds": [
+              120,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 578,
+            "difference_from_previous": 4.0587
+          },
+          {
+            "frame": "lulu_angry_0018.png",
+            "bounds": [
+              118,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 655,
+            "difference_from_previous": 3.0801
+          },
+          {
+            "frame": "lulu_angry_0019.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 641,
+            "difference_from_previous": 1.7569
+          },
+          {
+            "frame": "lulu_angry_0020.png",
+            "bounds": [
+              118,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 591,
+            "difference_from_previous": 1.7069
+          },
+          {
+            "frame": "lulu_angry_0021.png",
+            "bounds": [
+              118,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 698,
+            "difference_from_previous": 1.0514
+          },
+          {
+            "frame": "lulu_angry_0022.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 699,
+            "difference_from_previous": 1.5007
+          },
+          {
+            "frame": "lulu_angry_0023.png",
+            "bounds": [
+              117,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 593,
+            "difference_from_previous": 1.61
+          },
+          {
+            "frame": "lulu_angry_0024.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 661,
+            "difference_from_previous": 1.1789
+          }
+        ]
+      },
+      "surprised": {
+        "count": 24,
+        "max_difference": 4.298,
+        "median_difference": 1.6237,
+        "loop_difference": 1.4839,
+        "green_pixels": 11459,
+        "frames": [
+          {
+            "frame": "lulu_surprised_0001.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 446,
+            "difference_from_previous": 1.4839
+          },
+          {
+            "frame": "lulu_surprised_0002.png",
+            "bounds": [
+              127,
+              59,
+              387,
+              478
+            ],
+            "green_pixels": 467,
+            "difference_from_previous": 1.6074
+          },
+          {
+            "frame": "lulu_surprised_0003.png",
+            "bounds": [
+              124,
+              60,
+              387,
+              478
+            ],
+            "green_pixels": 466,
+            "difference_from_previous": 1.3543
+          },
+          {
+            "frame": "lulu_surprised_0004.png",
+            "bounds": [
+              126,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 435,
+            "difference_from_previous": 1.6734
+          },
+          {
+            "frame": "lulu_surprised_0005.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 458,
+            "difference_from_previous": 1.2625
+          },
+          {
+            "frame": "lulu_surprised_0006.png",
+            "bounds": [
+              116,
+              60,
+              395,
+              478
+            ],
+            "green_pixels": 493,
+            "difference_from_previous": 2.7485
+          },
+          {
+            "frame": "lulu_surprised_0007.png",
+            "bounds": [
+              114,
+              58,
+              399,
+              478
+            ],
+            "green_pixels": 578,
+            "difference_from_previous": 1.8755
+          },
+          {
+            "frame": "lulu_surprised_0008.png",
+            "bounds": [
+              112,
+              60,
+              399,
+              478
+            ],
+            "green_pixels": 503,
+            "difference_from_previous": 1.7157
+          },
+          {
+            "frame": "lulu_surprised_0009.png",
+            "bounds": [
+              120,
+              58,
+              393,
+              478
+            ],
+            "green_pixels": 439,
+            "difference_from_previous": 3.3636
+          },
+          {
+            "frame": "lulu_surprised_0010.png",
+            "bounds": [
+              114,
+              58,
+              397,
+              478
+            ],
+            "green_pixels": 542,
+            "difference_from_previous": 4.2133
+          },
+          {
+            "frame": "lulu_surprised_0011.png",
+            "bounds": [
+              118,
+              58,
+              393,
+              478
+            ],
+            "green_pixels": 415,
+            "difference_from_previous": 1.7107
+          },
+          {
+            "frame": "lulu_surprised_0012.png",
+            "bounds": [
+              118,
+              56,
+              393,
+              478
+            ],
+            "green_pixels": 468,
+            "difference_from_previous": 1.6237
+          },
+          {
+            "frame": "lulu_surprised_0013.png",
+            "bounds": [
+              116,
+              58,
+              395,
+              478
+            ],
+            "green_pixels": 481,
+            "difference_from_previous": 2.1999
+          },
+          {
+            "frame": "lulu_surprised_0014.png",
+            "bounds": [
+              112,
+              58,
+              401,
+              478
+            ],
+            "green_pixels": 477,
+            "difference_from_previous": 1.8598
+          },
+          {
+            "frame": "lulu_surprised_0015.png",
+            "bounds": [
+              112,
+              58,
+              399,
+              478
+            ],
+            "green_pixels": 589,
+            "difference_from_previous": 2.4332
+          },
+          {
+            "frame": "lulu_surprised_0016.png",
+            "bounds": [
+              112,
+              58,
+              399,
+              478
+            ],
+            "green_pixels": 446,
+            "difference_from_previous": 1.5428
+          },
+          {
+            "frame": "lulu_surprised_0017.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 444,
+            "difference_from_previous": 4.298
+          },
+          {
+            "frame": "lulu_surprised_0018.png",
+            "bounds": [
+              124,
+              58,
+              389,
+              478
+            ],
+            "green_pixels": 520,
+            "difference_from_previous": 1.6021
+          },
+          {
+            "frame": "lulu_surprised_0019.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 447,
+            "difference_from_previous": 1.2495
+          },
+          {
+            "frame": "lulu_surprised_0020.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 513,
+            "difference_from_previous": 0.9682
+          },
+          {
+            "frame": "lulu_surprised_0021.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 439,
+            "difference_from_previous": 1.3413
+          },
+          {
+            "frame": "lulu_surprised_0022.png",
+            "bounds": [
+              124,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 409,
+            "difference_from_previous": 1.5737
+          },
+          {
+            "frame": "lulu_surprised_0023.png",
+            "bounds": [
+              126,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 500,
+            "difference_from_previous": 1.1067
+          },
+          {
+            "frame": "lulu_surprised_0024.png",
+            "bounds": [
+              126,
+              58,
+              387,
+              478
+            ],
+            "green_pixels": 484,
+            "difference_from_previous": 1.1985
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  "after": {
+    "actions": {
+      "idle": {
+        "count": 84,
+        "max_difference": 0.4459,
+        "median_difference": 0.0413,
+        "loop_difference": 0.1712,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_idle_0001.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1712
+          },
+          {
+            "frame": "lulu_idle_0002.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1453
+          },
+          {
+            "frame": "lulu_idle_0003.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.054
+          },
+          {
+            "frame": "lulu_idle_0004.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0466
+          },
+          {
+            "frame": "lulu_idle_0005.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0402
+          },
+          {
+            "frame": "lulu_idle_0006.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0342
+          },
+          {
+            "frame": "lulu_idle_0007.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0426
+          },
+          {
+            "frame": "lulu_idle_0008.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0345
+          },
+          {
+            "frame": "lulu_idle_0009.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0364
+          },
+          {
+            "frame": "lulu_idle_0010.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0393
+          },
+          {
+            "frame": "lulu_idle_0011.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0431
+          },
+          {
+            "frame": "lulu_idle_0012.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0415
+          },
+          {
+            "frame": "lulu_idle_0013.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1624
+          },
+          {
+            "frame": "lulu_idle_0014.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.037
+          },
+          {
+            "frame": "lulu_idle_0015.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0328
+          },
+          {
+            "frame": "lulu_idle_0016.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0289
+          },
+          {
+            "frame": "lulu_idle_0017.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0231
+          },
+          {
+            "frame": "lulu_idle_0018.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0195
+          },
+          {
+            "frame": "lulu_idle_0019.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0143
+          },
+          {
+            "frame": "lulu_idle_0020.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0108
+          },
+          {
+            "frame": "lulu_idle_0021.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0066
+          },
+          {
+            "frame": "lulu_idle_0022.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0334
+          },
+          {
+            "frame": "lulu_idle_0023.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.305
+          },
+          {
+            "frame": "lulu_idle_0024.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4435
+          },
+          {
+            "frame": "lulu_idle_0025.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2943
+          },
+          {
+            "frame": "lulu_idle_0026.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0617
+          },
+          {
+            "frame": "lulu_idle_0027.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3687
+          },
+          {
+            "frame": "lulu_idle_0028.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4459
+          },
+          {
+            "frame": "lulu_idle_0029.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2374
+          },
+          {
+            "frame": "lulu_idle_0030.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0346
+          },
+          {
+            "frame": "lulu_idle_0031.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.037
+          },
+          {
+            "frame": "lulu_idle_0032.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1624
+          },
+          {
+            "frame": "lulu_idle_0033.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0415
+          },
+          {
+            "frame": "lulu_idle_0034.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0431
+          },
+          {
+            "frame": "lulu_idle_0035.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0393
+          },
+          {
+            "frame": "lulu_idle_0036.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0364
+          },
+          {
+            "frame": "lulu_idle_0037.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0345
+          },
+          {
+            "frame": "lulu_idle_0038.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0426
+          },
+          {
+            "frame": "lulu_idle_0039.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0342
+          },
+          {
+            "frame": "lulu_idle_0040.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0402
+          },
+          {
+            "frame": "lulu_idle_0041.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0466
+          },
+          {
+            "frame": "lulu_idle_0042.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.054
+          },
+          {
+            "frame": "lulu_idle_0043.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1453
+          },
+          {
+            "frame": "lulu_idle_0044.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1712
+          },
+          {
+            "frame": "lulu_idle_0045.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0543
+          },
+          {
+            "frame": "lulu_idle_0046.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0468
+          },
+          {
+            "frame": "lulu_idle_0047.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0396
+          },
+          {
+            "frame": "lulu_idle_0048.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0338
+          },
+          {
+            "frame": "lulu_idle_0049.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_idle_0050.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0351
+          },
+          {
+            "frame": "lulu_idle_0051.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0369
+          },
+          {
+            "frame": "lulu_idle_0052.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0396
+          },
+          {
+            "frame": "lulu_idle_0053.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_idle_0054.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0413
+          },
+          {
+            "frame": "lulu_idle_0055.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1634
+          },
+          {
+            "frame": "lulu_idle_0056.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0376
+          },
+          {
+            "frame": "lulu_idle_0057.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.033
+          },
+          {
+            "frame": "lulu_idle_0058.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0295
+          },
+          {
+            "frame": "lulu_idle_0059.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0235
+          },
+          {
+            "frame": "lulu_idle_0060.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0195
+          },
+          {
+            "frame": "lulu_idle_0061.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0141
+          },
+          {
+            "frame": "lulu_idle_0062.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0113
+          },
+          {
+            "frame": "lulu_idle_0063.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0065
+          },
+          {
+            "frame": "lulu_idle_0064.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0334
+          },
+          {
+            "frame": "lulu_idle_0065.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3054
+          },
+          {
+            "frame": "lulu_idle_0066.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4441
+          },
+          {
+            "frame": "lulu_idle_0067.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2956
+          },
+          {
+            "frame": "lulu_idle_0068.png",
+            "bounds": [
+              128,
+              52,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0611
+          },
+          {
+            "frame": "lulu_idle_0069.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3679
+          },
+          {
+            "frame": "lulu_idle_0070.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4449
+          },
+          {
+            "frame": "lulu_idle_0071.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2354
+          },
+          {
+            "frame": "lulu_idle_0072.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0346
+          },
+          {
+            "frame": "lulu_idle_0073.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0376
+          },
+          {
+            "frame": "lulu_idle_0074.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1634
+          },
+          {
+            "frame": "lulu_idle_0075.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0413
+          },
+          {
+            "frame": "lulu_idle_0076.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_idle_0077.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0396
+          },
+          {
+            "frame": "lulu_idle_0078.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0369
+          },
+          {
+            "frame": "lulu_idle_0079.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0351
+          },
+          {
+            "frame": "lulu_idle_0080.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_idle_0081.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0338
+          },
+          {
+            "frame": "lulu_idle_0082.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0396
+          },
+          {
+            "frame": "lulu_idle_0083.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0468
+          },
+          {
+            "frame": "lulu_idle_0084.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0543
+          }
+        ]
+      },
+      "walk": {
+        "count": 24,
+        "max_difference": 0.6203,
+        "median_difference": 0.4414,
+        "loop_difference": 0.4548,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_walk_0001.png",
+            "bounds": [
+              125,
+              65,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4548
+          },
+          {
+            "frame": "lulu_walk_0002.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4414
+          },
+          {
+            "frame": "lulu_walk_0003.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.397
+          },
+          {
+            "frame": "lulu_walk_0004.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6095
+          },
+          {
+            "frame": "lulu_walk_0005.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3953
+          },
+          {
+            "frame": "lulu_walk_0006.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4654
+          },
+          {
+            "frame": "lulu_walk_0007.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1063
+          },
+          {
+            "frame": "lulu_walk_0008.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1063
+          },
+          {
+            "frame": "lulu_walk_0009.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4654
+          },
+          {
+            "frame": "lulu_walk_0010.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3953
+          },
+          {
+            "frame": "lulu_walk_0011.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6095
+          },
+          {
+            "frame": "lulu_walk_0012.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.397
+          },
+          {
+            "frame": "lulu_walk_0013.png",
+            "bounds": [
+              125,
+              65,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4414
+          },
+          {
+            "frame": "lulu_walk_0014.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4548
+          },
+          {
+            "frame": "lulu_walk_0015.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4079
+          },
+          {
+            "frame": "lulu_walk_0016.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6203
+          },
+          {
+            "frame": "lulu_walk_0017.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4045
+          },
+          {
+            "frame": "lulu_walk_0018.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4707
+          },
+          {
+            "frame": "lulu_walk_0019.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1092
+          },
+          {
+            "frame": "lulu_walk_0020.png",
+            "bounds": [
+              125,
+              62,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1092
+          },
+          {
+            "frame": "lulu_walk_0021.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4707
+          },
+          {
+            "frame": "lulu_walk_0022.png",
+            "bounds": [
+              125,
+              63,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4045
+          },
+          {
+            "frame": "lulu_walk_0023.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6203
+          },
+          {
+            "frame": "lulu_walk_0024.png",
+            "bounds": [
+              125,
+              64,
+              387,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4079
+          }
+        ]
+      },
+      "sleep": {
+        "count": 72,
+        "max_difference": 0.2224,
+        "median_difference": 0.054,
+        "loop_difference": 0.2224,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_sleep_0001.png",
+            "bounds": [
+              42,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2224
+          },
+          {
+            "frame": "lulu_sleep_0002.png",
+            "bounds": [
+              40,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1349
+          },
+          {
+            "frame": "lulu_sleep_0003.png",
+            "bounds": [
+              39,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0677
+          },
+          {
+            "frame": "lulu_sleep_0004.png",
+            "bounds": [
+              38,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0584
+          },
+          {
+            "frame": "lulu_sleep_0005.png",
+            "bounds": [
+              36,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0625
+          },
+          {
+            "frame": "lulu_sleep_0006.png",
+            "bounds": [
+              35,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.056
+          },
+          {
+            "frame": "lulu_sleep_0007.png",
+            "bounds": [
+              34,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0585
+          },
+          {
+            "frame": "lulu_sleep_0008.png",
+            "bounds": [
+              33,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.06
+          },
+          {
+            "frame": "lulu_sleep_0009.png",
+            "bounds": [
+              32,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.062
+          },
+          {
+            "frame": "lulu_sleep_0010.png",
+            "bounds": [
+              31,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1514
+          },
+          {
+            "frame": "lulu_sleep_0011.png",
+            "bounds": [
+              30,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0588
+          },
+          {
+            "frame": "lulu_sleep_0012.png",
+            "bounds": [
+              29,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0551
+          },
+          {
+            "frame": "lulu_sleep_0013.png",
+            "bounds": [
+              28,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_sleep_0014.png",
+            "bounds": [
+              28,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0423
+          },
+          {
+            "frame": "lulu_sleep_0015.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0278
+          },
+          {
+            "frame": "lulu_sleep_0016.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0274
+          },
+          {
+            "frame": "lulu_sleep_0017.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0229
+          },
+          {
+            "frame": "lulu_sleep_0018.png",
+            "bounds": [
+              26,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0111
+          },
+          {
+            "frame": "lulu_sleep_0019.png",
+            "bounds": [
+              26,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0112
+          },
+          {
+            "frame": "lulu_sleep_0020.png",
+            "bounds": [
+              26,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0112
+          },
+          {
+            "frame": "lulu_sleep_0021.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0111
+          },
+          {
+            "frame": "lulu_sleep_0022.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0229
+          },
+          {
+            "frame": "lulu_sleep_0023.png",
+            "bounds": [
+              27,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0274
+          },
+          {
+            "frame": "lulu_sleep_0024.png",
+            "bounds": [
+              28,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0278
+          },
+          {
+            "frame": "lulu_sleep_0025.png",
+            "bounds": [
+              28,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0423
+          },
+          {
+            "frame": "lulu_sleep_0026.png",
+            "bounds": [
+              29,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.043
+          },
+          {
+            "frame": "lulu_sleep_0027.png",
+            "bounds": [
+              30,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0551
+          },
+          {
+            "frame": "lulu_sleep_0028.png",
+            "bounds": [
+              31,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0588
+          },
+          {
+            "frame": "lulu_sleep_0029.png",
+            "bounds": [
+              32,
+              200,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1514
+          },
+          {
+            "frame": "lulu_sleep_0030.png",
+            "bounds": [
+              33,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.062
+          },
+          {
+            "frame": "lulu_sleep_0031.png",
+            "bounds": [
+              34,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.06
+          },
+          {
+            "frame": "lulu_sleep_0032.png",
+            "bounds": [
+              35,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0586
+          },
+          {
+            "frame": "lulu_sleep_0033.png",
+            "bounds": [
+              36,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.056
+          },
+          {
+            "frame": "lulu_sleep_0034.png",
+            "bounds": [
+              38,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0625
+          },
+          {
+            "frame": "lulu_sleep_0035.png",
+            "bounds": [
+              39,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0584
+          },
+          {
+            "frame": "lulu_sleep_0036.png",
+            "bounds": [
+              40,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0677
+          },
+          {
+            "frame": "lulu_sleep_0037.png",
+            "bounds": [
+              42,
+              199,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1349
+          },
+          {
+            "frame": "lulu_sleep_0038.png",
+            "bounds": [
+              43,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2224
+          },
+          {
+            "frame": "lulu_sleep_0039.png",
+            "bounds": [
+              44,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0658
+          },
+          {
+            "frame": "lulu_sleep_0040.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.058
+          },
+          {
+            "frame": "lulu_sleep_0041.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0593
+          },
+          {
+            "frame": "lulu_sleep_0042.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0494
+          },
+          {
+            "frame": "lulu_sleep_0043.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0499
+          },
+          {
+            "frame": "lulu_sleep_0044.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0544
+          },
+          {
+            "frame": "lulu_sleep_0045.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0536
+          },
+          {
+            "frame": "lulu_sleep_0046.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1416
+          },
+          {
+            "frame": "lulu_sleep_0047.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.054
+          },
+          {
+            "frame": "lulu_sleep_0048.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0453
+          },
+          {
+            "frame": "lulu_sleep_0049.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0379
+          },
+          {
+            "frame": "lulu_sleep_0050.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0279
+          },
+          {
+            "frame": "lulu_sleep_0051.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0264
+          },
+          {
+            "frame": "lulu_sleep_0052.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0191
+          },
+          {
+            "frame": "lulu_sleep_0053.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0141
+          },
+          {
+            "frame": "lulu_sleep_0054.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0057
+          },
+          {
+            "frame": "lulu_sleep_0055.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0127
+          },
+          {
+            "frame": "lulu_sleep_0056.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0127
+          },
+          {
+            "frame": "lulu_sleep_0057.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0057
+          },
+          {
+            "frame": "lulu_sleep_0058.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0141
+          },
+          {
+            "frame": "lulu_sleep_0059.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0191
+          },
+          {
+            "frame": "lulu_sleep_0060.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0264
+          },
+          {
+            "frame": "lulu_sleep_0061.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0279
+          },
+          {
+            "frame": "lulu_sleep_0062.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0379
+          },
+          {
+            "frame": "lulu_sleep_0063.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0453
+          },
+          {
+            "frame": "lulu_sleep_0064.png",
+            "bounds": [
+              46,
+              197,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.054
+          },
+          {
+            "frame": "lulu_sleep_0065.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1416
+          },
+          {
+            "frame": "lulu_sleep_0066.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0536
+          },
+          {
+            "frame": "lulu_sleep_0067.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0544
+          },
+          {
+            "frame": "lulu_sleep_0068.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0499
+          },
+          {
+            "frame": "lulu_sleep_0069.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0494
+          },
+          {
+            "frame": "lulu_sleep_0070.png",
+            "bounds": [
+              46,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0593
+          },
+          {
+            "frame": "lulu_sleep_0071.png",
+            "bounds": [
+              44,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.058
+          },
+          {
+            "frame": "lulu_sleep_0072.png",
+            "bounds": [
+              43,
+              198,
+              466,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0658
+          }
+        ]
+      },
+      "happy": {
+        "count": 48,
+        "max_difference": 0.9003,
+        "median_difference": 0.7292,
+        "loop_difference": 0.4173,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_happy_0001.png",
+            "bounds": [
+              85,
+              54,
+              427,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4173
+          },
+          {
+            "frame": "lulu_happy_0002.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4218
+          },
+          {
+            "frame": "lulu_happy_0003.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3648
+          },
+          {
+            "frame": "lulu_happy_0004.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6285
+          },
+          {
+            "frame": "lulu_happy_0005.png",
+            "bounds": [
+              86,
+              52,
+              428,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7577
+          },
+          {
+            "frame": "lulu_happy_0006.png",
+            "bounds": [
+              86,
+              51,
+              429,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8463
+          },
+          {
+            "frame": "lulu_happy_0007.png",
+            "bounds": [
+              86,
+              50,
+              429,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8925
+          },
+          {
+            "frame": "lulu_happy_0008.png",
+            "bounds": [
+              86,
+              49,
+              429,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8836
+          },
+          {
+            "frame": "lulu_happy_0009.png",
+            "bounds": [
+              86,
+              48,
+              429,
+              459
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8311
+          },
+          {
+            "frame": "lulu_happy_0010.png",
+            "bounds": [
+              87,
+              48,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7292
+          },
+          {
+            "frame": "lulu_happy_0011.png",
+            "bounds": [
+              87,
+              47,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5619
+          },
+          {
+            "frame": "lulu_happy_0012.png",
+            "bounds": [
+              87,
+              47,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3629
+          },
+          {
+            "frame": "lulu_happy_0013.png",
+            "bounds": [
+              87,
+              47,
+              429,
+              457
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1254
+          },
+          {
+            "frame": "lulu_happy_0014.png",
+            "bounds": [
+              87,
+              47,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1254
+          },
+          {
+            "frame": "lulu_happy_0015.png",
+            "bounds": [
+              87,
+              47,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3629
+          },
+          {
+            "frame": "lulu_happy_0016.png",
+            "bounds": [
+              87,
+              48,
+              429,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5619
+          },
+          {
+            "frame": "lulu_happy_0017.png",
+            "bounds": [
+              86,
+              48,
+              429,
+              459
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7292
+          },
+          {
+            "frame": "lulu_happy_0018.png",
+            "bounds": [
+              86,
+              49,
+              429,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8311
+          },
+          {
+            "frame": "lulu_happy_0019.png",
+            "bounds": [
+              86,
+              50,
+              429,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8836
+          },
+          {
+            "frame": "lulu_happy_0020.png",
+            "bounds": [
+              86,
+              51,
+              429,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8925
+          },
+          {
+            "frame": "lulu_happy_0021.png",
+            "bounds": [
+              86,
+              52,
+              428,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8463
+          },
+          {
+            "frame": "lulu_happy_0022.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7577
+          },
+          {
+            "frame": "lulu_happy_0023.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6285
+          },
+          {
+            "frame": "lulu_happy_0024.png",
+            "bounds": [
+              85,
+              53,
+              428,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3648
+          },
+          {
+            "frame": "lulu_happy_0025.png",
+            "bounds": [
+              85,
+              54,
+              427,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4218
+          },
+          {
+            "frame": "lulu_happy_0026.png",
+            "bounds": [
+              84,
+              53,
+              427,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4173
+          },
+          {
+            "frame": "lulu_happy_0027.png",
+            "bounds": [
+              84,
+              53,
+              427,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3687
+          },
+          {
+            "frame": "lulu_happy_0028.png",
+            "bounds": [
+              84,
+              52,
+              427,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6338
+          },
+          {
+            "frame": "lulu_happy_0029.png",
+            "bounds": [
+              84,
+              52,
+              426,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7595
+          },
+          {
+            "frame": "lulu_happy_0030.png",
+            "bounds": [
+              83,
+              51,
+              426,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8515
+          },
+          {
+            "frame": "lulu_happy_0031.png",
+            "bounds": [
+              83,
+              50,
+              426,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.9003
+          },
+          {
+            "frame": "lulu_happy_0032.png",
+            "bounds": [
+              83,
+              49,
+              426,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8862
+          },
+          {
+            "frame": "lulu_happy_0033.png",
+            "bounds": [
+              83,
+              48,
+              426,
+              459
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8315
+          },
+          {
+            "frame": "lulu_happy_0034.png",
+            "bounds": [
+              83,
+              48,
+              425,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7336
+          },
+          {
+            "frame": "lulu_happy_0035.png",
+            "bounds": [
+              83,
+              47,
+              425,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5652
+          },
+          {
+            "frame": "lulu_happy_0036.png",
+            "bounds": [
+              83,
+              47,
+              425,
+              457
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3654
+          },
+          {
+            "frame": "lulu_happy_0037.png",
+            "bounds": [
+              83,
+              47,
+              425,
+              457
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1261
+          },
+          {
+            "frame": "lulu_happy_0038.png",
+            "bounds": [
+              83,
+              47,
+              425,
+              457
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1261
+          },
+          {
+            "frame": "lulu_happy_0039.png",
+            "bounds": [
+              83,
+              47,
+              425,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3654
+          },
+          {
+            "frame": "lulu_happy_0040.png",
+            "bounds": [
+              83,
+              48,
+              425,
+              458
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5652
+          },
+          {
+            "frame": "lulu_happy_0041.png",
+            "bounds": [
+              83,
+              48,
+              426,
+              459
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7336
+          },
+          {
+            "frame": "lulu_happy_0042.png",
+            "bounds": [
+              83,
+              49,
+              426,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8315
+          },
+          {
+            "frame": "lulu_happy_0043.png",
+            "bounds": [
+              83,
+              50,
+              426,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8862
+          },
+          {
+            "frame": "lulu_happy_0044.png",
+            "bounds": [
+              83,
+              51,
+              426,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.9003
+          },
+          {
+            "frame": "lulu_happy_0045.png",
+            "bounds": [
+              84,
+              52,
+              426,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8515
+          },
+          {
+            "frame": "lulu_happy_0046.png",
+            "bounds": [
+              84,
+              52,
+              427,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7595
+          },
+          {
+            "frame": "lulu_happy_0047.png",
+            "bounds": [
+              84,
+              53,
+              427,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6338
+          },
+          {
+            "frame": "lulu_happy_0048.png",
+            "bounds": [
+              84,
+              53,
+              427,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3687
+          }
+        ]
+      },
+      "eat": {
+        "count": 60,
+        "max_difference": 0.2618,
+        "median_difference": 0.0954,
+        "loop_difference": 0.2027,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_eat_0001.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2027
+          },
+          {
+            "frame": "lulu_eat_0002.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1592
+          },
+          {
+            "frame": "lulu_eat_0003.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1151
+          },
+          {
+            "frame": "lulu_eat_0004.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1209
+          },
+          {
+            "frame": "lulu_eat_0005.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1152
+          },
+          {
+            "frame": "lulu_eat_0006.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0897
+          },
+          {
+            "frame": "lulu_eat_0007.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0517
+          },
+          {
+            "frame": "lulu_eat_0008.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.057
+          },
+          {
+            "frame": "lulu_eat_0009.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0799
+          },
+          {
+            "frame": "lulu_eat_0010.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0936
+          },
+          {
+            "frame": "lulu_eat_0011.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0943
+          },
+          {
+            "frame": "lulu_eat_0012.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0742
+          },
+          {
+            "frame": "lulu_eat_0013.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0367
+          },
+          {
+            "frame": "lulu_eat_0014.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0331
+          },
+          {
+            "frame": "lulu_eat_0015.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0617
+          },
+          {
+            "frame": "lulu_eat_0016.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0717
+          },
+          {
+            "frame": "lulu_eat_0017.png",
+            "bounds": [
+              128,
+              55,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0746
+          },
+          {
+            "frame": "lulu_eat_0018.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.062
+          },
+          {
+            "frame": "lulu_eat_0019.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0339
+          },
+          {
+            "frame": "lulu_eat_0020.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0371
+          },
+          {
+            "frame": "lulu_eat_0021.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0742
+          },
+          {
+            "frame": "lulu_eat_0022.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0922
+          },
+          {
+            "frame": "lulu_eat_0023.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0954
+          },
+          {
+            "frame": "lulu_eat_0024.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0793
+          },
+          {
+            "frame": "lulu_eat_0025.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0558
+          },
+          {
+            "frame": "lulu_eat_0026.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0511
+          },
+          {
+            "frame": "lulu_eat_0027.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0897
+          },
+          {
+            "frame": "lulu_eat_0028.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1128
+          },
+          {
+            "frame": "lulu_eat_0029.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1242
+          },
+          {
+            "frame": "lulu_eat_0030.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.116
+          },
+          {
+            "frame": "lulu_eat_0031.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1591
+          },
+          {
+            "frame": "lulu_eat_0032.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2169
+          },
+          {
+            "frame": "lulu_eat_0033.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1849
+          },
+          {
+            "frame": "lulu_eat_0034.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2452
+          },
+          {
+            "frame": "lulu_eat_0035.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2617
+          },
+          {
+            "frame": "lulu_eat_0036.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2618
+          },
+          {
+            "frame": "lulu_eat_0037.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2035
+          },
+          {
+            "frame": "lulu_eat_0038.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.185
+          },
+          {
+            "frame": "lulu_eat_0039.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1605
+          },
+          {
+            "frame": "lulu_eat_0040.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1207
+          },
+          {
+            "frame": "lulu_eat_0041.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1181
+          },
+          {
+            "frame": "lulu_eat_0042.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1556
+          },
+          {
+            "frame": "lulu_eat_0043.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1683
+          },
+          {
+            "frame": "lulu_eat_0044.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1896
+          },
+          {
+            "frame": "lulu_eat_0045.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2402
+          },
+          {
+            "frame": "lulu_eat_0046.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2313
+          },
+          {
+            "frame": "lulu_eat_0047.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2089
+          },
+          {
+            "frame": "lulu_eat_0048.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1445
+          },
+          {
+            "frame": "lulu_eat_0049.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0603
+          },
+          {
+            "frame": "lulu_eat_0050.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0366
+          },
+          {
+            "frame": "lulu_eat_0051.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0742
+          },
+          {
+            "frame": "lulu_eat_0052.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0948
+          },
+          {
+            "frame": "lulu_eat_0053.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0937
+          },
+          {
+            "frame": "lulu_eat_0054.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0799
+          },
+          {
+            "frame": "lulu_eat_0055.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0567
+          },
+          {
+            "frame": "lulu_eat_0056.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.052
+          },
+          {
+            "frame": "lulu_eat_0057.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0897
+          },
+          {
+            "frame": "lulu_eat_0058.png",
+            "bounds": [
+              128,
+              53,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1131
+          },
+          {
+            "frame": "lulu_eat_0059.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1237
+          },
+          {
+            "frame": "lulu_eat_0060.png",
+            "bounds": [
+              128,
+              54,
+              384,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1156
+          }
+        ]
+      },
+      "drag": {
+        "count": 48,
+        "max_difference": 0.8624,
+        "median_difference": 0.6392,
+        "loop_difference": 0.8624,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_drag_0001.png",
+            "bounds": [
+              118,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8624
+          },
+          {
+            "frame": "lulu_drag_0002.png",
+            "bounds": [
+              117,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8569
+          },
+          {
+            "frame": "lulu_drag_0003.png",
+            "bounds": [
+              116,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7682
+          },
+          {
+            "frame": "lulu_drag_0004.png",
+            "bounds": [
+              114,
+              54,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8009
+          },
+          {
+            "frame": "lulu_drag_0005.png",
+            "bounds": [
+              113,
+              55,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7366
+          },
+          {
+            "frame": "lulu_drag_0006.png",
+            "bounds": [
+              112,
+              55,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6973
+          },
+          {
+            "frame": "lulu_drag_0007.png",
+            "bounds": [
+              111,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6392
+          },
+          {
+            "frame": "lulu_drag_0008.png",
+            "bounds": [
+              110,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5691
+          },
+          {
+            "frame": "lulu_drag_0009.png",
+            "bounds": [
+              109,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.485
+          },
+          {
+            "frame": "lulu_drag_0010.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3914
+          },
+          {
+            "frame": "lulu_drag_0011.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2899
+          },
+          {
+            "frame": "lulu_drag_0012.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1808
+          },
+          {
+            "frame": "lulu_drag_0013.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0642
+          },
+          {
+            "frame": "lulu_drag_0014.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0642
+          },
+          {
+            "frame": "lulu_drag_0015.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1808
+          },
+          {
+            "frame": "lulu_drag_0016.png",
+            "bounds": [
+              108,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.2899
+          },
+          {
+            "frame": "lulu_drag_0017.png",
+            "bounds": [
+              109,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3914
+          },
+          {
+            "frame": "lulu_drag_0018.png",
+            "bounds": [
+              110,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.485
+          },
+          {
+            "frame": "lulu_drag_0019.png",
+            "bounds": [
+              111,
+              55,
+              392,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5691
+          },
+          {
+            "frame": "lulu_drag_0020.png",
+            "bounds": [
+              112,
+              55,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6392
+          },
+          {
+            "frame": "lulu_drag_0021.png",
+            "bounds": [
+              113,
+              55,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6973
+          },
+          {
+            "frame": "lulu_drag_0022.png",
+            "bounds": [
+              114,
+              54,
+              393,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7366
+          },
+          {
+            "frame": "lulu_drag_0023.png",
+            "bounds": [
+              116,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8009
+          },
+          {
+            "frame": "lulu_drag_0024.png",
+            "bounds": [
+              117,
+              54,
+              393,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7682
+          },
+          {
+            "frame": "lulu_drag_0025.png",
+            "bounds": [
+              118,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8569
+          },
+          {
+            "frame": "lulu_drag_0026.png",
+            "bounds": [
+              120,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8624
+          },
+          {
+            "frame": "lulu_drag_0027.png",
+            "bounds": [
+              121,
+              53,
+              395,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7666
+          },
+          {
+            "frame": "lulu_drag_0028.png",
+            "bounds": [
+              122,
+              53,
+              396,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8013
+          },
+          {
+            "frame": "lulu_drag_0029.png",
+            "bounds": [
+              124,
+              53,
+              397,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7384
+          },
+          {
+            "frame": "lulu_drag_0030.png",
+            "bounds": [
+              125,
+              53,
+              398,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6911
+          },
+          {
+            "frame": "lulu_drag_0031.png",
+            "bounds": [
+              126,
+              53,
+              398,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6443
+          },
+          {
+            "frame": "lulu_drag_0032.png",
+            "bounds": [
+              127,
+              53,
+              399,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5664
+          },
+          {
+            "frame": "lulu_drag_0033.png",
+            "bounds": [
+              127,
+              52,
+              399,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4813
+          },
+          {
+            "frame": "lulu_drag_0034.png",
+            "bounds": [
+              128,
+              52,
+              400,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3917
+          },
+          {
+            "frame": "lulu_drag_0035.png",
+            "bounds": [
+              128,
+              52,
+              400,
+              467
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.293
+          },
+          {
+            "frame": "lulu_drag_0036.png",
+            "bounds": [
+              129,
+              52,
+              400,
+              467
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1803
+          },
+          {
+            "frame": "lulu_drag_0037.png",
+            "bounds": [
+              129,
+              52,
+              400,
+              467
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0641
+          },
+          {
+            "frame": "lulu_drag_0038.png",
+            "bounds": [
+              129,
+              52,
+              400,
+              467
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0641
+          },
+          {
+            "frame": "lulu_drag_0039.png",
+            "bounds": [
+              128,
+              52,
+              400,
+              467
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1803
+          },
+          {
+            "frame": "lulu_drag_0040.png",
+            "bounds": [
+              128,
+              52,
+              400,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.293
+          },
+          {
+            "frame": "lulu_drag_0041.png",
+            "bounds": [
+              127,
+              52,
+              399,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3917
+          },
+          {
+            "frame": "lulu_drag_0042.png",
+            "bounds": [
+              127,
+              53,
+              399,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.4813
+          },
+          {
+            "frame": "lulu_drag_0043.png",
+            "bounds": [
+              126,
+              53,
+              398,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.5664
+          },
+          {
+            "frame": "lulu_drag_0044.png",
+            "bounds": [
+              125,
+              53,
+              398,
+              466
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6443
+          },
+          {
+            "frame": "lulu_drag_0045.png",
+            "bounds": [
+              124,
+              53,
+              397,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.6911
+          },
+          {
+            "frame": "lulu_drag_0046.png",
+            "bounds": [
+              122,
+              53,
+              396,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7384
+          },
+          {
+            "frame": "lulu_drag_0047.png",
+            "bounds": [
+              121,
+              53,
+              395,
+              465
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.8013
+          },
+          {
+            "frame": "lulu_drag_0048.png",
+            "bounds": [
+              120,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.7666
+          }
+        ]
+      },
+      "angry": {
+        "count": 48,
+        "max_difference": 0.3773,
+        "median_difference": 0.3017,
+        "loop_difference": 0.3773,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_angry_0001.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3773
+          },
+          {
+            "frame": "lulu_angry_0002.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3688
+          },
+          {
+            "frame": "lulu_angry_0003.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.319
+          },
+          {
+            "frame": "lulu_angry_0004.png",
+            "bounds": [
+              117,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1966
+          },
+          {
+            "frame": "lulu_angry_0005.png",
+            "bounds": [
+              118,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0691
+          },
+          {
+            "frame": "lulu_angry_0006.png",
+            "bounds": [
+              117,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0645
+          },
+          {
+            "frame": "lulu_angry_0007.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1907
+          },
+          {
+            "frame": "lulu_angry_0008.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3038
+          },
+          {
+            "frame": "lulu_angry_0009.png",
+            "bounds": [
+              116,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.323
+          },
+          {
+            "frame": "lulu_angry_0010.png",
+            "bounds": [
+              116,
+              55,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3212
+          },
+          {
+            "frame": "lulu_angry_0011.png",
+            "bounds": [
+              116,
+              55,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3017
+          },
+          {
+            "frame": "lulu_angry_0012.png",
+            "bounds": [
+              115,
+              55,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1898
+          },
+          {
+            "frame": "lulu_angry_0013.png",
+            "bounds": [
+              115,
+              55,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0505
+          },
+          {
+            "frame": "lulu_angry_0014.png",
+            "bounds": [
+              115,
+              55,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0505
+          },
+          {
+            "frame": "lulu_angry_0015.png",
+            "bounds": [
+              116,
+              55,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1898
+          },
+          {
+            "frame": "lulu_angry_0016.png",
+            "bounds": [
+              116,
+              55,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3017
+          },
+          {
+            "frame": "lulu_angry_0017.png",
+            "bounds": [
+              116,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3212
+          },
+          {
+            "frame": "lulu_angry_0018.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.323
+          },
+          {
+            "frame": "lulu_angry_0019.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3038
+          },
+          {
+            "frame": "lulu_angry_0020.png",
+            "bounds": [
+              117,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1907
+          },
+          {
+            "frame": "lulu_angry_0021.png",
+            "bounds": [
+              118,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0645
+          },
+          {
+            "frame": "lulu_angry_0022.png",
+            "bounds": [
+              117,
+              55,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0691
+          },
+          {
+            "frame": "lulu_angry_0023.png",
+            "bounds": [
+              117,
+              55,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1966
+          },
+          {
+            "frame": "lulu_angry_0024.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.319
+          },
+          {
+            "frame": "lulu_angry_0025.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3688
+          },
+          {
+            "frame": "lulu_angry_0026.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3773
+          },
+          {
+            "frame": "lulu_angry_0027.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3203
+          },
+          {
+            "frame": "lulu_angry_0028.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1972
+          },
+          {
+            "frame": "lulu_angry_0029.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0684
+          },
+          {
+            "frame": "lulu_angry_0030.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0639
+          },
+          {
+            "frame": "lulu_angry_0031.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1921
+          },
+          {
+            "frame": "lulu_angry_0032.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3046
+          },
+          {
+            "frame": "lulu_angry_0033.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3244
+          },
+          {
+            "frame": "lulu_angry_0034.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3239
+          },
+          {
+            "frame": "lulu_angry_0035.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3033
+          },
+          {
+            "frame": "lulu_angry_0036.png",
+            "bounds": [
+              117,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1903
+          },
+          {
+            "frame": "lulu_angry_0037.png",
+            "bounds": [
+              118,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0515
+          },
+          {
+            "frame": "lulu_angry_0038.png",
+            "bounds": [
+              117,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0515
+          },
+          {
+            "frame": "lulu_angry_0039.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1903
+          },
+          {
+            "frame": "lulu_angry_0040.png",
+            "bounds": [
+              117,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3033
+          },
+          {
+            "frame": "lulu_angry_0041.png",
+            "bounds": [
+              116,
+              54,
+              396,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3239
+          },
+          {
+            "frame": "lulu_angry_0042.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3244
+          },
+          {
+            "frame": "lulu_angry_0043.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3046
+          },
+          {
+            "frame": "lulu_angry_0044.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1921
+          },
+          {
+            "frame": "lulu_angry_0045.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0639
+          },
+          {
+            "frame": "lulu_angry_0046.png",
+            "bounds": [
+              115,
+              54,
+              394,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0684
+          },
+          {
+            "frame": "lulu_angry_0047.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1972
+          },
+          {
+            "frame": "lulu_angry_0048.png",
+            "bounds": [
+              116,
+              54,
+              395,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3203
+          }
+        ]
+      },
+      "surprised": {
+        "count": 48,
+        "max_difference": 0.3704,
+        "median_difference": 0.1337,
+        "loop_difference": 0.1572,
+        "green_pixels": 0,
+        "frames": [
+          {
+            "frame": "lulu_surprised_0001.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1572
+          },
+          {
+            "frame": "lulu_surprised_0002.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1572
+          },
+          {
+            "frame": "lulu_surprised_0003.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.049
+          },
+          {
+            "frame": "lulu_surprised_0004.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0819
+          },
+          {
+            "frame": "lulu_surprised_0005.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0967
+          },
+          {
+            "frame": "lulu_surprised_0006.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0951
+          },
+          {
+            "frame": "lulu_surprised_0007.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1098
+          },
+          {
+            "frame": "lulu_surprised_0008.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1336
+          },
+          {
+            "frame": "lulu_surprised_0009.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3067
+          },
+          {
+            "frame": "lulu_surprised_0010.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3503
+          },
+          {
+            "frame": "lulu_surprised_0011.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1543
+          },
+          {
+            "frame": "lulu_surprised_0012.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1701
+          },
+          {
+            "frame": "lulu_surprised_0013.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3399
+          },
+          {
+            "frame": "lulu_surprised_0014.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3704
+          },
+          {
+            "frame": "lulu_surprised_0015.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1709
+          },
+          {
+            "frame": "lulu_surprised_0016.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1535
+          },
+          {
+            "frame": "lulu_surprised_0017.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3198
+          },
+          {
+            "frame": "lulu_surprised_0018.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3372
+          },
+          {
+            "frame": "lulu_surprised_0019.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1337
+          },
+          {
+            "frame": "lulu_surprised_0020.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1096
+          },
+          {
+            "frame": "lulu_surprised_0021.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0947
+          },
+          {
+            "frame": "lulu_surprised_0022.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0973
+          },
+          {
+            "frame": "lulu_surprised_0023.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0825
+          },
+          {
+            "frame": "lulu_surprised_0024.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0495
+          },
+          {
+            "frame": "lulu_surprised_0025.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1254
+          },
+          {
+            "frame": "lulu_surprised_0026.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1254
+          },
+          {
+            "frame": "lulu_surprised_0027.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0495
+          },
+          {
+            "frame": "lulu_surprised_0028.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0825
+          },
+          {
+            "frame": "lulu_surprised_0029.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0973
+          },
+          {
+            "frame": "lulu_surprised_0030.png",
+            "bounds": [
+              115,
+              50,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0947
+          },
+          {
+            "frame": "lulu_surprised_0031.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1096
+          },
+          {
+            "frame": "lulu_surprised_0032.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              460
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1337
+          },
+          {
+            "frame": "lulu_surprised_0033.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3372
+          },
+          {
+            "frame": "lulu_surprised_0034.png",
+            "bounds": [
+              115,
+              51,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3198
+          },
+          {
+            "frame": "lulu_surprised_0035.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1535
+          },
+          {
+            "frame": "lulu_surprised_0036.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              461
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1709
+          },
+          {
+            "frame": "lulu_surprised_0037.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3704
+          },
+          {
+            "frame": "lulu_surprised_0038.png",
+            "bounds": [
+              115,
+              52,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3399
+          },
+          {
+            "frame": "lulu_surprised_0039.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1701
+          },
+          {
+            "frame": "lulu_surprised_0040.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              462
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1543
+          },
+          {
+            "frame": "lulu_surprised_0041.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3503
+          },
+          {
+            "frame": "lulu_surprised_0042.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.3067
+          },
+          {
+            "frame": "lulu_surprised_0043.png",
+            "bounds": [
+              115,
+              53,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1336
+          },
+          {
+            "frame": "lulu_surprised_0044.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.1098
+          },
+          {
+            "frame": "lulu_surprised_0045.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              463
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0951
+          },
+          {
+            "frame": "lulu_surprised_0046.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0967
+          },
+          {
+            "frame": "lulu_surprised_0047.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.0819
+          },
+          {
+            "frame": "lulu_surprised_0048.png",
+            "bounds": [
+              115,
+              54,
+              397,
+              464
+            ],
+            "green_pixels": 0,
+            "difference_from_previous": 0.049
+          }
+        ]
+      }
+    },
+    "errors": []
+  }
+}

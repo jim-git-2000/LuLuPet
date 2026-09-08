@@ -9,3 +9,4 @@ TestResults/
 *.suo
 *.nupkg
 art-ref/
+__pycache__/

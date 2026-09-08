@@ -248,7 +248,9 @@ Ubuntu 本机如果缺少 `Microsoft.NET.Sdk.WindowsDesktop`，完整 WPF 构建
 
 GitHub Release 页面还会自动提供该 tag 对应的 Source code zip/tar.gz。
 
-准备新版本时，将下例中的版本号替换为尚未存在的新版本号：
+标签构建会要求该标签内已经包含非空的 `docs/releases/<tag>.md`；缺失时会在构建早期失败，不会使用通用正文。已存在的 GitHub Release 也会使标签构建失败，避免覆盖已发布版本。发布包根目录还会包含 `release-metadata.json`，记录 tag、完整 commit SHA、构建时间和目标运行时，便于把 Release、校验文件与构建源码一一对应。
+
+发布前先完成代码、测试、README、`docs/releases/<tag>.md` 和 `docs/acceptance/` 中的验收记录，并确认 `main` 的 Windows CI 通过、工作区无未提交改动。再将下例中的版本号替换为尚未存在的新版本号：
 
 ```bash
 git tag vX.Y.Z

@@ -24,6 +24,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Verify release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $releaseNotesPath = "docs/releases/$env:RELEASE_TAG.md"
+          if (!(Test-Path $releaseNotesPath)) {
+            throw "Release notes are required for tag $env:RELEASE_TAG: $releaseNotesPath"
+          }
+
+          if ([string]::IsNullOrWhiteSpace((Get-Content $releaseNotesPath -Raw))) {
+            throw "Release notes must not be empty: $releaseNotesPath"
+          }
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
@@ -93,11 +108,21 @@ jobs:
           Get-FileHash "publish/win-x64/LuluPet.exe" -Algorithm SHA256 |
             Tee-Object -FilePath "publish/win-x64/LuluPet.exe.sha256.txt"
 
+          $buildMetadata = [ordered]@{
+            schemaVersion = 1
+            tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { $null }
+            commit = $env:GITHUB_SHA
+            builtAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+            runtimeIdentifier = "win-x64"
+          }
+          $buildMetadata | ConvertTo-Json | Set-Content "publish/win-x64/release-metadata.json" -Encoding utf8
+
           $requiredPaths = @(
             "publish/win-x64/Assets/icons/app.ico",
             "publish/win-x64/Assets/ui/bubble_default.png",
             "publish/win-x64/Assets/dialogues/lines.json",
             "publish/win-x64/Assets/pet/idle/lulu_idle_0001.png",
+            "publish/win-x64/release-metadata.json",
             "publish/win-x64/settings.json"
           )
 
@@ -148,6 +173,9 @@ jobs:
             if (!($entries -contains "settings.json")) {
               throw "settings.json not found in package zip"
             }
+            if (!($entries -contains "release-metadata.json")) {
+              throw "release-metadata.json not found in package zip"
+            }
           } finally {
             $zip.Dispose()
           }
@@ -177,24 +205,10 @@ jobs:
             "$packageZip.sha256.txt"
           )
           $releaseNotesPath = "docs/releases/$env:RELEASE_TAG.md"
-          if (Test-Path $releaseNotesPath) {
-            $notes = Get-Content $releaseNotesPath -Raw
-          } else {
-            $notes = @(
-              "LuluPet $env:RELEASE_TAG",
-              "",
-              "Assets:",
-              "- $env:PACKAGE_NAME.zip: Windows x64 package including LuluPet.exe, Assets, and settings.json",
-              "- $env:PACKAGE_NAME.zip.sha256.txt: SHA256 checksum",
-              "",
-              "GitHub also provides Source code zip/tar.gz automatically for this tag.",
-              "",
-              "Download the zip, extract it, then run LuluPet.exe from the extracted folder."
-            ) -join [Environment]::NewLine
-          }
+          $notes = Get-Content $releaseNotesPath -Raw
 
           if (gh release view $env:RELEASE_TAG 2>$null) {
-            gh release upload $env:RELEASE_TAG @assets --clobber
-          } else {
-            gh release create $env:RELEASE_TAG @assets --title "LuluPet $env:RELEASE_TAG" --notes $notes
+            throw "Release already exists for $env:RELEASE_TAG. Refusing to overwrite a published release."
           }
+
+          gh release create $env:RELEASE_TAG @assets --title "LuluPet $env:RELEASE_TAG" --notes $notes

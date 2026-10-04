@@ -20,14 +20,19 @@ public sealed class ClipboardHistory
             return false;
         }
 
-        var normalizedText = text.Trim();
-        var existingIndex = _items.FindIndex(item => item.Text == normalizedText);
+        var existingIndex = _items.FindIndex(item => item.Text == text);
+        // The monitor also polls unchanged clipboard content. Avoid rewriting history each second.
+        if (existingIndex == 0)
+        {
+            return false;
+        }
+
         if (existingIndex >= 0)
         {
             _items.RemoveAt(existingIndex);
         }
 
-        _items.Insert(0, new ClipboardHistoryItem(normalizedText, capturedAt));
+        _items.Insert(0, new ClipboardHistoryItem(text, capturedAt));
 
         if (_items.Count > Capacity)
         {
@@ -42,25 +47,24 @@ public sealed class ClipboardHistory
         return _items.ToArray();
     }
 
-    public void ReplaceWith(IEnumerable<ClipboardHistoryItem> items)
+    public void ReplaceWith(IEnumerable<ClipboardHistoryItem?> items)
     {
         ArgumentNullException.ThrowIfNull(items);
 
         _items.Clear();
         foreach (var item in items)
         {
-            if (string.IsNullOrWhiteSpace(item.Text))
+            if (item is null || string.IsNullOrWhiteSpace(item.Text))
             {
                 continue;
             }
 
-            var normalizedText = item.Text.Trim();
-            if (_items.Any(existing => existing.Text == normalizedText))
+            if (_items.Any(existing => existing.Text == item.Text))
             {
                 continue;
             }
 
-            _items.Add(new ClipboardHistoryItem(normalizedText, item.CapturedAt));
+            _items.Add(item);
             if (_items.Count >= Capacity)
             {
                 break;

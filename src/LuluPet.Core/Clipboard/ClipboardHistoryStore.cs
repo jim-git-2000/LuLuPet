@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LuluPet.Core.Storage;
 
 namespace LuluPet.Core.Clipboard;
 
@@ -32,8 +33,10 @@ public sealed class ClipboardHistoryStore
         try
         {
             var json = File.ReadAllText(_historyPath);
-            return JsonSerializer.Deserialize<ClipboardHistoryItem[]>(json, JsonOptions)
-                ?? Array.Empty<ClipboardHistoryItem>();
+            var items = JsonSerializer.Deserialize<ClipboardHistoryItem?[]>(json, JsonOptions);
+            var history = new ClipboardHistory();
+            history.ReplaceWith(items ?? Array.Empty<ClipboardHistoryItem?>());
+            return history.Snapshot();
         }
         catch (Exception exception) when (exception is JsonException
             or IOException
@@ -48,13 +51,8 @@ public sealed class ClipboardHistoryStore
     {
         ArgumentNullException.ThrowIfNull(items);
 
-        var directory = Path.GetDirectoryName(_historyPath);
-        if (!string.IsNullOrWhiteSpace(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-
-        var json = JsonSerializer.Serialize(items.Take(100).ToArray(), JsonOptions);
-        File.WriteAllText(_historyPath, json);
+        var history = new ClipboardHistory();
+        history.ReplaceWith(items);
+        AtomicJsonFile.Write(_historyPath, history.Snapshot(), JsonOptions);
     }
 }

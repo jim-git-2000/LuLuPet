@@ -23,6 +23,8 @@ public sealed class FrameAnimationPlayer
             throw new ArgumentException("Action name is required.", nameof(actionName));
         }
 
+        ArgumentNullException.ThrowIfNull(framePaths);
+
         if (framePaths.Count == 0)
         {
             throw new ArgumentException("At least one frame is required.", nameof(framePaths));
@@ -81,38 +83,40 @@ public sealed class FrameAnimationPlayer
             return;
         }
 
-        var frameDuration = TimeSpan.FromSeconds(1d / _currentAction.Fps);
-        _accumulated += elapsed;
-
-        while (_accumulated >= frameDuration && IsPlaying)
-        {
-            _accumulated -= frameDuration;
-            AdvanceFrame();
-        }
-    }
-
-    private void AdvanceFrame()
-    {
-        if (_currentAction is null)
+        var frameTicks = Math.Max(1, TimeSpan.FromSeconds(1d / _currentAction.Fps).Ticks);
+        // Skip obsolete frames after a stall instead of replaying every missed frame on the UI thread.
+        var framesToAdvance = elapsed.Ticks / frameTicks;
+        var remainingTicks = _accumulated.Ticks + elapsed.Ticks % frameTicks;
+        framesToAdvance += remainingTicks / frameTicks;
+        _accumulated = TimeSpan.FromTicks(remainingTicks % frameTicks);
+        if (framesToAdvance == 0)
         {
             return;
         }
 
-        var nextFrame = CurrentFrameIndex + 1;
-
-        if (nextFrame >= _currentAction.FramePaths.Count)
+        var frameCount = _currentAction.FramePaths.Count;
+        int nextFrame;
+        if (_currentAction.Loop)
         {
-            if (!_currentAction.Loop)
+            nextFrame = (int)((CurrentFrameIndex + framesToAdvance % frameCount) % frameCount);
+        }
+        else
+        {
+            var remainingFrames = frameCount - 1 - CurrentFrameIndex;
+            if (framesToAdvance > remainingFrames)
             {
                 IsPlaying = false;
-                return;
+                _accumulated = TimeSpan.Zero;
             }
 
-            nextFrame = 0;
+            nextFrame = CurrentFrameIndex + (int)Math.Min(framesToAdvance, remainingFrames);
         }
 
-        CurrentFrameIndex = nextFrame;
-        RaiseFrameChanged();
+        if (nextFrame != CurrentFrameIndex)
+        {
+            CurrentFrameIndex = nextFrame;
+            RaiseFrameChanged();
+        }
     }
 
     private void RaiseFrameChanged()
@@ -133,4 +137,3 @@ public sealed class FrameAnimationPlayer
         int Fps,
         bool Loop);
 }
-

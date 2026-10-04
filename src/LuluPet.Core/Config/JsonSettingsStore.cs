@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LuluPet.Core.Reminders;
+using LuluPet.Core.Storage;
 
 namespace LuluPet.Core.Config;
 
@@ -53,15 +54,7 @@ public sealed class JsonSettingsStore
     public void Save(AppSettings settings)
     {
         var normalized = Normalize(settings);
-        var directory = Path.GetDirectoryName(_settingsPath);
-
-        if (!string.IsNullOrWhiteSpace(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-
-        var json = JsonSerializer.Serialize(normalized, JsonOptions);
-        File.WriteAllText(_settingsPath, json);
+        AtomicJsonFile.Write(_settingsPath, normalized, JsonOptions);
     }
 
     private static AppSettings Normalize(AppSettings? settings)

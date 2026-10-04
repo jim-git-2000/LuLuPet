@@ -60,7 +60,9 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 - 复制文本后会自动记录到历史中。
 - 点击某条历史会立即把该文本写回系统剪切板。
 - 重复文本会移动到最上方，不会重复占用列表。
+- 保留文本原有的缩进、首尾空格和换行；纯空白文本不记录。内容与首条历史相同时不重复刷新时间或写盘。
 - 历史会保存到本地，重启后恢复最近 100 条。
+- 读取历史时忽略空记录、空文本和重复项；无法解析的历史文件按空历史处理，不阻止启动。
 
 剪切板历史文件位置：
 
@@ -141,11 +143,14 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 %LOCALAPPDATA%\LuluPet\crash.log
 ```
 
+`settings.json` 和 `clipboard-history.json` 保存时先写入同目录临时文件，写入成功后再替换正式文件，减少写入失败导致原文件被截断的风险。
+
 ## 项目架构
 
 ```text
 src/
   LuluPet.App/      WPF 桌面应用、主窗口、气泡面板、托盘、交互逻辑
+    Services/       系统剪切板读写与监听、文件中转、WPF 屏幕边界适配
   LuluPet.Core/     动画播放器、状态机、配置、剪切板、文件中转、对白、SQLite 持久化
   LuluPet.Win32/    Windows API 封装：窗口样式、点击穿透、开机启动
 assets/
@@ -194,6 +199,8 @@ PetStateMachine
   -> PetImage.Source
 ```
 
+`MainWindow` 协调面板和交互，`ClipboardService` 集中处理系统剪切板文本、文件和图片的读写、格式回退及有限重试；`ClipboardHistory` 负责原文去重和容量限制，两个 JSON 存储共用 `AtomicJsonFile` 写入逻辑。动画播放器按累计时间计算当前帧，一次更新最多通知一帧，避免系统休眠或界面卡顿后集中补播过期帧。
+
 交互动作不会进入核心状态机枚举，而是由 `MainWindow` 作为临时动作播放：
 
 - click -> `Happy` / `Surprised`（随机选择并自动回退）
@@ -206,7 +213,6 @@ PetStateMachine
 - `Idle`
 - `Walk`
 - `Sleep`
-- `Happy` / `Eat` / `Drag` / `Angry` / `Surprised`
 
 窗口行为：
 
@@ -238,6 +244,15 @@ dotnet publish src/LuluPet.App/LuluPet.App.csproj -c Release -r win-x64 --self-c
 ```
 
 Ubuntu 本机如果缺少 `Microsoft.NET.Sdk.WindowsDesktop`，完整 WPF 构建会失败，这是预期限制。最终发布以 GitHub Actions Windows 构建为准。
+
+已有依赖还原产物时，本地优先执行：
+
+```bash
+dotnet test tests/LuluPet.Core.Tests/LuluPet.Core.Tests.csproj --no-restore
+git diff --check
+```
+
+测试验证须看到实际执行的测试数量和结果；缺少 `obj/project.assets.json` 时，某些 SDK 的 `dotnet test --no-restore` 可能空跑并返回成功，不能据此判断测试通过。不要为本地验证安装或升级 SDK、workload 或依赖；完整还原、测试和 WPF 发布交给 Windows CI。
 
 ## 发布和回滚
 

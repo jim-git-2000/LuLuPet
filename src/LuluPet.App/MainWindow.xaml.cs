@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -24,8 +22,6 @@ using LuluPet.Core.Storage;
 using LuluPet.App.Services;
 using LuluPet.Win32;
 using Forms = System.Windows.Forms;
-using WpfClipboard = System.Windows.Clipboard;
-using WpfTextDataFormat = System.Windows.TextDataFormat;
 
 namespace LuluPet.App;
 
@@ -101,8 +97,6 @@ public partial class MainWindow : System.Windows.Window
     private const double ToolPanelColumnWidth = 324;
     private const double DragThreshold = 4;
     private const double WindowPositionEpsilon = 0.1;
-    private const int ClipboardWriteMaxAttempts = 6;
-    private const int ClipboardWriteRetryDelayMilliseconds = 25;
     private static readonly TimeSpan InteractionAnimationDuration = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan BubbleVisibleDuration = TimeSpan.FromSeconds(4);
     private static readonly TimeSpan PeriodicSpeechInterval = TimeSpan.FromSeconds(30);
@@ -1604,9 +1598,11 @@ public partial class MainWindow : System.Windows.Window
             or UnauthorizedAccessException
             or NotSupportedException
             or InvalidOperationException
+            or Win32Exception
             or System.Security.SecurityException)
         {
             Debug.WriteLine($"Failed to open file transit folder: {exception.Message}");
+            FileTransitPanel.SetStatus("打开文件夹失败");
         }
     }
 
@@ -1621,6 +1617,7 @@ public partial class MainWindow : System.Windows.Window
             or UnauthorizedAccessException
             or NotSupportedException
             or InvalidOperationException
+            or Win32Exception
             or System.Security.SecurityException)
         {
             Debug.WriteLine($"Failed to open file transit file: {exception.Message}");
@@ -1638,7 +1635,7 @@ public partial class MainWindow : System.Windows.Window
                 return;
             }
 
-            SetClipboardFileCopy(path);
+            ClipboardService.SetFileCopy(path);
             FileTransitPanel.SetStatus("已复制文件");
         }
         catch (Exception exception) when (exception is IOException
@@ -1680,7 +1677,7 @@ public partial class MainWindow : System.Windows.Window
     {
         try
         {
-            var filePaths = GetClipboardFileDropList();
+            var filePaths = ClipboardService.GetFileDropList();
             if (filePaths.Count > 0)
             {
                 var copiedCount = _fileTransitService.AddFiles(filePaths);
@@ -1691,7 +1688,7 @@ public partial class MainWindow : System.Windows.Window
                 return;
             }
 
-            var imageBytes = GetClipboardImagePngBytes();
+            var imageBytes = ClipboardService.GetImagePngBytes();
             if (imageBytes is not null)
             {
                 AddClipboardImageToTransit(imageBytes);
@@ -1721,115 +1718,11 @@ public partial class MainWindow : System.Windows.Window
         _fileTransitService.AddFileBytes(fileName, imageBytes);
     }
 
-    private static IReadOnlyList<string> GetClipboardFileDropList()
-    {
-        try
-        {
-            return ReadClipboardWithRetry(ReadWpfClipboardFileDropList);
-        }
-        catch (Exception exception) when (exception is ExternalException or InvalidOperationException)
-        {
-            return ReadClipboardWithRetry(ReadFormsClipboardFileDropList);
-        }
-    }
-
-    private static IReadOnlyList<string> ReadWpfClipboardFileDropList()
-    {
-        return WpfClipboard.ContainsFileDropList()
-            ? NormalizeClipboardFileDropList(WpfClipboard.GetFileDropList())
-            : Array.Empty<string>();
-    }
-
-    private static IReadOnlyList<string> ReadFormsClipboardFileDropList()
-    {
-        return Forms.Clipboard.ContainsFileDropList()
-            ? NormalizeClipboardFileDropList(Forms.Clipboard.GetFileDropList())
-            : Array.Empty<string>();
-    }
-
-    private static IReadOnlyList<string> NormalizeClipboardFileDropList(StringCollection fileDropList)
-    {
-        return fileDropList
-            .Cast<string>()
-            .Where(File.Exists)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToArray();
-    }
-
-    private static byte[]? GetClipboardImagePngBytes()
-    {
-        try
-        {
-            var imageBytes = ReadClipboardWithRetry(ReadFormsClipboardImagePngBytes);
-            if (imageBytes is not null)
-            {
-                return imageBytes;
-            }
-        }
-        catch (Exception exception) when (exception is ExternalException
-            or InvalidOperationException
-            or ArgumentException)
-        {
-            Debug.WriteLine($"Failed to read clipboard image through Windows Forms: {exception.Message}");
-        }
-
-        return ReadClipboardWithRetry(ReadWpfClipboardImagePngBytes);
-    }
-
-    private static byte[]? ReadFormsClipboardImagePngBytes()
-    {
-        if (!Forms.Clipboard.ContainsImage())
-        {
-            return null;
-        }
-
-        using var image = Forms.Clipboard.GetImage();
-        if (image is null)
-        {
-            return null;
-        }
-
-        using var bitmap = new Bitmap(
-            image.Width,
-            image.Height,
-            global::System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-        using (var graphics = Graphics.FromImage(bitmap))
-        {
-            graphics.Clear(System.Drawing.Color.Transparent);
-            graphics.DrawImage(image, 0, 0, image.Width, image.Height);
-        }
-
-        using var stream = new MemoryStream();
-        bitmap.Save(stream, ImageFormat.Png);
-        return stream.ToArray();
-    }
-
-    private static byte[]? ReadWpfClipboardImagePngBytes()
-    {
-        if (!WpfClipboard.ContainsImage())
-        {
-            return null;
-        }
-
-        var image = WpfClipboard.GetImage();
-        if (image is null)
-        {
-            return null;
-        }
-
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(image));
-
-        using var stream = new MemoryStream();
-        encoder.Save(stream);
-        return stream.ToArray();
-    }
-
     private void CopyClipboardHistoryText(string text)
     {
         try
         {
-            WriteClipboardWithRetry(() => WpfClipboard.SetText(text, WpfTextDataFormat.UnicodeText));
+            ClipboardService.SetText(text);
             ClipboardPanel.SetStatus("已复制到剪切板");
         }
         catch (Exception exception) when (exception is ArgumentException
@@ -1839,73 +1732,6 @@ public partial class MainWindow : System.Windows.Window
             Debug.WriteLine($"Failed to copy clipboard history text: {exception.Message}");
             ClipboardPanel.SetStatus("复制失败");
         }
-    }
-
-    private static void SetClipboardFileCopy(string path)
-    {
-        var fileDropList = new StringCollection
-        {
-            path
-        };
-
-        try
-        {
-            var dataObject = new Forms.DataObject();
-            dataObject.SetFileDropList(fileDropList);
-            dataObject.SetData(
-                "Preferred DropEffect",
-                new MemoryStream(BitConverter.GetBytes((int)Forms.DragDropEffects.Copy)));
-
-            WriteClipboardWithRetry(() => Forms.Clipboard.SetDataObject(dataObject, true));
-        }
-        catch (Exception exception) when (exception is ExternalException
-            or InvalidOperationException
-            or ArgumentException
-            or NotSupportedException)
-        {
-            WriteClipboardWithRetry(() => Forms.Clipboard.SetFileDropList(fileDropList));
-        }
-    }
-
-    private static void WriteClipboardWithRetry(Action writeClipboard)
-    {
-        for (var attempt = 1; attempt <= ClipboardWriteMaxAttempts; attempt++)
-        {
-            try
-            {
-                writeClipboard();
-                return;
-            }
-            catch (ExternalException) when (attempt < ClipboardWriteMaxAttempts)
-            {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
-            }
-            catch (InvalidOperationException) when (attempt < ClipboardWriteMaxAttempts)
-            {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
-            }
-        }
-    }
-
-    private static T ReadClipboardWithRetry<T>(Func<T> readClipboard)
-    {
-        for (var attempt = 1; attempt <= ClipboardWriteMaxAttempts; attempt++)
-        {
-            try
-            {
-                return readClipboard();
-            }
-            catch (ExternalException) when (attempt < ClipboardWriteMaxAttempts)
-            {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
-            }
-            catch (InvalidOperationException) when (attempt < ClipboardWriteMaxAttempts)
-            {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
-            }
-        }
-
-        return readClipboard();
     }
 
     private void StartClipboardMonitor()

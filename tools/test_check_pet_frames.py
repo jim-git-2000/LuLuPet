@@ -3,12 +3,51 @@ import tempfile
 import unittest
 import json
 import math
+import shutil
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-from check_pet_frames import ACTIONS, inspect
+from check_pet_frames import ACTIONS, OVERLAYS, inspect
 from rebuild_pet_frames import sleep_bubble
+
+
+class SpriteChecks(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name) / 'pet'
+        shutil.copytree(Path(__file__).resolve().parents[1] / 'assets' / 'pet', self.root)
+
+    def test_runtime_layers_match_standing_baseline_and_face_masks(self):
+        report, errors = inspect(self.root)
+        self.assertEqual([], errors)
+        self.assertEqual(set(ACTIONS) | set(OVERLAYS), set(report))
+        self.assertTrue(all(entry['green_pixels'] == 0 for entry in report.values()))
+
+    def test_rejects_a_shifted_sprite_a_missing_layer_and_extra_files(self):
+        with Image.open(self.root / 'idle.png') as frame:
+            shifted = ImageChops.offset(frame, 0, 2)
+        shifted.save(self.root / 'idle.png')
+        (self.root / 'chew.png').rename(self.root / 'extra.png')
+        (self.root / 'drag.png').write_bytes(b'invalid png')
+        _, errors = inspect(self.root)
+        self.assertTrue(any('idle' in e and '基线' in e for e in errors))
+        self.assertTrue(any('chew' in e and '读取失败' in e for e in errors))
+        self.assertTrue(any('drag' in e and '读取失败' in e for e in errors))
+        self.assertTrue(any('多余' in e for e in errors))
+
+    def test_rejects_spill_wrong_dimensions_and_escaping_expression(self):
+        with Image.open(self.root / 'eat.png') as original:
+            image = original.copy()
+        ImageDraw.Draw(image).rectangle((200, 140, 320, 180), fill=(0, 0, 0, 0))
+        image.putpixel((256, 200), (0, 255, 0, 255))
+        image.save(self.root / 'eat.png')
+        Image.new('RGBA', (73, 32)).save(self.root / 'chew.png')
+        _, errors = inspect(self.root)
+        self.assertTrue(any('blink' in e and '超出 eat' in e for e in errors))
+        self.assertTrue(any('eat' in e and '绿幕残留' in e for e in errors))
+        self.assertTrue(any('chew' in e and '72x32' in e for e in errors))
 
 
 class PetFrameChecks(unittest.TestCase):

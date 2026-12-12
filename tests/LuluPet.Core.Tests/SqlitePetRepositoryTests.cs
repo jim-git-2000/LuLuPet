@@ -89,6 +89,33 @@ public sealed class SqlitePetRepositoryTests
     }
 
     [Fact]
+    public void BackgroundWritesAreVisibleInOrderAfterReopening()
+    {
+        var path = CreateDatabasePath();
+        var repository = new SqlitePetRepository(path);
+        repository.Initialize();
+        var when = DateTimeOffset.Parse("2026-06-24T09:30:00Z");
+        var day = new DateOnly(2026, 6, 24);
+        var writes = new BackgroundWriter<Action>(write => write());
+        for (var index = 0; index < 12; index++)
+        {
+            var interaction = new PetInteraction("click", $"click {index}", "Happy", -72, 15, when.AddSeconds(index));
+            writes.Enqueue(() => repository.RecordInteraction(interaction));
+        }
+        writes.Enqueue(() => repository.AddCompanionSeconds(day, 12, when));
+        writes.Enqueue(() => repository.SaveStatus(new PetStatus("Idle", -72, 15, when)));
+        writes.Dispose();
+        Assert.True(writes.LastError is null);
+
+        var reopened = new SqlitePetRepository(path);
+        reopened.Initialize();
+        Assert.Equal(12, reopened.LoadProfile().InteractionCount);
+        Assert.Equal("click 11", Assert.Single(reopened.LoadRecentInteractions(1)).Message);
+        Assert.Equal(12, reopened.LoadCompanionDayStats(day).TotalSeconds);
+        Assert.Equal(-72, reopened.LoadStatus().WindowLeft);
+    }
+
+    [Fact]
     public void CompanionDayStats_SeparatesDifferentDates()
     {
         var databasePath = CreateDatabasePath();

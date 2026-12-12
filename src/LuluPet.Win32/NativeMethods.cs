@@ -17,6 +17,8 @@ public static class NativeMethods
     public const uint SwpNoActivate = 0x0010;
     public const uint SwpNoOwnerZOrder = 0x0200;
 
+    public const int WmPaint = 0x000F;
+    public const int WmDisplayChange = 0x007E;
     public const int WmClipboardUpdate = 0x031D;
 
     public static nint GetWindowLongPtr(nint hwnd, int index)
@@ -63,4 +65,7 @@ public static class NativeMethods
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool RemoveClipboardFormatListener(nint hwnd);
+
+    [DllImport("user32.dll")]
+    public static extern uint GetClipboardSequenceNumber();
 }

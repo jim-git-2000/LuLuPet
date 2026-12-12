@@ -4,7 +4,10 @@ namespace LuluPet.Core.Storage;
 
 internal static class AtomicJsonFile
 {
-    public static void Write<T>(string path, T value, JsonSerializerOptions options)
+    public static void Write<T>(string path, T value, JsonSerializerOptions options) =>
+        Write(path, stream => JsonSerializer.Serialize(stream, value, options));
+
+    public static void Write(string path, Action<Stream> serialize)
     {
         var destinationPath = Path.GetFullPath(path);
         var directory = Path.GetDirectoryName(destinationPath)!;
@@ -16,7 +19,7 @@ internal static class AtomicJsonFile
         {
             using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
-                JsonSerializer.Serialize(stream, value, options);
+                serialize(stream);
                 stream.Flush(flushToDisk: true);
             }
 

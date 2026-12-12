@@ -7,7 +7,7 @@ namespace LuluPet.App.Services;
 
 public sealed class FileTransitService
 {
-    private string _folderPath;
+    private readonly string _folderPath;
 
     public FileTransitService(string? configuredFolderPath)
     {
@@ -18,18 +18,12 @@ public sealed class FileTransitService
 
     public string FolderPath => _folderPath;
 
-    public void SetFolderPath(string? configuredFolderPath)
-    {
-        _folderPath = string.IsNullOrWhiteSpace(configuredFolderPath)
-            ? LuluPetDataPaths.GetDefaultFileTransitFolderPath()
-            : configuredFolderPath;
-    }
-
     public FileTransitSnapshot LoadSnapshot()
     {
         EnsureFolderExists();
 
-        var items = Directory.EnumerateFiles(_folderPath)
+        var items = new DirectoryInfo(_folderPath).EnumerateFiles()
+            .Where(info => !FileTransitWriter.IsTemporary(info.Name))
             .Select(CreateItem)
             .OrderByDescending(item => item.ModifiedAt)
             .ThenBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase)
@@ -50,32 +44,19 @@ public sealed class FileTransitService
                 continue;
             }
 
-            var destinationPath = FileTransitPathResolver.GetAvailableDestinationPath(
-                _folderPath,
-                Path.GetFileName(path),
-                File.Exists);
-            File.Copy(path, destinationPath, overwrite: false);
+            FileTransitWriter.Copy(_folderPath, path);
             copiedCount++;
         }
 
         return copiedCount;
     }
 
-    public string AddFileBytes(string sourceFileName, byte[] content)
+    public string AddFileBytes(string sourceFileName, ReadOnlyMemory<byte> content)
     {
-        if (content.Length == 0)
-        {
+        if (content.IsEmpty)
             throw new ArgumentException("File content cannot be empty.", nameof(content));
-        }
 
-        EnsureFolderExists();
-
-        var destinationPath = FileTransitPathResolver.GetAvailableDestinationPath(
-            _folderPath,
-            sourceFileName,
-            File.Exists);
-        File.WriteAllBytes(destinationPath, content);
-        return destinationPath;
+        return FileTransitWriter.Write(_folderPath, sourceFileName, stream => stream.Write(content.Span));
     }
 
     public void OpenFolder()
@@ -95,7 +76,7 @@ public sealed class FileTransitService
     {
         if (!File.Exists(path))
         {
-            return;
+            throw new FileNotFoundException("The transit file was removed.", path);
         }
 
         var startInfo = new ProcessStartInfo
@@ -130,9 +111,8 @@ public sealed class FileTransitService
             : $"{value:0.#} {units[unitIndex]}";
     }
 
-    private static FileTransitItem CreateItem(string path)
+    private static FileTransitItem CreateItem(FileInfo info)
     {
-        var info = new FileInfo(path);
         return new FileTransitItem(
             info.Name,
             info.FullName,

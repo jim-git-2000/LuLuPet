@@ -24,6 +24,17 @@ public sealed class ReminderScheduler
 
     public ReminderSettings Settings => _settings.Clone();
 
+    public TimeSpan? NextDueIn
+    {
+        get
+        {
+            TimeSpan? due = PomodoroPhase == PomodoroPhase.Off ? null : PomodoroRemaining;
+            if (_settings.WaterReminderEnabled && (due is null || WaterRemaining < due)) due = WaterRemaining;
+            if (_settings.StandReminderEnabled && (due is null || StandRemaining < due)) due = StandRemaining;
+            return due;
+        }
+    }
+
     public ReminderEvent? SetPomodoroEnabled(bool enabled)
     {
         if (enabled)
@@ -107,6 +118,15 @@ public sealed class ReminderScheduler
             return Array.Empty<ReminderEvent>();
         }
 
+        if (NextDueIn is not { } due) return Array.Empty<ReminderEvent>();
+        if (elapsed < due)
+        {
+            if (PomodoroPhase != PomodoroPhase.Off) PomodoroRemaining -= elapsed;
+            if (_settings.WaterReminderEnabled) WaterRemaining -= elapsed;
+            if (_settings.StandReminderEnabled) StandRemaining -= elapsed;
+            return Array.Empty<ReminderEvent>();
+        }
+
         var events = new List<ReminderEvent>(capacity: 3);
 
         TickPomodoro(elapsed, events);
@@ -177,7 +197,7 @@ public sealed class ReminderScheduler
             "噜噜提醒你喝水啦。",
             "reminder_water",
             "Happy"));
-        WaterRemaining = Minutes(_settings.WaterReminderMinutes);
+        WaterRemaining = NextPeriod(WaterRemaining, _settings.WaterReminderMinutes);
     }
 
     private void TickStand(TimeSpan elapsed, ICollection<ReminderEvent> events)
@@ -198,7 +218,13 @@ public sealed class ReminderScheduler
             "起来活动一下，伸个懒腰吧。",
             "reminder_stand",
             "Happy"));
-        StandRemaining = Minutes(_settings.StandReminderMinutes);
+        StandRemaining = NextPeriod(StandRemaining, _settings.StandReminderMinutes);
+    }
+
+    private static TimeSpan NextPeriod(TimeSpan remaining, int minutes)
+    {
+        var period = Minutes(minutes);
+        return period + TimeSpan.FromTicks(remaining.Ticks % period.Ticks);
     }
 
     private void StartFocus()

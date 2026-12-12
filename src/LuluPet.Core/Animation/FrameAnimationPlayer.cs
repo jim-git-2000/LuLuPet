@@ -3,7 +3,7 @@ namespace LuluPet.Core.Animation;
 public sealed class FrameAnimationPlayer
 {
     private readonly Dictionary<string, AnimationAction> _actions = new(StringComparer.OrdinalIgnoreCase);
-    private TimeSpan _accumulated;
+    private long _fraction;
     private AnimationAction? _currentAction;
 
     public string CurrentAction => _currentAction?.Name ?? string.Empty;
@@ -65,7 +65,7 @@ public sealed class FrameAnimationPlayer
 
         _currentAction = action;
         CurrentFrameIndex = 0;
-        _accumulated = TimeSpan.Zero;
+        _fraction = 0;
         IsPlaying = true;
         RaiseFrameChanged();
     }
@@ -73,7 +73,7 @@ public sealed class FrameAnimationPlayer
     public void Stop()
     {
         IsPlaying = false;
-        _accumulated = TimeSpan.Zero;
+        _fraction = 0;
     }
 
     public void Tick(TimeSpan elapsed)
@@ -83,12 +83,10 @@ public sealed class FrameAnimationPlayer
             return;
         }
 
-        var frameTicks = Math.Max(1, TimeSpan.FromSeconds(1d / _currentAction.Fps).Ticks);
-        // Skip obsolete frames after a stall instead of replaying every missed frame on the UI thread.
-        var framesToAdvance = elapsed.Ticks / frameTicks;
-        var remainingTicks = _accumulated.Ticks + elapsed.Ticks % frameTicks;
-        framesToAdvance += remainingTicks / frameTicks;
-        _accumulated = TimeSpan.FromTicks(remainingTicks % frameTicks);
+        // Fractions of a frame are exact even when the frame period is not a whole number of ticks.
+        var scaled = (Int128)elapsed.Ticks * _currentAction.Fps + _fraction;
+        var framesToAdvance = scaled / TimeSpan.TicksPerSecond;
+        _fraction = (long)(scaled % TimeSpan.TicksPerSecond);
         if (framesToAdvance == 0)
         {
             return;
@@ -106,10 +104,11 @@ public sealed class FrameAnimationPlayer
             if (framesToAdvance > remainingFrames)
             {
                 IsPlaying = false;
-                _accumulated = TimeSpan.Zero;
+                _fraction = 0;
+                framesToAdvance = remainingFrames;
             }
 
-            nextFrame = CurrentFrameIndex + (int)Math.Min(framesToAdvance, remainingFrames);
+            nextFrame = CurrentFrameIndex + (int)framesToAdvance;
         }
 
         if (nextFrame != CurrentFrameIndex)

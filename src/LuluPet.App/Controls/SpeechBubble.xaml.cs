@@ -48,11 +48,7 @@ public partial class SpeechBubble : System.Windows.Controls.UserControl
             BubbleBackground.Visibility = Visibility.Visible;
             FallbackBackground.Visibility = Visibility.Collapsed;
         }
-        catch (IOException)
-        {
-            UseFallbackBackground();
-        }
-        catch (ArgumentException)
+        catch (Exception error) when (Services.PetTextureStore.IsLoadError(error))
         {
             UseFallbackBackground();
         }

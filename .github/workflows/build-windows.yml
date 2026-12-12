@@ -10,6 +10,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      compare_performance:
+        description: 'Measure idle CPU, memory and installed bytes against 1a9fce8'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -32,7 +37,7 @@ jobs:
         run: |
           $releaseNotesPath = "docs/releases/$env:RELEASE_TAG.md"
           if (!(Test-Path $releaseNotesPath)) {
-            throw "Release notes are required for tag $env:RELEASE_TAG: $releaseNotesPath"
+            throw "Release notes are required for tag ${env:RELEASE_TAG}: $releaseNotesPath"
           }
 
           if ([string]::IsNullOrWhiteSpace((Get-Content $releaseNotesPath -Raw))) {
@@ -44,144 +49,64 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
+      - name: Build x64 compositor
+        shell: cmd
+        run: call tools\build-composition.cmd
+
       - name: Restore
         run: dotnet restore
 
       - name: Test
         run: dotnet test --configuration Release --no-restore
 
-      - name: Publish
-        run: >
-          dotnet publish src/LuluPet.App/LuluPet.App.csproj
-          -c Release
-          -r win-x64
-          --self-contained true
-          /p:PublishSingleFile=true
-          /p:IncludeNativeLibrariesForSelfExtract=true
-          /p:EnableWindowsTargeting=true
-          -o publish/win-x64
+      - name: Check preview against current animation tracks
+        run: dotnet run --project tools/LuluPet.MotionPreview -c Release -- --check
 
-      - name: Copy runtime assets
+      - name: Exercise WPF and DirectComposition
+        run: dotnet run --project tools/LuluPet.WindowsCheck -c Release
+
+      - name: Publish and verify both packages
         shell: pwsh
         run: |
-          $publishDir = "publish/win-x64"
-          $assetsDir = Join-Path $publishDir "Assets"
-
-          New-Item -ItemType Directory -Path $assetsDir -Force | Out-Null
-
-          $assetGroups = @(
-            @{ Source = "assets/icons"; Target = "Assets/icons" },
-            @{ Source = "assets/ui"; Target = "Assets/ui" },
-            @{ Source = "assets/dialogues"; Target = "Assets/dialogues" },
-            @{ Source = "assets/pet"; Target = "Assets/pet" }
-          )
-
-          foreach ($assetGroup in $assetGroups) {
-            $source = $assetGroup.Source
-            $target = Join-Path $publishDir $assetGroup.Target
-
-            if (!(Test-Path $source)) {
-              throw "Required asset source not found: $source"
-            }
-
-            if (Test-Path $target) {
-              Remove-Item $target -Recurse -Force
-            }
-
-            New-Item -ItemType Directory -Path $target -Force | Out-Null
-            Copy-Item (Join-Path $source "*") $target -Recurse -Force
+          Add-Content $env:GITHUB_STEP_SUMMARY "Package | Assets (bytes) | Extracted (bytes) | Zip (bytes)"
+          Add-Content $env:GITHUB_STEP_SUMMARY "--- | ---: | ---: | ---:"
+          foreach ($flavor in @("standalone", "lite")) {
+            $selfContained = if ($flavor -eq "standalone") { "true" } else { "false" }
+            $name = if ($flavor -eq "standalone") { $env:PACKAGE_NAME } else { "$env:PACKAGE_NAME-lite" }
+            $arguments = @(
+              "publish", "src/LuluPet.App/LuluPet.App.csproj", "-c", "Release", "-r", "win-x64",
+              "--self-contained", $selfContained,
+              "/p:PublishSingleFile=true", "/p:IncludeNativeLibrariesForSelfExtract=true",
+              "/p:EnableWindowsTargeting=true", "/p:DebugType=None",
+              "-o", "publish/$flavor"
+            )
+            dotnet @arguments
+            if ($LASTEXITCODE -ne 0) { throw "Failed to publish $flavor" }
+            ./tools/package-windows.ps1 -PackageName $name -Flavor $flavor
           }
 
-          Copy-Item "settings.json" (Join-Path $publishDir "settings.json") -Force
+      - name: Checkout performance baseline
+        if: github.event_name == 'workflow_dispatch' && inputs.compare_performance
+        uses: actions/checkout@v7
+        with:
+          ref: 1a9fce806282ea79c7d62c3c772c30c297bf58e8
+          path: publish/baseline-src
+          persist-credentials: false
 
-      - name: Verify artifact
+      - name: Compare idle process metrics
+        if: github.event_name == 'workflow_dispatch' && inputs.compare_performance
         shell: pwsh
+        timeout-minutes: 8
+        env:
+          LULUPET_RUNNER: ${{ runner.environment }}
         run: |
-          if (!(Test-Path "publish/win-x64/LuluPet.exe")) {
-            Get-ChildItem "publish/win-x64" -Recurse | Select-Object FullName, Length
-            throw "LuluPet.exe not found"
-          }
-          $file = Get-Item "publish/win-x64/LuluPet.exe"
-          if ($file.Length -lt 1MB) {
-            throw "LuluPet.exe is suspiciously small"
-          }
-          Get-FileHash "publish/win-x64/LuluPet.exe" -Algorithm SHA256 |
-            Tee-Object -FilePath "publish/win-x64/LuluPet.exe.sha256.txt"
-
-          $buildMetadata = [ordered]@{
-            schemaVersion = 1
-            tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { $null }
-            commit = $env:GITHUB_SHA
-            builtAtUtc = (Get-Date).ToUniversalTime().ToString("o")
-            runtimeIdentifier = "win-x64"
-          }
-          $buildMetadata | ConvertTo-Json | Set-Content "publish/win-x64/release-metadata.json" -Encoding utf8
-
-          $requiredPaths = @(
-            "publish/win-x64/Assets/icons/app.ico",
-            "publish/win-x64/Assets/ui/bubble_default.png",
-            "publish/win-x64/Assets/dialogues/lines.json",
-            "publish/win-x64/Assets/pet/idle/lulu_idle_0001.png",
-            "publish/win-x64/release-metadata.json",
-            "publish/win-x64/settings.json"
-          )
-
-          foreach ($requiredPath in $requiredPaths) {
-            if (!(Test-Path $requiredPath)) {
-              Get-ChildItem "publish/win-x64" -Recurse | Select-Object FullName, Length
-              throw "Required runtime asset not found: $requiredPath"
-            }
-          }
-
-      - name: Package release zip
-        shell: pwsh
-        run: |
-          $packageRoot = "publish/package/$env:PACKAGE_NAME"
-          $packageZip = "publish/$env:PACKAGE_NAME.zip"
-          if (Test-Path $packageRoot) {
-            Remove-Item $packageRoot -Recurse -Force
-          }
-          New-Item -ItemType Directory -Path $packageRoot | Out-Null
-          Copy-Item "publish/win-x64/*" $packageRoot -Recurse
-
-          if (Test-Path $packageZip) {
-            Remove-Item $packageZip -Force
-          }
-          Compress-Archive -Path "$packageRoot/*" -DestinationPath $packageZip -CompressionLevel Optimal
-
-          $zipFile = Get-Item $packageZip
-          if ($zipFile.Length -lt 1MB) {
-            throw "$packageZip is suspiciously small"
-          }
-
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip = [System.IO.Compression.ZipFile]::OpenRead($packageZip)
-          try {
-            $entries = $zip.Entries | ForEach-Object { $_.FullName }
-            if (!($entries -contains "LuluPet.exe")) {
-              throw "LuluPet.exe not found in package zip"
-            }
-            if (!($entries | Where-Object { $_ -like "Assets/pet/*" })) {
-              throw "Assets/pet frames not found in package zip"
-            }
-            if (!($entries | Where-Object { $_ -like "Assets/ui/*" })) {
-              throw "Assets/ui files not found in package zip"
-            }
-            if (!($entries | Where-Object { $_ -like "Assets/icons/*" })) {
-              throw "Assets/icons files not found in package zip"
-            }
-            if (!($entries -contains "settings.json")) {
-              throw "settings.json not found in package zip"
-            }
-            if (!($entries -contains "release-metadata.json")) {
-              throw "release-metadata.json not found in package zip"
-            }
-          } finally {
-            $zip.Dispose()
-          }
-
-          Get-FileHash $packageZip -Algorithm SHA256 |
-            Tee-Object -FilePath "$packageZip.sha256.txt"
+          dotnet publish publish/baseline-src/src/LuluPet.App/LuluPet.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:DebugType=None -o publish/baseline
+          if ($LASTEXITCODE -ne 0) { throw "Failed to publish baseline" }
+          $baseline = "publish/baseline"
+          New-Item -ItemType Directory -Force "$baseline/Assets" | Out-Null
+          Copy-Item "publish/baseline-src/assets/*" "$baseline/Assets/" -Recurse -Force
+          Copy-Item "publish/baseline-src/settings.json" "$baseline/settings.json" -Force
+          ./tools/measure-windows.ps1 -CompareBuilds
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -190,6 +115,9 @@ jobs:
           path: |
             publish/${{ env.PACKAGE_NAME }}.zip
             publish/${{ env.PACKAGE_NAME }}.zip.sha256.txt
+            publish/${{ env.PACKAGE_NAME }}-lite.zip
+            publish/${{ env.PACKAGE_NAME }}-lite.zip.sha256.txt
+            publish/idle-metrics.json
           retention-days: 14
 
       - name: Create GitHub Release
@@ -202,7 +130,9 @@ jobs:
           $packageZip = "publish/$env:PACKAGE_NAME.zip"
           $assets = @(
             $packageZip,
-            "$packageZip.sha256.txt"
+            "$packageZip.sha256.txt",
+            "publish/$env:PACKAGE_NAME-lite.zip",
+            "publish/$env:PACKAGE_NAME-lite.zip.sha256.txt"
           )
           $releaseNotesPath = "docs/releases/$env:RELEASE_TAG.md"
           $notes = Get-Content $releaseNotesPath -Raw

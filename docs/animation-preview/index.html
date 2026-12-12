@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>噜噜的动作图鉴 · LuluPet</title>
+<style>
+:root{color-scheme:light;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;--ink:#3b2f22;--muted:#786e61;--line:#e6dfd2;--orange:#dd6320}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:var(--ink)}
+main{max-width:1060px;padding:clamp(18px,4vw,46px) 28px;margin:auto}
+header,.row,.controls,.group,.card{display:flex;align-items:center}
+header,.row,.controls{justify-content:space-between}
+header{margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.7px}
+.brand b{font-weight:800}
+.brand:before{content:"";width:27px;height:24px;border-radius:48%;background:radial-gradient(circle at 35% 27%,#ffdf7d,#ffa115 60%,#f98110);transform:rotate(-9deg);box-shadow:0 -7px 0 -6px #6f8238}
+h1{font-size:16px;font-weight:500;letter-spacing:1px;color:var(--muted);margin:0;padding-left:14px;border-left:1px solid #d6cdbd}
+button,select,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--orange)}
+button,select{background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 13px;font-weight:500;font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f3a65d;outline-offset:3px}
+button:hover,select:hover{background:#f0ebe2}
+button[aria-pressed=true]{background:#f9e1c7;color:#92400c}
+.group{gap:4px}
+.group.surface{background:white;border:1px solid var(--line);border-radius:13px;padding:3px}
+.surface button{padding:5px 14px}
+.book{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:stretch}
+.viewer,.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.viewer{box-shadow:0 10px 30px #5c422009;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;display:flex;justify-content:center;align-items:center;min-height:320px;background:radial-gradient(ellipse at 50% 45%,#fffdf3,#f7edd6)}
+.stage.dark{background:radial-gradient(ellipse at 50% 45%,#424553,#222431);color:#f9f1dc}
+.stage.grid{background-color:white;background-image:conic-gradient(#e8e6e2 25%,transparent 0 50%,#e8e6e2 0 75%,transparent 0);background-size:32px 32px}
+canvas{width:min(84%,416px);display:block;height:auto;position:relative;z-index:1}
+.stage label{position:absolute;top:20px;left:22px;font-size:14px;letter-spacing:1px;opacity:.8}
+.stage #pos{position:absolute;bottom:16px;right:22px;font:13px Consolas,monospace;font-variant-numeric:tabular-nums;opacity:.76}
+.scrub{padding:18px 22px 19px}
+#seek{width:100%;display:block;margin:0 0 14px;height:6px}
+#toggle{background:var(--ink);color:white;padding:9px 15px;border-radius:18px;min-width:68px}
+#toggle:hover{background:#644c34}
+#speed{padding:8px 4px;font-variant-numeric:tabular-nums}
+#mirror{padding:8px 12px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{padding:10px;gap:4px;justify-content:center;flex-direction:column;border-radius:15px;font-size:15px}
+.card:hover{background:#fffbef;border-color:#e8bc7a}
+.card[aria-pressed=true]{color:#943e0c;background:#fff1d8;border-color:#ed9039;box-shadow:inset 0 0 0 1px #ed9039}
+.card img{height:81px;width:81px;object-fit:contain}
+.card span{display:flex;align-items:baseline;gap:9px}
+.card small{font-size:12px;color:var(--muted);font-weight:400}
+footer{margin-top:19px;color:var(--muted);font-size:13px;line-height:1.7}
+kbd{font:inherit;background:white;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+@media(max-width:790px){.book{grid-template-columns:1fr;gap:14px}nav{grid-template-columns:repeat(4,1fr);gap:8px}.card img{width:65px;height:65px}.card small{display:none}canvas{width:min(80%,360px)}main{padding:20px 15px}.key{display:none}}
+@media(max-width:490px){.brand{font-size:18px;gap:8px}h1{display:none}.surface button{padding:5px 10px}.stage{min-height:265px}.card{padding:6px;font-size:14px}.card img{width:56px;height:56px}.scrub{padding:16px 12px}.controls button{padding:7px}.group{gap:1px}.stage label{left:14px;top:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><b>LuluPet</b><h1>噜噜的动作图鉴</h1></div>
+<div class="group surface" aria-label="预览背景">
+<button data-bg="" aria-pressed="true">浅色</button>
+<button data-bg="dark" aria-pressed="false">深色</button>
+<button data-bg="grid" aria-pressed="false">棋盘格</button>
+</div>
+</header>
+<div class="book">
+<section class="viewer" aria-label="动作预览">
+<div class="stage" id="stage"><label for="seek" id="now"></label><canvas width="512" height="512">请使用支持 Canvas 的浏览器。</canvas><output id="pos" for="seek"></output></div>
+<div class="scrub">
+<input type="range" id="seek" min="0" value="0" aria-label="当前帧">
+<div class="controls">
+<div class="group"><button id="toggle">暂停</button><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button></div>
+<div class="group"><select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option></select><button id="mirror" aria-pressed="false">镜像</button></div>
+</div>
+</div>
+</section>
+<nav aria-label="选择动作"></nav>
+</div>
+<footer class="row"><span>每秒 60 个采样点，使用桌宠的实际动作轨迹。浏览器预览不计入 Windows 性能测试。</span><span class="key"><kbd>空格</kbd> 播放或暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧查看</span></footer>
+</main>
+<script src="motions.js"></script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const names={idle:'待机',walk:'行走',sleep:'睡觉',happy:'开心',eat:'进食',drag:'拖拽',angry:'生气',surprised:'惊讶'};
+const ctx=$('canvas').getContext('2d'), seek=$('#seek'), images={}, params=new URLSearchParams(location.search);
+let clip, frame=0, mirrored=false, running=false, last=0, request;
+function imageFor(texture){
+  if(images[texture])return images[texture];
+  if(texture){
+    const img=new Image();
+    img.src=typeof embedded==='undefined'?'../../assets/pet/'+texture:embedded[texture];
+    return images[texture]=img;
+  }
+  const bubble=document.createElement('canvas'); bubble.width=bubble.height=72;
+  const c=bubble.getContext('2d'), fill=c.createRadialGradient(36,36,0,36,36,31);
+  fill.addColorStop(0,'rgba(230,236,255,.094)'); fill.addColorStop(1,'rgba(201,211,255,.431)');
+  c.fillStyle=fill;c.strokeStyle='rgba(214,225,255,.73)';c.lineWidth=1.4;
+  c.beginPath();c.arc(36,36,31,0,2*Math.PI);c.fill();c.stroke();
+  c.strokeStyle=c.fillStyle='rgba(255,255,255,.88)';c.lineWidth=2.4;c.lineCap='round';
+  c.beginPath();c.moveTo(14,27);c.quadraticCurveTo(19,15,33,13);c.stroke();
+  c.beginPath();c.ellipse(26,22,2.4,1.8,0,0,2*Math.PI);c.fill();
+  return images[texture]=bubble;
+}
+function draw(){
+  const i=Math.floor(frame), j=(i+1)%clip.count, f=frame-i;
+  ctx.resetTransform(); ctx.clearRect(0,0,512,512);
+  for(const layer of clip.layers){
+    const a=layer.values, [x,y,w,h]=layer.rect;
+    const v=k=>a[7*i+k]*(1-f)+a[7*j+k]*f;
+    if(v(6)<=0)continue;
+    ctx.setTransform(mirrored?-1:1,0,0,1,mirrored?512:0,0);
+    ctx.transform(v(0),v(1),v(2),v(3),v(4),v(5)); ctx.globalAlpha=v(6);
+    if(layer.mask){
+      const {LeftEyeX,RightEyeX,Y,RadiusX,RadiusY}=layer.mask;
+      ctx.save();ctx.beginPath();
+      for(const cx of [LeftEyeX,RightEyeX]){
+        ctx.moveTo(cx+RadiusX,Y);
+        ctx.ellipse(cx,Y,RadiusX,RadiusY,0,0,2*Math.PI);
+      }
+      ctx.clip();
+    }
+    ctx.drawImage(imageFor(layer.texture),x,y,w,h,0,0,w,h);
+    if(layer.mask)ctx.restore();
+  }
+  seek.value=i; $('#pos').value=(i+1)+' / '+clip.count;
+}
+function animate(now){
+  if(!running)return;
+  if(last)frame=(frame+(now-last)*clip.count/(clip.seconds*1000)*Number($('#speed').value))%clip.count;
+  last=now;draw();request=requestAnimationFrame(animate);
+}
+function play(on){
+  cancelAnimationFrame(request);running=on;last=0;
+  $('#toggle').textContent=on?'暂停':'播放';
+  if(running)request=requestAnimationFrame(animate);
+}
+function select(item,at=0){
+  clip=item; frame=Math.max(0,Math.floor(at)||0)%clip.count;last=0;
+  seek.max=clip.count-1;
+  $('#now').textContent=names[item.name]+' · '+item.seconds+' 秒';
+  for(const card of document.querySelectorAll('.card'))card.setAttribute('aria-pressed',card.dataset.name===item.name);
+  draw();
+}
+function step(n){play(false);frame=(Math.floor(frame)+n+clip.count)%clip.count;draw()}
+async function load(){
+  for(const item of clips){
+    for(const layer of item.layers){
+      imageFor(layer.texture);
+      layer.values=new Float32Array(Uint8Array.from(atob(layer.track),ch=>ch.charCodeAt(0)).buffer);
+    }
+    const card=document.createElement('button');
+    card.className='card';card.dataset.name=item.name;
+    const img=imageFor(item.name+'.png');img.alt='';
+    card.appendChild(img);
+    const caption=document.createElement('span');caption.textContent=names[item.name];
+    const length=document.createElement('small');length.textContent=item.seconds+' 秒';caption.appendChild(length);card.appendChild(caption);
+    card.onclick=()=>select(item); $('nav').appendChild(card);
+  }
+  await Promise.all(Object.values(images).filter(im=>im.decode).map(im=>im.decode()));
+  select(clips.find(item=>item.name===params.get('action'))||clips[0],Number(params.get('frame')));
+  play(!params.has('frame')&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('#toggle').onclick=()=>play(!running);
+  $('#mirror').onclick=()=>{mirrored=!mirrored;$('#mirror').setAttribute('aria-pressed',mirrored);draw()};
+  $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+  seek.oninput=()=>{play(false);frame=Number(seek.value);draw()};
+  for(const btn of document.querySelectorAll('[data-bg]'))btn.onclick=()=>{
+    $('#stage').className='stage '+btn.dataset.bg;
+    for(const other of document.querySelectorAll('[data-bg]'))other.setAttribute('aria-pressed',other===btn);
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.code==='Space'&&!e.target.matches('button'))play(!running);
+    else if(e.code==='ArrowLeft'||e.code==='ArrowRight')step(e.code==='ArrowLeft'?-1:1);
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('visibilitychange',()=>{last=0});
+}
+load().catch(error=>{$('#now').textContent='请检查预览文件及图片是否齐全';console.error(error)});
+</script>
+</body>
+</html>

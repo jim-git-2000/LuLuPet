@@ -1,4 +1,3 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -38,11 +37,7 @@ public partial class FileTransitBubblePanel : System.Windows.Controls.UserContro
     public void ApplySnapshot(FileTransitSnapshot snapshot)
     {
         var viewItems = snapshot.Items
-            .Select(item => new FileTransitViewItem(
-                item.Name,
-                item.FullPath,
-                FileTransitService.FormatSize(item.SizeBytes),
-                FormatModifiedAt(item.ModifiedAt)))
+            .Select(item => new FileTransitViewItem(item))
             .ToArray();
 
         FileListBox.ItemsSource = viewItems;
@@ -54,12 +49,6 @@ public partial class FileTransitBubblePanel : System.Windows.Controls.UserContro
     public void SetStatus(string message)
     {
         StatusText.Text = message;
-    }
-
-    public void ApplyScale(double scale)
-    {
-        Width = 300;
-        Height = 292;
     }
 
     private void CloseButton_Click(object sender, RoutedEventArgs e)
@@ -126,7 +115,7 @@ public partial class FileTransitBubblePanel : System.Windows.Controls.UserContro
 
     private static void ApplyDragEffects(WpfDragEventArgs e)
     {
-        e.Effects = TryGetDroppedFiles(e, out _)
+        e.Effects = e.Data.GetDataPresent(WpfDataFormats.FileDrop)
             ? WpfDragDropEffects.Copy
             : WpfDragDropEffects.None;
         e.Handled = true;
@@ -145,27 +134,21 @@ public partial class FileTransitBubblePanel : System.Windows.Controls.UserContro
             return false;
         }
 
-        files = paths.Where(File.Exists).ToArray();
-        return files.Count > 0;
+        files = paths;
+        return paths.Length > 0;
     }
 
     private static bool TryGetFileItem(object originalSource, out FileTransitViewItem item)
     {
         item = default!;
-        if (originalSource is not DependencyObject current)
-        {
-            return false;
-        }
-
-        while (current is not null)
+        for (var current = originalSource as DependencyObject; current is not null;
+             current = VisualTreeHelper.GetParent(current))
         {
             if (current is ListBoxItem { DataContext: FileTransitViewItem viewItem })
             {
                 item = viewItem;
                 return true;
             }
-
-            current = VisualTreeHelper.GetParent(current);
         }
 
         return false;
@@ -179,9 +162,11 @@ public partial class FileTransitBubblePanel : System.Windows.Controls.UserContro
             : localTime.ToString("MM-dd HH:mm");
     }
 
-    private sealed record FileTransitViewItem(
-        string Name,
-        string FullPath,
-        string SizeText,
-        string ModifiedAtText);
+    private sealed record FileTransitViewItem(FileTransitItem Item)
+    {
+        public string Name => Item.Name;
+        public string FullPath => Item.FullPath;
+        public string SizeText => FileTransitService.FormatSize(Item.SizeBytes);
+        public string ModifiedAtText => FormatModifiedAt(Item.ModifiedAt);
+    }
 }

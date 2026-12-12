@@ -77,12 +77,6 @@ public partial class ReminderBubblePanel : System.Windows.Controls.UserControl
             : "未开启";
     }
 
-    public void ApplyScale(double scale)
-    {
-        Width = 300;
-        Height = 292;
-    }
-
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         CloseRequested?.Invoke(this, EventArgs.Empty);
@@ -136,7 +130,6 @@ public partial class ReminderBubblePanel : System.Windows.Controls.UserControl
         }
 
         handler?.Invoke(this, value);
-        UpdateStatusText();
     }
 
     private void RaiseIntegerChanged(string text, int min, int max, EventHandler<int>? handler)
@@ -153,7 +146,6 @@ public partial class ReminderBubblePanel : System.Windows.Controls.UserControl
 
         value = Math.Clamp(value, min, max);
         handler?.Invoke(this, value);
-        UpdateStatusText();
     }
 
     private void UpdateStatusText()
@@ -170,7 +162,8 @@ public partial class ReminderBubblePanel : System.Windows.Controls.UserControl
             return "00:00";
         }
 
-        return $"{(int)remaining.TotalMinutes:00}:{remaining.Seconds:00}";
+        var seconds = (int)Math.Ceiling(remaining.TotalSeconds);
+        return $"{seconds / 60:00}:{seconds % 60:00}";
     }
 
     private static string FormatMinutes(TimeSpan remaining)

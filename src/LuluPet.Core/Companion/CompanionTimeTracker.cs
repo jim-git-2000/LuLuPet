@@ -42,6 +42,29 @@ public sealed class CompanionTimeTracker
         return wholeSeconds;
     }
 
+    public static IEnumerable<(DateOnly Date, TimeSpan Elapsed)> SplitDays(
+        DateTimeOffset start, DateTimeOffset end, TimeZoneInfo zone)
+    {
+        while (start < end)
+        {
+            var localStart = TimeZoneInfo.ConvertTime(start, zone);
+            var day = DateOnly.FromDateTime(localStart.Date);
+            if (day == DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(end, zone).Date))
+            {
+                yield return (day, end - start);
+                yield break;
+            }
+
+            var midnight = localStart.Date.AddDays(1);
+            // A few time zones advance the clock at midnight.
+            while (zone.IsInvalidTime(midnight)) midnight = midnight.AddMinutes(1);
+            var boundary = new DateTimeOffset(midnight, zone.GetUtcOffset(midnight));
+            if (boundary > end || boundary <= start) boundary = end;
+            yield return (day, boundary - start);
+            start = boundary;
+        }
+    }
+
     public void Reset(DateOnly localDate, long totalSeconds)
     {
         LocalDate = localDate;

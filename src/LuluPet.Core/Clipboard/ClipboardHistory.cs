@@ -20,16 +20,16 @@ public sealed class ClipboardHistory
             return false;
         }
 
-        var existingIndex = _items.FindIndex(item => item.Text == text);
-        // The monitor also polls unchanged clipboard content. Avoid rewriting history each second.
-        if (existingIndex == 0)
+        if (_items.Count > 0 && _items[0].Text == text)
         {
             return false;
         }
 
-        if (existingIndex >= 0)
+        for (var i = 1; i < _items.Count; i++)
         {
-            _items.RemoveAt(existingIndex);
+            if (_items[i].Text != text) continue;
+            _items.RemoveAt(i);
+            break;
         }
 
         _items.Insert(0, new ClipboardHistoryItem(text, capturedAt));
@@ -52,6 +52,7 @@ public sealed class ClipboardHistory
         ArgumentNullException.ThrowIfNull(items);
 
         _items.Clear();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var item in items)
         {
             if (item is null || string.IsNullOrWhiteSpace(item.Text))
@@ -59,7 +60,7 @@ public sealed class ClipboardHistory
                 continue;
             }
 
-            if (_items.Any(existing => existing.Text == item.Text))
+            if (!seen.Add(item.Text))
             {
                 continue;
             }

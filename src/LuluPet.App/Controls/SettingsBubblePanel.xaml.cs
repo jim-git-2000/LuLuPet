@@ -51,12 +51,6 @@ public partial class SettingsBubblePanel : System.Windows.Controls.UserControl
         }
     }
 
-    public void ApplyScale(double scale)
-    {
-        Width = 300;
-        Height = 360;
-    }
-
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         CloseRequested?.Invoke(this, EventArgs.Empty);

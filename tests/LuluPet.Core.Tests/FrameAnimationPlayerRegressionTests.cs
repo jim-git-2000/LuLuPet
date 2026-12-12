@@ -63,6 +63,25 @@ public sealed class FrameAnimationPlayerRegressionTests
     }
 
     [Fact]
+    public void NonIntegralFramePeriodsDoNotDriftAfterDaysOrPartialTicks()
+    {
+        var player = new FrameAnimationPlayer();
+        foreach (var fps in new[] { 24, 60, 144 })
+        {
+            player.LoadAction("Loop", Enumerable.Range(0, fps).Select(i => $"{i}.png").ToArray(), fps);
+            player.Play("Loop");
+            player.Tick(TimeSpan.FromDays(3) - TimeSpan.FromTicks(1));
+            Assert.Equal(fps - 1, player.CurrentFrameIndex);
+            player.Tick(TimeSpan.FromTicks(1));
+            Assert.Equal(0, player.CurrentFrameIndex);
+            player.Tick(TimeSpan.FromTicks(TimeSpan.TicksPerSecond / fps));
+            Assert.Equal(0, player.CurrentFrameIndex);
+            player.Tick(TimeSpan.FromTicks(1));
+            Assert.Equal(1, player.CurrentFrameIndex);
+        }
+    }
+
+    [Fact]
     public void Tick_MaximumElapsedDoesNotOverflowAccumulator()
     {
         var player = CreatePlayer();

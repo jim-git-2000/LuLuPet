@@ -1,30 +1,28 @@
 # LuluPet 桌面宠物
 
-LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗口，通过 PNG 序列帧播放宠物动作，并用托盘菜单管理显示、隐藏、设置、教程、点击穿透和开机启动。除桌宠交互外，当前版本还提供剪切板历史、文件中转站和专注提醒面板。
+LuluPet 是面向 Windows x64 的桌面宠物。噜噜会呼吸、眨眼、散步、睡觉，也会提醒你专注、喝水和起身活动。透明置顶窗口支持拖动和点击穿透，托盘菜单提供设置、教程、开机启动和显示控制。还可以用快捷键打开剪切板历史和文件中转站。
 
-## 资源预览
+## 动作预览
 
-| Idle | Walk | Happy | Eat |
+下载仓库后，在浏览器中打开[动作预览页](docs/animation-preview/index.html)，可以切换八个动作，慢放、暂停、单步、镜像或更换背景。页面从本地加载图片与动作数据。角色沿用原有轮廓、橘子头饰、橙色短裤和各动作表情，修饰了边缘、高光与接触阴影。[图片来源和修饰提示词](docs/animation-preview/artwork.md)列出了每个图层的用途。
+
+| 待机 | 行走 | 开心 | 进食 |
 |---|---|---|---|
-| ![Idle](assets/pet/idle/lulu_idle_0001.png) | ![Walk](assets/pet/walk/lulu_walk_0001.png) | ![Happy](assets/pet/happy/lulu_happy_0001.png) | ![Eat](assets/pet/eat/lulu_eat_0001.png) |
+| ![待机](assets/pet/idle.png) | ![行走](assets/pet/walk.png) | ![开心](assets/pet/happy.png) | ![进食](assets/pet/eat.png) |
 
-| Angry | Drag | Sleep | 气泡 |
+| 生气 | 拖拽 | 睡觉 | 惊讶 |
 |---|---|---|---|
-| ![Angry](assets/pet/angry/lulu_angry_0001.png) | ![Drag](assets/pet/drag/lulu_drag_0001.png) | ![Sleep](assets/pet/sleep/lulu_sleep_0001.png) | ![Bubble](assets/ui/bubble_default.png) |
-
-| App Icon | Feed Button | Hug Button |
-|---|---|---|
-| ![App Icon](assets/ui/mood_happy.png) | ![Feed](assets/ui/btn_feed.png) | ![Hug](assets/ui/btn_hug.png) |
+| ![生气](assets/pet/angry.png) | ![拖拽](assets/pet/drag.png) | ![睡觉](assets/pet/sleep.png) | ![惊讶](assets/pet/surprised.png) |
 
 ## 宠物操作逻辑
 
 - 左键单击宠物：随机播放 `Happy` 或 `Surprised` 动作（资源缺失时自动回退），并显示随机气泡文本。
 - 左键双击宠物：播放 `Angry` 动作，并显示 `人，再敲打你哦！`。
-- 右键单击宠物：播放 `Eat` 动作，并显示 `开饭啦！`。
+- 右键单击宠物会播放完整的 2.5 秒进食动作，并显示 `开饭啦！`。
 - 左键拖拽宠物：窗口跟随鼠标移动，并播放 `Drag` 动作；向左拖动时宠物会镜像。
 - 自动状态：宠物会在 `Idle`、`Sleep` 之间切换；开启散步模式后还会自动进入 `Walk`。
-- Walk 状态：进入 Walk 时随机一次行走方向，单次 Walk 不会中途拐弯；到达屏幕边界后回到 Idle，并显示 `（桌面巡逻中）`。
-- 快捷键：`I` 强制 Idle，`W` 强制 Walk，`S` 强制 Sleep。
+- Walk 状态：进入 Walk 时随机一次行走方向，行走期间显示 `（桌面巡逻中）`，到达当前屏幕边界或散步时间结束后回到待机。
+- 快捷键：`I` 强制 Idle，`W` 手动散步一次（关闭自动散步时也可用），`S` 强制 Sleep。
 - 主窗口激活时按 `F`：在噜噜右侧打开提醒面板，再按 `F` 可关闭。
 - 主窗口激活时按 `C`：打开剪切板历史面板。
 - 主窗口激活时按 `D`：打开文件中转站面板。
@@ -43,7 +41,7 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 - 喝水提醒开关和间隔设置
 - 起立休息提醒开关和间隔设置
 
-番茄钟开启后会在“专注 -> 休息 -> 下一轮专注”之间循环。番茄钟结束、休息结束、喝水提醒、起立休息提醒触发时，噜噜会显示对应气泡，并走到当前所在屏幕的最近边缘绕屏幕一周。绕屏过程中气泡会保持显示；点击或拖动噜噜会停止本次绕屏并恢复 idle。
+番茄钟开启后会在“专注 -> 休息 -> 下一轮专注”之间循环。番茄钟结束、休息结束、喝水提醒、起立休息提醒触发时，噜噜会显示对应气泡，并走到当前所在屏幕的最近边缘绕屏幕一周。同时到期的提醒合并在一个气泡里，各自保留记录。绕屏过程中气泡保持显示，点击或拖动会停止本次绕屏。
 
 托盘图标悬停文本会显示：
 
@@ -51,7 +49,7 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 噜噜今天已经陪伴：xxh xxmin
 ```
 
-今日陪伴时长按本地日期统计，程序隐藏到托盘后仍继续累计，重启后会从 SQLite 恢复当天累计时长。
+今日陪伴时长按本地日期统计，跨午夜的时间分摊到对应日期。程序隐藏到托盘后仍继续累计，重启后会从 SQLite 恢复当天累计时长。
 
 ## 剪切板历史
 
@@ -78,7 +76,7 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 - 在 D 面板中按 `Ctrl+V`：如果剪切板是文件，会复制文件到中转站；如果剪切板是未保存的图片，会保存为 PNG。
 - 双击文件：用系统默认程序打开。
 - 右键文件：复制该文件，可到资源管理器或其他位置粘贴。
-- 同名文件会自动追加序号。
+- 同名文件会自动追加序号。后台复制完成后才显示文件，并发拖入同名文件会分别保留。通过托盘退出时会等候正在进行的复制完成。
 - 中转站文件夹可在设置面板里自定义。
 
 默认中转站位置：
@@ -99,13 +97,13 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 - `开机启动`
 - `退出`
 
-`设置` 和 `教程` 都会以噜噜右侧的气泡面板显示。设置项会立即生效并持久化到 `settings.json`：
+`设置` 和 `教程` 都会以噜噜右侧的气泡面板显示。设置立即生效，连续拖动滑块时合并写盘，停止操作约 250 毫秒后保存到 `settings.json`。
 
 - `appearance.scale`：宠物缩放，范围 `0.3` 到 `1.5`
 - `appearance.opacity`：透明度，范围 `0.35` 到 `1.0`
 - `audio.volume`：预留音量设置，当前没有音频播放逻辑
 - `interaction.clickThrough`：点击穿透开关
-- `interaction.walkMode`：散步模式开关；关闭时噜噜保持在当前位置，开启后才会随机 walk
+- `interaction.walkMode`：是否自动散步，不影响手动散步或提醒绕屏
 - `startup.autoStart`：当前用户 Windows `Run` 注册表开机启动
 - `reminders.pomodoroEnabled`：番茄钟开关
 - `reminders.pomodoroMinutes`：番茄钟专注时长，范围 `1` 到 `240` 分钟
@@ -149,117 +147,121 @@ LuluPet 是一个 Windows 桌面宠物应用。它使用 WPF 做透明置顶窗�
 
 ```text
 src/
-  LuluPet.App/      WPF 桌面应用、主窗口、气泡面板、托盘、交互逻辑
-    Services/       系统剪切板读写与监听、文件中转、WPF 屏幕边界适配
-  LuluPet.Core/     动画播放器、状态机、配置、剪切板、文件中转、对白、SQLite 持久化
-  LuluPet.Win32/    Windows API 封装：窗口样式、点击穿透、开机启动
+  LuluPet.App/           WPF 窗口、输入、提醒、面板、托盘与存储协调
+    Controls/            PetSprite、气泡和按需创建的工具面板
+    Services/            图片缓存、移动、剪切板、中转站、屏幕边界
+  LuluPet.Core/          动作曲线、状态机、配置、提醒、文件与 SQLite 持久化
+  LuluPet.Win32/         Windows 窗口样式、剪切板消息和开机启动
+    Composition/         DirectComposition 原生渲染与 C# 调用
 assets/
-  pet/              宠物 PNG 序列帧
-  ui/               气泡和按钮图片
-  icons/            exe 和托盘图标
-tests/
-  LuluPet.Core.Tests/
+  pet/                   八张角色主图和两张局部表情图
+  ui/                    气泡和按钮图片
+  icons/                 exe 和托盘图标
+  dialogues/             随机对白
+tests/LuluPet.Core.Tests/  Core 层回归测试
+tools/                   图片检查、预览、Windows 冒烟测试、测量和打包脚本
 docs/
-  PLAN.md/PLAN2.md/PLAN3.md  已实施阶段的历史计划
-  acceptance/       各阶段静态验收和发布检查记录
-  releases/         各版本发布说明
+  animation-preview/     当前动作预览与图片说明
+  animation-review/      上一版序列帧的历史对照
+  PLAN*.md               已实施阶段的历史计划
+  acceptance/            各阶段静态验收和发布检查记录
+  releases/              各版本发布说明
 ```
 
-宠物动画使用 432 张 `512×512` 透明 PNG，统一以 24 fps 播放，使用等比缩放和高质量采样。各动作采用固定角色造型，分别处理呼吸、眨眼、咀嚼、轻跳和步态，减少脸型漂移、帧间错位及绿幕边缘残留。站立基线统一；轻跳与拖拽保留动作需要的位移。
+### 动画与窗口移动
 
-| 动作 | 帧数 | 循环时长 |
+`PetStateMachine` 管理待机、散步和睡眠。交互由 `MainWindow.Behavior.cs` 临时播放，按实际动作时长结束。`PetMotion` 按时间计算身体、腿部、眨眼、咀嚼和睡眠鼻泡的变换。眨眼时上下眼睑先遮住眼珠，再露出闭眼弧线。行走时双腿交替抬起，支撑脚保持在基线上。睡觉时鼻泡的接触点跟随口鼻部。
+
+| 动作 | 周期 | 每周期采样数 |
 |---|---:|---:|
-| 待机 | 84 | 3.5 秒 |
-| 行走 | 24 | 1 秒 |
-| 睡觉 | 72 | 3 秒 |
-| 进食 | 60 | 2.5 秒 |
-| 开心、拖拽、生气、惊讶 | 各 48 | 各 2 秒 |
+| 待机 | 3.5 秒 | 210 |
+| 行走 | 1 秒 | 60 |
+| 睡觉 | 3 秒 | 180 |
+| 进食 | 2.5 秒 | 150 |
+| 开心、拖拽、生气、惊讶 | 各 2 秒 | 各 120 |
 
-睡觉动作带半透明鼻泡，随呼吸同步变大、缩小，保持 3 秒无缝循环。
+- `PetSprite` 优先使用 [DirectComposition 窗口目标](https://learn.microsoft.com/en-us/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtargetforhwnd)，把每秒 60 个采样点构成的[循环动画](https://learn.microsoft.com/en-us/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-addrepeat)交给系统合成器。实际显示帧率取决于设备和刷新率。
+- 优先使用硬件设备，创建失败后尝试 WARP 软件设备。收到重绘消息时[检查设备状态](https://learn.microsoft.com/en-us/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-checkdevicestate)。原生组件缺失、设备丢失或渲染失败时，自动切换到 WPF，按经过时间取样。设置环境变量 `LULUPET_RENDERER=wpf` 可单独验证兼容路径。
+- `PetTextureStore` 按需加载当前和上一动作。隐藏时清理上一动作，释放合成场景，暂停动画和窗口移动。局部表情图损坏时仍显示主体动作。
+- `PetMovementController` 仅在散步和绕屏时逐帧推进窗口位置。切换显示器或 DPI 后重新计算边界。拖动可以跨屏，并保留左侧、上方副屏的负坐标。提醒时从当前屏幕最近的边缘起步，转角保留剩余步长。
+- 行为和提醒分别按下一次到期时间唤醒。默认关闭自动散步时，待机 45 秒后才首次尝试入睡。打开提醒面板时才每秒更新倒计时。
+- 剪切板优先监听系统事件，注册失败时才轮询。中转站在后台扫描和复制文件。设置和剪切板历史各自合并待写的快照，SQLite 事件按顺序在后台写入，退出前等待队列完成。
 
-[动画对照页](docs/animation-review/index.html) 可下载后离线打开，包含修整前后循环预览、深浅背景切换和全部帧总览。[修帧说明](docs/animation-review/README.md) 保存原素材基线、重建方法和验证限制。
+### 资源与性能
 
-素材检查工具 `tools/check_pet_frames.py` 可检查 8 组动画的尺寸、RGBA 透明通道、连续编号、裁切边距，并统计绿边残留、相邻帧差异及循环首尾差异（需要已有 Pillow 环境）。存在生成清单时还会检查帧数、绿边和突变阈值：
+基准为提交 `1a9fce8`，按仓库内实际文件字节计数。像素量按每像素 4 字节估算。旧版按默认缩放和 100% DPI 下的 432 张 300 × 300 图片计算，新版按缓存中两组最大的动作原图和眼睑蒙版计算。
+
+| 指标 | 原版 | 当前代码 |
+|---|---:|---:|
+| 整个 `assets/` | 50,105,131 字节 | 1,095,721 字节 |
+| 角色 PNG | 432 张，49,887,138 字节 | 10 张，879,223 字节 |
+| 待机启动要解码的角色 PNG | 432 张 | 2 张 |
+| 缓存像素数据估算 | 148.32 MiB | 最多约 2.15 MiB |
+
+像素估算不含 WPF、运行时、格式转换、上传缓冲或显存。运行资源体积与完整安装体积、解码 CPU 时间与整进程 CPU 占用分别测量。用已有 Pillow 环境从仓库根目录执行以下命令，可检查透明度、轮廓、基线、绿边和表情位置，并对比相同机器上从内存解码原图的 CPU 时间中位数。对比命令需要本地存在基准提交。
 
 ```bash
 python3 tools/check_pet_frames.py --report /tmp/lulupet-frames.json
 python3 -m unittest discover -s tools
+python3 tools/measure_pet_assets.py --repeats 7
 ```
 
-帧差统计用于定位突变，不能代替动画目视检查；Windows 上的实际播放效果仍需人工验收。
+在 Windows 上手动运行 `build-windows` 工作流并勾选 `compare_performance`，会在同一台托管运行器上依次启动基准版、新版独立包和精简包。每次预热 4 秒，保持默认待机 20 秒，记录单核归一化 CPU、私有字节和工作集的中位数、峰值工作集、解压后文件字节数。结果按实际渲染路径标记，写入运行摘要及构建产物 `idle-metrics.json`。硬件合成和 WPF 兼容路径需要在对应的 Windows 环境分别核对。
 
-核心数据流：
+只读采样当前 Windows 上已运行的 LuluPet 时，可将下例中的进程号换成实际值。要在本地报告中包含渲染路径，可在启动应用前设置环境变量 `LULUPET_DIAGNOSTICS=1`。
 
-```text
-PetStateMachine
-  -> MainWindow.OnPetStateChanged
-  -> FrameAnimationPlayer.Play(action)
-  -> FrameAnimationPlayer.FrameChanged
-  -> MainWindow.SetPetFrame
-  -> PetImage.Source
+```powershell
+./tools/measure-windows.ps1 -ProcessId 1234 -Seconds 30
 ```
-
-`MainWindow` 协调面板和交互，`ClipboardService` 集中处理系统剪切板文本、文件和图片的读写、格式回退及有限重试；`ClipboardHistory` 负责原文去重和容量限制，两个 JSON 存储共用 `AtomicJsonFile` 写入逻辑。动画播放器按累计时间计算当前帧，一次更新最多通知一帧，避免系统休眠或界面卡顿后集中补播过期帧。
-
-交互动作不会进入核心状态机枚举，而是由 `MainWindow` 作为临时动作播放：
-
-- click -> `Happy` / `Surprised`（随机选择并自动回退）
-- double click -> `Angry`
-- right click -> `Eat`
-- drag -> `Drag`
-
-状态机负责长期状态：
-
-- `Idle`
-- `Walk`
-- `Sleep`
-
-窗口行为：
-
-- 拖拽允许跨多屏移动。
-- 拖拽和 Walk 严格按每个物理屏幕的真实边界约束；多屏上下错位时不会进入虚拟桌面的空白区域。
-- Walk 允许跨屏移动，到达当前所在物理屏幕边界后回到 Idle。
-- 提醒触发后的绕屏只绕噜噜当前所在的屏幕，不绕整个虚拟桌面。
-- 副屏位于主屏左侧或上方时，负坐标位置可以保存和恢复。
 
 ## 下载和运行
 
-推荐从 GitHub Actions 或 Release 下载 Windows x64 构建：
+下载 Windows x64 构建后，完整解压再运行 `LuluPet.exe`，保留同目录的 `Assets/`、`settings.json` 和 `LuluPet.Composition.dll`。首次启动后，桌面会显示噜噜，托盘区域会出现 LuluPet 图标。
 
-- Actions artifact：`LuluPet-win-x64-ci-<run-number>`
-- Release asset：`LuluPet-win-x64-v版本号.zip`，例如 `LuluPet-win-x64-v1.2.0.zip`
+| 新构建的发布包 | 适用环境 |
+|---|---|
+| `LuluPet-win-x64-v版本号.zip` | 自带 .NET 运行时 |
+| `LuluPet-win-x64-v版本号-lite.zip` | 复用已安装的 .NET 8 Desktop Runtime x64，节省安装空间 |
 
-下载 zip 后先解压，再双击解压目录里的 `LuluPet.exe` 运行。不要只单独复制 exe；运行目录需要同时保留 `Assets/`、`settings.json` 等资源文件。首次启动后会显示透明桌面宠物，同时右下角托盘区域会出现 LuluPet 图标。
+Actions 构建产物名为 `LuluPet-win-x64-ci-<run-number>`。已发布的旧版本以其 Release 附件为准。
 
 ## 开发和构建
 
-WPF 应用目标框架是 `net8.0-windows`。Windows 发布构建由 GitHub Actions 的 Windows runner 完成；Ubuntu 环境主要用于静态检查和 Core 层测试。
-
-Windows 本机可使用：
+应用使用 C#、.NET 8、WPF、Win32 和 SQLite，Windows 发布流程见 [build-windows.yml](.github/workflows/build-windows.yml)。原生渲染组件使用 Visual Studio 的 x64 C++ 工具和 Windows SDK，普通 WPF 开发可省略该组件。Windows 构建和渲染自检命令如下。
 
 ```powershell
+./tools/build-composition.cmd
 dotnet restore
 dotnet test --configuration Release --no-restore
-dotnet publish src/LuluPet.App/LuluPet.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:EnableWindowsTargeting=true -o publish/win-x64
+dotnet run --project tools/LuluPet.WindowsCheck -c Release
+dotnet publish src/LuluPet.App/LuluPet.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true -o publish/standalone
 ```
 
-Ubuntu 本机如果缺少 `Microsoft.NET.Sdk.WindowsDesktop`，完整 WPF 构建会失败，这是预期限制。最终发布以 GitHub Actions Windows 构建为准。
+`LuluPet.WindowsCheck` 先检查原生组件导出，再用 WPF 和 WARP 测试八个动作、缩放、镜像、隐藏与恢复，同时检查 WPF 绘制结果是否含角色和透明区域。无桌面合成目标时会标明跳过 WARP。正式打包检查两种压缩包中的文件，资源目录和精简版解压后文件总量均限制在 5,010,513 字节以内。实际播放、点击、跨屏拖动和托盘行为仍需在 Windows 上验收。
 
-已有依赖还原产物时，本地优先执行：
+修改动作后从仓库根目录运行以下命令，更新预览数据并生成可独立打开的 `publish/LuluPet-preview.html`。预览工具只依赖 .NET 8 基础库。
+
+```bash
+dotnet run --project tools/LuluPet.MotionPreview
+```
+
+已有依赖还原产物时，本地优先执行以下检查。
 
 ```bash
 dotnet test tests/LuluPet.Core.Tests/LuluPet.Core.Tests.csproj --no-restore
 git diff --check
 ```
 
-测试验证须看到实际执行的测试数量和结果；缺少 `obj/project.assets.json` 时，某些 SDK 的 `dotnet test --no-restore` 可能空跑并返回成功，不能据此判断测试通过。不要为本地验证安装或升级 SDK、workload 或依赖；完整还原、测试和 WPF 发布交给 Windows CI。
+测试验证须看到实际执行的测试数量和结果。缺少 `obj/project.assets.json` 时，某些 SDK 的 `dotnet test --no-restore` 可能空跑并返回成功。Ubuntu 缺少 Windows Desktop 构建目标时，完整 WPF 构建交给 Windows CI。不要为本地验证安装或升级 SDK、workload 或依赖。
 
 ## 发布和回滚
 
-`main` push、PR、手动触发都会运行 Windows build workflow。推送 `v*` 标签会创建或更新 GitHub Release，并上传：
+`main` push、PR、手动触发都会运行 Windows build workflow。推送新的 `v*` 标签时，工作流会创建 GitHub Release 并上传两个包及其校验文件。
 
 - `LuluPet-win-x64-v版本号.zip`
 - `LuluPet-win-x64-v版本号.zip.sha256.txt`
+- `LuluPet-win-x64-v版本号-lite.zip`
+- `LuluPet-win-x64-v版本号-lite.zip.sha256.txt`
 
 GitHub Release 页面还会自动提供该 tag 对应的 Source code zip/tar.gz。
 

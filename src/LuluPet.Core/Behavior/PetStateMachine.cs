@@ -5,7 +5,7 @@ public sealed class PetStateMachine
     private readonly PetStateMachineOptions _options;
     private readonly IPetRandom _random;
     private TimeSpan _awakeElapsed;
-    private TimeSpan _idleDecisionElapsed;
+    private TimeSpan _nextIdleDecision;
     private TimeSpan _stateDurationLimit;
 
     public PetStateMachine(PetStateMachineOptions? options = null, IPetRandom? random = null)
@@ -13,11 +13,33 @@ public sealed class PetStateMachine
         _options = options ?? new PetStateMachineOptions();
         _options.Validate();
         _random = random ?? new SystemPetRandom();
+        ResetTimers(PetState.Idle);
     }
 
     public PetState CurrentState { get; private set; } = PetState.Idle;
 
+    public bool AllowAutomaticWalk { get; set; } = true;
+
     public TimeSpan StateElapsed { get; private set; }
+
+    /// <summary>Time until a tick could change state, or null if no automatic transition is enabled.</summary>
+    public TimeSpan? NextUpdateIn
+    {
+        get
+        {
+            if (CurrentState != PetState.Idle) return _stateDurationLimit - StateElapsed;
+
+            var remaining = _nextIdleDecision - StateElapsed;
+            if (!AllowAutomaticWalk || _options.WalkProbability == 0)
+            {
+                if (_options.SleepProbability == 0) return null;
+                var untilSleep = _options.LongIdleBeforeSleep - _awakeElapsed;
+                if (untilSleep > remaining) remaining = untilSleep;
+            }
+
+            return remaining > TimeSpan.Zero ? remaining : TimeSpan.Zero;
+        }
+    }
 
     public event EventHandler<PetStateChangedEventArgs>? StateChanged;
 
@@ -37,15 +59,9 @@ public sealed class PetStateMachine
         switch (CurrentState)
         {
             case PetState.Idle:
-                TickIdle(elapsed);
+                TickIdle();
                 break;
             case PetState.Walk:
-                if (StateElapsed >= _stateDurationLimit)
-                {
-                    ChangeState(PetState.Idle);
-                }
-
-                break;
             case PetState.Sleep:
                 if (StateElapsed >= _stateDurationLimit)
                 {
@@ -68,29 +84,17 @@ public sealed class PetStateMachine
     {
         if (CurrentState == state)
         {
-            StateElapsed = TimeSpan.Zero;
-            _idleDecisionElapsed = TimeSpan.Zero;
-            _stateDurationLimit = CreateStateDurationLimit(state);
+            ResetTimers(state);
             return;
         }
 
         ChangeState(state);
     }
 
-    private void TickIdle(TimeSpan elapsed)
+    private void TickIdle()
     {
-        if (StateElapsed < _options.MinIdleBeforeWalk)
-        {
-            return;
-        }
-
-        _idleDecisionElapsed += elapsed;
-        if (_idleDecisionElapsed < _options.IdleDecisionInterval)
-        {
-            return;
-        }
-
-        _idleDecisionElapsed = TimeSpan.Zero;
+        if (NextUpdateIn != TimeSpan.Zero) return;
+        _nextIdleDecision = StateElapsed + _options.IdleDecisionInterval;
 
         if (_awakeElapsed >= _options.LongIdleBeforeSleep
             && _random.NextDouble() < _options.SleepProbability)
@@ -99,7 +103,7 @@ public sealed class PetStateMachine
             return;
         }
 
-        if (_random.NextDouble() < _options.WalkProbability)
+        if (AllowAutomaticWalk && _random.NextDouble() < _options.WalkProbability)
         {
             ChangeState(PetState.Walk);
         }
@@ -114,9 +118,7 @@ public sealed class PetStateMachine
 
         var previousState = CurrentState;
         CurrentState = nextState;
-        StateElapsed = TimeSpan.Zero;
-        _idleDecisionElapsed = TimeSpan.Zero;
-        _stateDurationLimit = CreateStateDurationLimit(nextState);
+        ResetTimers(nextState);
 
         if (previousState == PetState.Sleep && CurrentState == PetState.Idle)
         {
@@ -126,9 +128,11 @@ public sealed class PetStateMachine
         StateChanged?.Invoke(this, new PetStateChangedEventArgs(previousState, CurrentState));
     }
 
-    private TimeSpan CreateStateDurationLimit(PetState state)
+    private void ResetTimers(PetState state)
     {
-        return state switch
+        StateElapsed = TimeSpan.Zero;
+        _nextIdleDecision = _options.MinIdleBeforeWalk + _options.IdleDecisionInterval;
+        _stateDurationLimit = state switch
         {
             PetState.Walk => NextDuration(_options.MinWalkDuration, _options.MaxWalkDuration),
             PetState.Sleep => NextDuration(_options.MinSleepDuration, _options.MaxSleepDuration),

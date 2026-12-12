@@ -60,39 +60,56 @@ public readonly record struct DesktopBounds(double Left, double Top, double Righ
     {
         var normalizedWidth = Math.Max(0, windowWidth);
         var normalizedHeight = Math.Max(0, windowHeight);
-        var candidates = bounds
-            .Where(static item => !item.IsEmpty)
-            .Select(item => new
-            {
-                Bounds = item,
-                MovementBounds = item.GetMovementBounds(normalizedWidth, normalizedHeight),
-                OverlapArea = item.GetIntersectionArea(
-                    windowLeft,
-                    windowTop,
-                    windowLeft + normalizedWidth,
-                    windowTop + normalizedHeight),
-                DistanceSquared = item.GetDistanceSquaredToPoint(
-                    windowLeft + normalizedWidth / 2,
-                    windowTop + normalizedHeight / 2)
-            })
-            .ToArray();
+        var centerX = windowLeft + normalizedWidth / 2;
+        var centerY = windowTop + normalizedHeight / 2;
+        var best = default(MovementBounds);
+        var bestRank = -1;
+        var bestOverlap = 0d;
+        var bestDistance = 0d;
 
-        if (candidates.Length == 0)
+        bool Consider(DesktopBounds screen)
         {
-            return FromEdges(0, 0, normalizedWidth, normalizedHeight)
-                .GetMovementBounds(normalizedWidth, normalizedHeight);
+            if (screen.IsEmpty) return false;
+            var movement = screen.GetMovementBounds(normalizedWidth, normalizedHeight);
+            var fits = movement.Contains(windowLeft, windowTop);
+            if (fits && normalizedWidth <= screen.Width && normalizedHeight <= screen.Height)
+            {
+                // Full containment already maximizes overlap and minimizes distance.
+                best = movement;
+                return true;
+            }
+
+            var rank = (fits ? 2 : 0)
+                + (screen.ContainsPoint(centerX, centerY) ? 1 : 0);
+            if (rank < bestRank) return false;
+
+            var overlap = screen.GetIntersectionArea(windowLeft, windowTop,
+                windowLeft + normalizedWidth, windowTop + normalizedHeight);
+            var distance = screen.GetDistanceSquaredToPoint(centerX, centerY);
+            if (rank == bestRank && (overlap < bestOverlap
+                || (overlap == bestOverlap && distance >= bestDistance))) return false;
+            bestRank = rank;
+            bestOverlap = overlap;
+            bestDistance = distance;
+            best = movement;
+            return false;
         }
 
-        var selected = candidates
-            .OrderByDescending(item => item.MovementBounds.Contains(windowLeft, windowTop))
-            .ThenByDescending(item => item.Bounds.ContainsPoint(
-                windowLeft + normalizedWidth / 2,
-                windowTop + normalizedHeight / 2))
-            .ThenByDescending(item => item.OverlapArea)
-            .ThenBy(item => item.DistanceSquared)
-            .First();
+        // The window passes a cached array. Avoid allocating an enumerator and sorting per move.
+        if (bounds is DesktopBounds[] screens)
+        {
+            if (screens.Length == 1)
+                return screens[0].IsEmpty ? default : screens[0].GetMovementBounds(normalizedWidth, normalizedHeight);
+            foreach (var screen in screens)
+                if (Consider(screen)) break;
+        }
+        else
+        {
+            foreach (var screen in bounds)
+                if (Consider(screen)) break;
+        }
 
-        return selected.MovementBounds;
+        return best;
     }
 
     public MovementBounds GetMovementBounds(double windowWidth, double windowHeight)

@@ -53,8 +53,14 @@ public sealed class JsonSettingsStore
 
     public void Save(AppSettings settings)
     {
-        var normalized = Normalize(settings);
-        AtomicJsonFile.Write(_settingsPath, normalized, JsonOptions);
+        PrepareSave(settings)();
+    }
+
+    public Action PrepareSave(AppSettings settings)
+    {
+        // Freeze mutable slider values on the caller thread before handing off the disk I/O.
+        var contents = JsonSerializer.SerializeToUtf8Bytes(Normalize(settings), JsonOptions);
+        return () => AtomicJsonFile.Write(_settingsPath, stream => stream.Write(contents));
     }
 
     private static AppSettings Normalize(AppSettings? settings)

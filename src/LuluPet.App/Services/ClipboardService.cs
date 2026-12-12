@@ -1,6 +1,5 @@
 using System.Collections.Specialized;
 using System.Diagnostics;
-using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -13,23 +12,23 @@ namespace LuluPet.App.Services;
 
 internal static class ClipboardService
 {
-    private const int ClipboardWriteMaxAttempts = 6;
-    private const int ClipboardWriteRetryDelayMilliseconds = 25;
+    private const int MaxAttempts = 6;
+    private const int RetryDelayMilliseconds = 25;
 
-    public static void SetText(string text)
+    public static Task SetTextAsync(string text)
     {
-        WriteClipboardWithRetry(() => WpfClipboard.SetText(text, WpfTextDataFormat.UnicodeText));
+        return WriteClipboardWithRetryAsync(() => WpfClipboard.SetText(text, WpfTextDataFormat.UnicodeText));
     }
 
-    public static IReadOnlyList<string> GetFileDropList()
+    public static async Task<IReadOnlyList<string>> GetFileDropListAsync()
     {
         try
         {
-            return ReadClipboardWithRetry(ReadWpfClipboardFileDropList);
+            return await ReadClipboardWithRetryAsync(ReadWpfClipboardFileDropList);
         }
         catch (Exception exception) when (exception is ExternalException or InvalidOperationException)
         {
-            return ReadClipboardWithRetry(ReadFormsClipboardFileDropList);
+            return await ReadClipboardWithRetryAsync(ReadFormsClipboardFileDropList);
         }
     }
 
@@ -51,81 +50,47 @@ internal static class ClipboardService
     {
         return fileDropList
             .Cast<string>()
-            .Where(File.Exists)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray();
     }
 
-    public static byte[]? GetImagePngBytes()
+    public static async Task<ReadOnlyMemory<byte>> GetImagePngBytesAsync()
     {
         try
         {
-            var imageBytes = ReadClipboardWithRetry(ReadFormsClipboardImagePngBytes);
-            if (imageBytes is not null)
+            using var image = await ReadClipboardWithRetryAsync(() =>
+                Forms.Clipboard.ContainsImage() ? Forms.Clipboard.GetImage() : null);
+            if (image is not null)
             {
-                return imageBytes;
+                return await Task.Run(() =>
+                {
+                    using var stream = new MemoryStream();
+                    image.Save(stream, ImageFormat.Png);
+                    return stream.GetBuffer().AsMemory(0, (int)stream.Length);
+                });
             }
         }
-        catch (Exception exception) when (exception is ExternalException
-            or InvalidOperationException
-            or ArgumentException)
+        catch (Exception ex) when (ex is ExternalException or InvalidOperationException or ArgumentException)
         {
-            Debug.WriteLine($"Failed to read clipboard image through Windows Forms: {exception.Message}");
+            Debug.WriteLine($"Failed to read Windows Forms image: {ex.Message}");
         }
 
-        return ReadClipboardWithRetry(ReadWpfClipboardImagePngBytes);
+        var source = await ReadClipboardWithRetryAsync(() =>
+            WpfClipboard.ContainsImage() ? WpfClipboard.GetImage() : null);
+        if (source is null) return ReadOnlyMemory<byte>.Empty;
+        var frozen = source.IsFrozen ? source : source.GetAsFrozen() as BitmapSource;
+        if (frozen is null) return ReadOnlyMemory<byte>.Empty;
+        return await Task.Run(() =>
+        {
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(frozen));
+            using var stream = new MemoryStream();
+            encoder.Save(stream);
+            return stream.GetBuffer().AsMemory(0, (int)stream.Length);
+        });
     }
 
-    private static byte[]? ReadFormsClipboardImagePngBytes()
-    {
-        if (!Forms.Clipboard.ContainsImage())
-        {
-            return null;
-        }
-
-        using var image = Forms.Clipboard.GetImage();
-        if (image is null)
-        {
-            return null;
-        }
-
-        using var bitmap = new Bitmap(
-            image.Width,
-            image.Height,
-            global::System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-        using (var graphics = Graphics.FromImage(bitmap))
-        {
-            graphics.Clear(System.Drawing.Color.Transparent);
-            graphics.DrawImage(image, 0, 0, image.Width, image.Height);
-        }
-
-        using var stream = new MemoryStream();
-        bitmap.Save(stream, ImageFormat.Png);
-        return stream.ToArray();
-    }
-
-    private static byte[]? ReadWpfClipboardImagePngBytes()
-    {
-        if (!WpfClipboard.ContainsImage())
-        {
-            return null;
-        }
-
-        var image = WpfClipboard.GetImage();
-        if (image is null)
-        {
-            return null;
-        }
-
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(image));
-
-        using var stream = new MemoryStream();
-        encoder.Save(stream);
-        return stream.ToArray();
-    }
-
-    public static void SetFileCopy(string path)
+    public static async Task SetFileCopyAsync(string path)
     {
         var fileDropList = new StringCollection
         {
@@ -139,27 +104,27 @@ internal static class ClipboardService
             using var dropEffect = new MemoryStream(BitConverter.GetBytes((int)Forms.DragDropEffects.Copy));
             dataObject.SetData("Preferred DropEffect", dropEffect);
 
-            WriteClipboardWithRetry(() => Forms.Clipboard.SetDataObject(dataObject, true));
+            await WriteClipboardWithRetryAsync(() => Forms.Clipboard.SetDataObject(dataObject, true));
         }
         catch (Exception exception) when (exception is ExternalException
             or InvalidOperationException
             or ArgumentException
             or NotSupportedException)
         {
-            WriteClipboardWithRetry(() => Forms.Clipboard.SetFileDropList(fileDropList));
+            await WriteClipboardWithRetryAsync(() => Forms.Clipboard.SetFileDropList(fileDropList));
         }
     }
 
-    private static void WriteClipboardWithRetry(Action writeClipboard)
+    private static Task WriteClipboardWithRetryAsync(Action writeClipboard)
     {
-        ReadClipboardWithRetry(() =>
+        return ReadClipboardWithRetryAsync(() =>
         {
             writeClipboard();
             return true;
         });
     }
 
-    private static T ReadClipboardWithRetry<T>(Func<T> readClipboard)
+    private static async Task<T> ReadClipboardWithRetryAsync<T>(Func<T> readClipboard)
     {
         for (var attempt = 1; ; attempt++)
         {
@@ -167,13 +132,13 @@ internal static class ClipboardService
             {
                 return readClipboard();
             }
-            catch (ExternalException) when (attempt < ClipboardWriteMaxAttempts)
+            catch (ExternalException) when (attempt < MaxAttempts)
             {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
+                await Task.Delay(RetryDelayMilliseconds);
             }
-            catch (InvalidOperationException) when (attempt < ClipboardWriteMaxAttempts)
+            catch (InvalidOperationException) when (attempt < MaxAttempts)
             {
-                System.Threading.Thread.Sleep(ClipboardWriteRetryDelayMilliseconds);
+                await Task.Delay(RetryDelayMilliseconds);
             }
         }
     }

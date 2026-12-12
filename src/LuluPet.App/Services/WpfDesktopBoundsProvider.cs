@@ -11,6 +11,10 @@ namespace LuluPet.App.Services;
 public sealed class WpfDesktopBoundsProvider : IDesktopBoundsProvider
 {
     private readonly Window _window;
+    private DesktopBounds[]? _cachedBounds;
+    private Matrix _cachedTransform;
+
+    public void Invalidate() => _cachedBounds = null;
 
     public WpfDesktopBoundsProvider(Window window)
     {
@@ -19,6 +23,13 @@ public sealed class WpfDesktopBoundsProvider : IDesktopBoundsProvider
 
     public IReadOnlyList<DesktopBounds> GetScreenBounds()
     {
+        var transform = GetTransformFromDevice();
+        if (_cachedBounds is not null && _cachedTransform == transform)
+        {
+            return _cachedBounds;
+        }
+
+        _cachedTransform = transform;
         var bounds = Forms.Screen.AllScreens
             .Select(screen => ToDesktopBounds(screen.Bounds))
             .Where(static bounds => !bounds.IsEmpty)
@@ -26,7 +37,7 @@ public sealed class WpfDesktopBoundsProvider : IDesktopBoundsProvider
 
         if (bounds.Length > 0)
         {
-            return bounds;
+            return _cachedBounds = bounds;
         }
 
         var fallback = SystemParameters.WorkArea;

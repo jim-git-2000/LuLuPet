@@ -8,7 +8,7 @@ public sealed class ClipboardHistoryStore
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All)
     };
 
     private readonly string _historyPath;
@@ -32,8 +32,8 @@ public sealed class ClipboardHistoryStore
 
         try
         {
-            var json = File.ReadAllText(_historyPath);
-            var items = JsonSerializer.Deserialize<ClipboardHistoryItem?[]>(json, JsonOptions);
+            using var stream = File.OpenRead(_historyPath);
+            var items = JsonSerializer.Deserialize<ClipboardHistoryItem?[]>(stream, JsonOptions);
             var history = new ClipboardHistory();
             history.ReplaceWith(items ?? Array.Empty<ClipboardHistoryItem?>());
             return history.Snapshot();

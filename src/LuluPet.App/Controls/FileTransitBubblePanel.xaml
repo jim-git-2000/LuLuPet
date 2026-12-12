@@ -73,6 +73,8 @@
                          Padding="0"
                          MouseDoubleClick="FileListBox_MouseDoubleClick"
                          PreviewMouseRightButtonUp="FileListBox_PreviewMouseRightButtonUp"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemContainerStyle>

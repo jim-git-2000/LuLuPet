@@ -1,120 +1,89 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using LuluPet.Win32;
-using WpfTextDataFormat = System.Windows.TextDataFormat;
+using WpfClipboard = System.Windows.Clipboard;
+using TextFormat = System.Windows.TextDataFormat;
 
 namespace LuluPet.App.Services;
 
-public sealed class ClipboardMonitor : IDisposable
+internal sealed class ClipboardMonitor : IDisposable
 {
-    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1);
-
+    private readonly DispatcherTimer _timer = new(DispatcherPriority.Background);
     private HwndSource? _source;
-    private DispatcherTimer? _pollTimer;
-    private nint _windowHandle;
-    private bool _isRegisteredFormatListener;
-    private bool _isListening;
+    private bool _registered;
+    private uint _lastSequence;
+    private int _retries;
 
     public event EventHandler<string>? TextChanged;
 
-    public void Start(nint windowHandle)
+    public void Start(nint hwnd)
     {
-        if (windowHandle == nint.Zero || _isListening)
-        {
-            return;
-        }
+        if (_source is not null || hwnd == 0) return;
+        _source = HwndSource.FromHwnd(hwnd);
+        if (_source is null) return;
 
-        _source = HwndSource.FromHwnd(windowHandle);
-        if (_source is null)
-        {
-            return;
-        }
-
-        if (NativeMethods.AddClipboardFormatListener(windowHandle))
-        {
-            _windowHandle = windowHandle;
-            _source.AddHook(WndProc);
-            _isRegisteredFormatListener = true;
-        }
-        else
-        {
-            Debug.WriteLine("Failed to register clipboard format listener.");
-        }
-
-        _pollTimer = new DispatcherTimer(DispatcherPriority.Background)
-        {
-            Interval = PollInterval
-        };
-        _pollTimer.Tick += (_, _) => CaptureCurrentText();
-        _pollTimer.Start();
-
-        _isListening = true;
-        CaptureCurrentText();
-    }
-
-    public void Dispose()
-    {
-        Stop();
-    }
-
-    private void Stop()
-    {
-        if (!_isListening)
-        {
-            return;
-        }
-
-        _pollTimer?.Stop();
-        _pollTimer = null;
-
-        if (_isRegisteredFormatListener)
-        {
-            _source?.RemoveHook(WndProc);
-        }
-
-        if (_isRegisteredFormatListener && _windowHandle != nint.Zero)
-        {
-            NativeMethods.RemoveClipboardFormatListener(_windowHandle);
-        }
-
-        _source = null;
-        _windowHandle = nint.Zero;
-        _isRegisteredFormatListener = false;
-        _isListening = false;
+        _registered = NativeMethods.AddClipboardFormatListener(hwnd);
+        if (_registered) _source.AddHook(WndProc);
+        _timer.Tick += Capture;
+        Schedule(TimeSpan.FromMilliseconds(1));
     }
 
     private nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
     {
         if (msg == NativeMethods.WmClipboardUpdate)
         {
-            CaptureCurrentText();
+            // Leave the window procedure before calling into another clipboard owner.
+            _retries = 0;
+            Schedule(TimeSpan.FromMilliseconds(1));
         }
-
-        return nint.Zero;
+        return 0;
     }
 
-    private void CaptureCurrentText()
+    private void Schedule(TimeSpan delay)
     {
+        _timer.Stop();
+        _timer.Interval = delay;
+        _timer.Start();
+    }
+
+    private void Capture(object? sender, EventArgs e)
+    {
+        _timer.Stop();
+        if (_source is null) return;
+        if (!_registered) Schedule(TimeSpan.FromSeconds(1));
+        var sequence = NativeMethods.GetClipboardSequenceNumber();
+        if (sequence != 0 && sequence == _lastSequence) return;
+
+        string? text;
         try
         {
-            if (!System.Windows.Clipboard.ContainsText(WpfTextDataFormat.UnicodeText))
-            {
-                return;
-            }
-
-            var text = System.Windows.Clipboard.GetText(WpfTextDataFormat.UnicodeText);
-            if (!string.IsNullOrWhiteSpace(text))
-            {
-                TextChanged?.Invoke(this, text);
-            }
+            text = WpfClipboard.ContainsText(TextFormat.UnicodeText)
+                ? WpfClipboard.GetText(TextFormat.UnicodeText) : null;
         }
-        catch (Exception exception) when (exception is ExternalException
-            or InvalidOperationException)
+        catch (Exception ex) when (ex is ExternalException or InvalidOperationException)
         {
-            Debug.WriteLine($"Failed to read clipboard text: {exception.Message}");
+            Debug.WriteLine($"Clipboard unavailable: {ex.Message}");
+            if (_retries++ < 5) Schedule(TimeSpan.FromMilliseconds(25));
+            return;
         }
+
+        _retries = 0;
+        _lastSequence = sequence;
+        if (!string.IsNullOrWhiteSpace(text)) TextChanged?.Invoke(this, text);
+    }
+
+    public void Dispose()
+    {
+        _timer.Stop();
+        _timer.Tick -= Capture;
+        if (_registered && _source is { } source)
+        {
+            source.RemoveHook(WndProc);
+            NativeMethods.RemoveClipboardFormatListener(source.Handle);
+        }
+        _source = null;
+        _registered = false;
     }
 }

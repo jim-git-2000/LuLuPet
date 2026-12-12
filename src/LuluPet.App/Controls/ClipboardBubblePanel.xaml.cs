@@ -34,12 +34,6 @@ public partial class ClipboardBubblePanel : System.Windows.Controls.UserControl
         CountText.Text = message;
     }
 
-    public void ApplyScale(double scale)
-    {
-        Width = 300;
-        Height = 292;
-    }
-
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         CloseRequested?.Invoke(this, EventArgs.Empty);
@@ -56,8 +50,12 @@ public partial class ClipboardBubblePanel : System.Windows.Controls.UserControl
 
     private static string FormatPreview(string text)
     {
-        var preview = text.Replace("\r\n", " ").Replace('\r', ' ').Replace('\n', ' ').Trim();
-        return preview.Length <= 180 ? preview : $"{preview[..180]}...";
+        var trimmed = text.AsSpan().Trim();
+        var preview = trimmed[..Math.Min(trimmed.Length, 362)].ToString()
+            .Replace("\r\n", " ").Replace('\r', ' ').Replace('\n', ' ');
+        if (preview.Length <= 180) return preview;
+        var end = char.IsHighSurrogate(preview[179]) ? 179 : 180;
+        return preview[..end] + "...";
     }
 
     private static string FormatCapturedAt(DateTimeOffset capturedAt)

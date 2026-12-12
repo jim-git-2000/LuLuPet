@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查运行时 PNG 帧，输出含循环接缝的逐帧质量报告；仅需 Pillow。"""
+"""检查运行时 PNG 图层。也可指定旧序列目录检查历史帧和循环接缝。"""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +8,61 @@ from PIL import Image, ImageChops, ImageStat
 ACTIONS = ('idle', 'walk', 'sleep', 'happy', 'eat', 'drag', 'angry', 'surprised')
 
 
+OVERLAYS = {'blink': ((176, 60), (168, 131), ('idle', 'eat')),
+            'chew': ((72, 32), (220, 244), ('eat',))}
+
+
+def inspect_sprites(root):
+    report, errors, masks = {}, [], {}
+    names = (*ACTIONS, *OVERLAYS)
+    for name in names:
+        path = root / f'{name}.png'
+        expected = OVERLAYS[name][0] if name in OVERLAYS else (512, 512)
+        try:
+            with Image.open(path) as frame:
+                if frame.mode != 'RGBA' or frame.size != expected:
+                    errors.append(f'{name}: 必须是 {expected[0]}x{expected[1]} RGBA')
+                    continue
+                alpha = frame.getchannel('A')
+                masks[name] = alpha
+                bounds = alpha.point(lambda a: 255 if a >= 32 else 0).getbbox()
+                green = sum(1 for r, g, b, a in frame.getdata()
+                            if a >= 32 and g > r + 20 and g > b + 20)
+        except (OSError, ValueError) as error:
+            errors.append(f'{name}: 读取失败 {error}')
+            continue
+        if not bounds or alpha.getextrema()[0] != 0:
+            errors.append(f'{name}: 缺少内容或透明背景')
+        elif name in ACTIONS:
+            if bounds[3] != 464 or (name != 'sleep' and bounds[1] != 54):
+                errors.append(f'{name}: 角色顶点或脚底基线不匹配')
+            if bounds[0] < 8 or bounds[2] > 504:
+                errors.append(f'{name}: 角色靠近边缘')
+        if green:
+            errors.append(f'{name}: 仍含绿幕残留')
+        report[name] = {'size': expected, 'bounds': bounds, 'bytes': path.stat().st_size,
+                        'green_pixels': green}
+    for name, (_, (x, y), parents) in OVERLAYS.items():
+        for parent in parents:
+            if name not in masks or parent not in masks:
+                continue
+            mask, base = masks[name], masks[parent]
+            if any(mask.getpixel((i, j)) > 10 and base.getpixel((x+i, y+j)) < 192
+                   for i in range(mask.width) for j in range(mask.height)):
+                errors.append(f'{name}: 表情超出 {parent} 的轮廓')
+    expected_files = {root / f'{name}.png' for name in names}
+    if set(root.rglob('*.png')) - expected_files:
+        errors.append('目录中存在多余的 PNG')
+    return report, errors
+
+
 def inspect(root):
+    if any(root.glob('*.png')):
+        return inspect_sprites(root)
+    return inspect_sequences(root)
+
+
+def inspect_sequences(root):
     report = {}
     errors = []
     manifest_path = root / 'animations.json'
@@ -69,6 +123,10 @@ def main():
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps({'actions': report, 'errors': errors}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for action, entry in report.items():
+        if 'bytes' in entry:
+            print(f"{action}: {entry['size']}，范围 {entry['bounds']}，"
+                  f"{entry['bytes']} 字节，绿边像素 {entry['green_pixels']}")
+            continue
         print(f"{action}: {entry['count']} 帧，最大帧差 {entry['max_difference']:.3f}，"
               f"循环帧差 {entry['loop_difference']:.3f}，绿边像素 {entry['green_pixels']}")
     for error in errors:

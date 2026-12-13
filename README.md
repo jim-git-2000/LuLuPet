@@ -2,16 +2,14 @@
 
 LuluPet 是面向 Windows x64 的桌面宠物。噜噜和噜妹会呼吸、眨眼、散步、睡觉，也会提醒你专注、喝水和起身活动。透明置顶窗口支持拖动和点击穿透，托盘菜单提供设置、教程、开机启动和显示控制。还可以用快捷键打开剪切板历史和文件中转站。
 
-当前源码新增了噜妹、轻互动和角色对白。下方 v1.4.0 下载包仍是上一版。
-
-## [下载 LuluPet v1.4.0](https://github.com/jim-git-2000/LuLuPet/releases/tag/v1.4.0)
+## [下载 LuluPet v1.5.0](https://github.com/jim-git-2000/LuLuPet/releases/tag/v1.5.0)
 
 两个版本功能相同，均适用于 Windows x64，任选一个即可。
 
-- [普通版（推荐）](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.4.0/LuluPet-win-x64-v1.4.0.zip) 自带运行时，不确定电脑环境时选这个。
-- [Lite 精简版](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.4.0/LuluPet-win-x64-v1.4.0-lite.zip) 复用已安装的 .NET 8 Desktop Runtime x64，下载和解压体积更小。
+- [普通版（推荐）](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.5.0/LuluPet-win-x64-v1.5.0.zip) 自带运行时，不确定电脑环境时选这个。
+- [Lite 精简版](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.5.0/LuluPet-win-x64-v1.5.0-lite.zip) 复用已安装的 .NET 8 Desktop Runtime x64，下载和解压体积更小。
 
-升级时先从托盘退出旧版，将新包完整解压到新目录。需要沿用设置时，用旧版的 `settings.json` 替换新目录中的默认文件。两个版本共用本地历史和陪伴记录，建议一次只运行一个版本。详见[版本说明](docs/releases/v1.4.0.md)。
+升级时先从托盘退出旧版，将新包完整解压到新目录。需要沿用设置时，用旧版的 `settings.json` 替换新目录中的默认文件。两个版本共用本地历史和陪伴记录，建议一次只运行一个版本。详见[版本说明](docs/releases/v1.5.0.md)。
 
 ## 动作预览
 

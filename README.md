@@ -2,6 +2,15 @@
 
 LuluPet 是面向 Windows x64 的桌面宠物。噜噜会呼吸、眨眼、散步、睡觉，也会提醒你专注、喝水和起身活动。透明置顶窗口支持拖动和点击穿透，托盘菜单提供设置、教程、开机启动和显示控制。还可以用快捷键打开剪切板历史和文件中转站。
 
+## [下载 LuluPet v1.4.0](https://github.com/jim-git-2000/LuLuPet/releases/tag/v1.4.0)
+
+两个版本功能相同，均适用于 Windows x64，任选一个即可。
+
+- [普通版（推荐）](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.4.0/LuluPet-win-x64-v1.4.0.zip) 自带运行时，不确定电脑环境时选这个。
+- [Lite 精简版](https://github.com/jim-git-2000/LuLuPet/releases/download/v1.4.0/LuluPet-win-x64-v1.4.0-lite.zip) 复用已安装的 .NET 8 Desktop Runtime x64，下载和解压体积更小。
+
+升级时先从托盘退出旧版，将新包完整解压到新目录。需要沿用设置时，用旧版的 `settings.json` 替换新目录中的默认文件。两个版本共用本地历史和陪伴记录，建议一次只运行一个版本。详见[版本说明](docs/releases/v1.4.0.md)。
+
 ## 动作预览
 
 下载仓库后，在浏览器中打开[动作预览页](docs/animation-preview/index.html)，可以切换八个动作，慢放、暂停、单步、镜像或更换背景。页面从本地加载图片与动作数据。角色沿用原有轮廓、橘子头饰、橙色短裤和各动作表情，修饰了边缘、高光与接触阴影。[图片来源和修饰提示词](docs/animation-preview/artwork.md)列出了每个图层的用途。
@@ -274,7 +283,7 @@ git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
 
-远端已存在的标签不要重复创建或移动。当前 `v1.2.0` 标签指向功能提交 `9b4f2bc`；其后的 `915363f` 仅补充 README、发布说明和验收记录。
+远端已存在的标签不要重复创建或移动。历次更新见[发布说明](docs/releases/)。
 
 回滚策略：
 

@@ -99,14 +99,15 @@ internal static class Program
                 throw new InvalidOperationException("PetSprite failed to initialize DirectComposition.");
             }
 
+            foreach (var character in Enum.GetValues<PetCharacter>())
             foreach (var action in Enum.GetValues<PetAction>())
             {
-                if (!sprite.TryPlay(action)) throw new InvalidOperationException($"Missing action {action}");
+                if (!sprite.TryPlay(action, character)) throw new InvalidOperationException($"Missing action {action}");
                 sprite.SetFacing((int)action % 2 == 0);
                 sprite.Width = sprite.Height = (int)action % 2 == 0 ? 210 : 300;
                 await Task.Delay(100);
                 sprite.CheckDevice();
-                if (sprite.Motion?.Action != action || sprite.UsesCompositor != native)
+                if (sprite.Motion?.Character != character || sprite.Motion.Action != action || sprite.UsesCompositor != native)
                     throw new InvalidOperationException($"Playback failed for {action} on {renderer}.");
                 if (!native) VerifyWpfPixels(sprite);
             }

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LuluPet.Core.Behavior;
+using LuluPet.Core.Animation;
 
 namespace LuluPet.Core.Dialogues;
 
@@ -13,6 +14,8 @@ public sealed class DialogueLineProvider
         "Time for a tiny break."
     };
 
+    private readonly Dictionary<(PetCharacter, string), IReadOnlyList<string>> _groups = new();
+    private readonly Queue<string> _recent = new();
     private readonly IPetRandom _random;
     private readonly IReadOnlyList<string> _lines;
 
@@ -42,7 +45,37 @@ public sealed class DialogueLineProvider
         return _lines[_random.NextInt(0, _lines.Count)];
     }
 
-    private static IReadOnlyList<string> LoadLines(string linesPath, IReadOnlyList<string> fallbackLines)
+    public string GetLine(PetCharacter character, PetAction action, int hour)
+    {
+        var key = action.ToString().ToLowerInvariant();
+        if (action == PetAction.Idle)
+        {
+            var roll = _random.NextDouble();
+            if (roll < 0.08) key = "friend";
+            else if (roll < 0.55) key = hour switch
+            {
+                >= 6 and < 11 => "morning",
+                >= 11 and < 14 => "noon",
+                >= 14 and < 18 => "afternoon",
+                >= 18 and < 23 => "evening",
+                _ => "late"
+            };
+        }
+
+        var pool = _groups.GetValueOrDefault((character, key)) ?? _lines;
+        if (pool.Count == 0) return string.Empty;
+        // Relax the oldest exclusion first for small gesture-specific groups.
+        var choices = pool.Where(line => !_recent.Contains(line)).ToArray();
+        var history = _recent.ToArray();
+        var selected = choices.Length > 0
+            ? choices[_random.NextInt(0, choices.Length)]
+            : pool.MinBy(line => Array.LastIndexOf(history, line))!;
+        if (_recent.Count == 5) _recent.Dequeue();
+        _recent.Enqueue(selected);
+        return selected;
+    }
+
+    private IReadOnlyList<string> LoadLines(string linesPath, IReadOnlyList<string> fallbackLines)
     {
         try
         {
@@ -53,7 +86,20 @@ public sealed class DialogueLineProvider
 
             using var stream = File.OpenRead(linesPath);
             using var document = JsonDocument.Parse(stream);
-            var lines = ReadLines(document.RootElement);
+            var root = document.RootElement;
+            foreach (var character in Enum.GetValues<PetCharacter>())
+            {
+                if (root.ValueKind != JsonValueKind.Object ||
+                    !root.TryGetProperty(character.ToString().ToLowerInvariant(), out var groups) ||
+                    groups.ValueKind != JsonValueKind.Object) continue;
+                foreach (var group in groups.EnumerateObject())
+                {
+                    if (group.Value.ValueKind != JsonValueKind.Array) continue;
+                    var pool = NormalizeLines(ReadStringArray(group.Value));
+                    if (pool.Count > 0) _groups[(character, group.Name)] = pool;
+                }
+            }
+            var lines = ReadLines(root);
             var normalizedLines = NormalizeLines(lines);
             return normalizedLines.Count > 0 ? normalizedLines : NormalizeLines(fallbackLines);
         }

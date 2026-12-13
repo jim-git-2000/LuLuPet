@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>噜噜的动作图鉴 · LuluPet</title>
+<title>双角色动作图鉴 · LuluPet</title>
 <style>
 :root{color-scheme:light;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;--ink:#3b2f22;--muted:#786e61;--line:#e6dfd2;--orange:#dd6320}
 *{box-sizing:border-box}
@@ -50,21 +50,36 @@ footer{margin-top:19px;color:var(--muted);font-size:13px;line-height:1.7}
 kbd{font:inherit;background:white;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 @media(max-width:790px){.book{grid-template-columns:1fr;gap:14px}nav{grid-template-columns:repeat(4,1fr);gap:8px}.card img{width:65px;height:65px}.card small{display:none}canvas{width:min(80%,360px)}main{padding:20px 15px}.key{display:none}}
 @media(max-width:490px){.brand{font-size:18px;gap:8px}h1{display:none}.surface button{padding:5px 10px}.stage{min-height:265px}.card{padding:6px;font-size:14px}.card img{width:56px;height:56px}.scrub{padding:16px 12px}.controls button{padding:7px}.group{gap:1px}.stage label{left:14px;top:13px}}
+nav{grid-template-columns:repeat(3,1fr);gap:8px}
+.card{padding:6px 2px;font-size:14px}
+.card img{width:58px;height:58px}
+.card small{display:none}
+canvas{touch-action:none;cursor:grab}
+.roles{display:flex;gap:8px;align-items:center;margin-bottom:15px;flex-wrap:wrap}
+.roles button{background:white;border:1px solid var(--line);display:flex;align-items:center;padding:0 16px 0 6px}
+.roles img{width:58px;height:58px}
+.roles span{font-size:13px;color:var(--muted)}
+#speech{text-align:center;min-height:22px;font-size:15px;margin:12px 0}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="brand"><b>LuluPet</b><h1>噜噜的动作图鉴</h1></div>
+<div class="brand"><b>LuluPet</b><h1>双角色动作图鉴</h1></div>
 <div class="group surface" aria-label="预览背景">
 <button data-bg="" aria-pressed="true">浅色</button>
 <button data-bg="dark" aria-pressed="false">深色</button>
 <button data-bg="grid" aria-pressed="false">棋盘格</button>
 </div>
 </header>
+<div class="roles">
+<button id="lulu"><img alt="">噜噜</button><button id="lumei"><img alt="">噜妹</button>
+<span>试试摸头、戳肚子、长按抱抱、拖放、双击或右键投喂</span>
+</div>
 <div class="book">
 <section class="viewer" aria-label="动作预览">
 <div class="stage" id="stage"><label for="seek" id="now"></label><canvas width="512" height="512">请使用支持 Canvas 的浏览器。</canvas><output id="pos" for="seek"></output></div>
+<output id="speech" aria-live="polite"></output>
 <div class="scrub">
 <input type="range" id="seek" min="0" value="0" aria-label="当前帧">
 <div class="controls">
@@ -81,9 +96,13 @@ kbd{font:inherit;background:white;border:1px solid var(--line);border-radius:5px
 <script>
 'use strict';
 const $=q=>document.querySelector(q);
-const names={idle:'待机',walk:'行走',sleep:'睡觉',happy:'开心',eat:'进食',drag:'拖拽',angry:'生气',surprised:'惊讶'};
+const names={idle:'待机',walk:'行走',sleep:'睡觉',happy:'开心',eat:'进食',drag:'拖拽',angry:'生气',surprised:'惊讶',
+  headpat:'摸头',bellypoke:'戳肚子',hug:'抱抱',land:'落地',stretch:'伸懒腰',yawn:'哈欠',
+  lookaround:'左顾右盼',wave:'挥手',hop:'蹦跳',doze:'打盹'};
 const ctx=$('canvas').getContext('2d'), seek=$('#seek'), images={}, params=new URLSearchParams(location.search);
 let clip, frame=0, mirrored=false, running=false, last=0, request;
+let role=params.get('character')==='lumei'?'lumei':'lulu';
+const findClip=name=>clips.find(item=>item.character===role && item.name===name);
 function imageFor(texture){
   if(images[texture])return images[texture];
   if(texture){
@@ -136,6 +155,8 @@ function play(on){
 }
 function select(item,at=0){
   clip=item; frame=Math.max(0,Math.floor(at)||0)%clip.count;last=0;
+  const pool=dialogue[role][item.name];
+  $('#speech').textContent=pool?pool[Math.floor(Math.random()*pool.length)]:'… z Z';
   seek.max=clip.count-1;
   $('#now').textContent=names[item.name]+' · '+item.seconds+' 秒';
   for(const card of document.querySelectorAll('.card'))card.setAttribute('aria-pressed',card.dataset.name===item.name);
@@ -148,16 +169,56 @@ async function load(){
       imageFor(layer.texture);
       layer.values=new Float32Array(Uint8Array.from(atob(layer.track),ch=>ch.charCodeAt(0)).buffer);
     }
+    if(item.character!=='lulu')continue;
     const card=document.createElement('button');
     card.className='card';card.dataset.name=item.name;
-    const img=imageFor(item.name+'.png');img.alt='';
+    const img=document.createElement('img');img.alt='';
     card.appendChild(img);
     const caption=document.createElement('span');caption.textContent=names[item.name];
     const length=document.createElement('small');length.textContent=item.seconds+' 秒';caption.appendChild(length);card.appendChild(caption);
-    card.onclick=()=>select(item); $('nav').appendChild(card);
+    card.onclick=()=>select(findClip(item.name)); $('nav').appendChild(card);
   }
   await Promise.all(Object.values(images).filter(im=>im.decode).map(im=>im.decode()));
-  select(clips.find(item=>item.name===params.get('action'))||clips[0],Number(params.get('frame')));
+  function switchTo(character){
+    role=character;
+    for(const key of ['lulu','lumei']){
+      $('#'+key).setAttribute('aria-pressed',role===key);
+      $('#'+key+' img').src=imageFor(key==='lulu'?'idle.png':'lumei/idle.png').src;
+    }
+    for(const card of document.querySelectorAll('.card'))
+      card.firstChild.src=imageFor(findClip(card.dataset.name).layers[0].texture).src;
+    select(findClip(clip?.name || params.get('action')) || findClip('idle'),clip?frame:Number(params.get('frame')));
+  }
+  switchTo(role);
+  const pet=$('canvas');
+  let press, hold, click;
+  function cancel(){
+    clearTimeout(hold);clearTimeout(click);press=null;
+  }
+  for(const key of ['lulu','lumei'])$('#'+key).onclick=()=>{cancel();switchTo(key)};
+  function react(name){select(findClip(name));play(true)}
+  pet.oncontextmenu=e=>{e.preventDefault();cancel();react('eat')};
+  pet.onpointerdown=e=>{
+    if(e.button!==0)return;
+    cancel();pet.setPointerCapture(e.pointerId);
+    press={x:e.clientX,y:e.clientY};
+    hold=setTimeout(()=>{press=null;react('hug')},800);
+  };
+  pet.onpointermove=e=>{
+    if(!press||press.drag||Math.max(Math.abs(e.clientX-press.x),Math.abs(e.clientY-press.y))<4)return;
+    clearTimeout(hold);press.drag=true;react('drag');
+  };
+  pet.onpointercancel=cancel;
+  pet.onpointerup=e=>{
+    if(!press)return;
+    const box=pet.getBoundingClientRect(), x=(press.x-box.left)*512/box.width, y=(press.y-box.top)*512/box.height;
+    const drag=press.drag;cancel();
+    if(drag)return react('land');
+    const action=x>=105&&x<=407&&y>=12&&y<222?'headpat':
+      x>=166&&x<=346&&y>=298&&y<=416?'bellypoke':Math.random()<.5?'happy':'surprised';
+    click=setTimeout(()=>react(action),400);
+  };
+  pet.ondblclick=()=>{cancel();react('angry')};
   play(!params.has('frame')&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
   $('#toggle').onclick=()=>play(!running);
   $('#mirror').onclick=()=>{mirrored=!mirrored;$('#mirror').setAttribute('aria-pressed',mirrored);draw()};

@@ -20,6 +20,7 @@ public partial class MainWindow
     private void ShowToolPanel(ToolPanelKind panel)
     {
         if (_settings.Interaction.ClickThrough) return;
+        CancelDrag();
         DetachToolPanel();
         if (!_movement.IsOnLap) HideSpeechBubble();
 
@@ -75,7 +76,7 @@ public partial class MainWindow
             var reminder = _reminderScheduler.SetPomodoroEnabled(enabled);
             if (reminder is not null)
             {
-                RecordInteraction(reminder.InteractionType, reminder.Message);
+                RecordInteraction(reminder.InteractionType, reminder.Message.Replace("噜噜", CharacterName));
                 ShowReminder(reminder);
             }
             SaveSettings();

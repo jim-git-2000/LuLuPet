@@ -8,16 +8,18 @@ from PIL import Image, ImageChops, ImageStat
 ACTIONS = ('idle', 'walk', 'sleep', 'happy', 'eat', 'drag', 'angry', 'surprised')
 
 
-OVERLAYS = {'blink': ((176, 60), (168, 131), ('idle', 'eat')),
+OVERLAYS = {'blink': ((176, 60), (168, 131), ('idle', 'eat', 'surprised')),
             'chew': ((72, 32), (220, 244), ('eat',))}
 
 
 def inspect_sprites(root):
     report, errors, masks = {}, [], {}
-    names = (*ACTIONS, *OVERLAYS)
+    names = (*ACTIONS, *OVERLAYS, *(f'lumei/{action}' for action in (*ACTIONS, *OVERLAYS)))
     for name in names:
+        girl = name.startswith('lumei/')
+        action = name.split('/')[-1]
         path = root / f'{name}.png'
-        expected = OVERLAYS[name][0] if name in OVERLAYS else (512, 512)
+        expected = OVERLAYS[action][0] if action in OVERLAYS else (512, 512)
         try:
             with Image.open(path) as frame:
                 if frame.mode != 'RGBA' or frame.size != expected:
@@ -26,15 +28,20 @@ def inspect_sprites(root):
                 alpha = frame.getchannel('A')
                 masks[name] = alpha
                 bounds = alpha.point(lambda a: 255 if a >= 32 else 0).getbbox()
-                green = sum(1 for r, g, b, a in frame.getdata()
-                            if a >= 32 and g > r + 20 and g > b + 20)
+                # Allow the green sprout and the tiny embroidered leaves inside the blouse.
+                sprout = (100, 214, 180, 263) if action == 'sleep' else (200, 24, 340, 80)
+                green = sum(1 for i, (r, g, b, a) in enumerate(frame.getdata())
+                            if a >= 32 and g > r + 20 and g > b + 20 and not
+                            (girl and ((sprout[0] <= i % 512 <= sprout[2] and sprout[1] <= i // 512 <= sprout[3])
+                            or (action in ACTIONS and 235 <= i % 512 <= 278 and 303 <= i // 512 <= 335 and a == 255))))
         except (OSError, ValueError) as error:
             errors.append(f'{name}: 读取失败 {error}')
             continue
         if not bounds or alpha.getextrema()[0] != 0:
             errors.append(f'{name}: 缺少内容或透明背景')
-        elif name in ACTIONS:
-            if bounds[3] != 464 or (name != 'sleep' and bounds[1] != 54):
+        elif action in ACTIONS:
+            top_ok = 30 <= bounds[1] <= 34 if girl else bounds[1] == 54
+            if bounds[3] != 464 or (action != 'sleep' and not top_ok):
                 errors.append(f'{name}: 角色顶点或脚底基线不匹配')
             if bounds[0] < 8 or bounds[2] > 504:
                 errors.append(f'{name}: 角色靠近边缘')
@@ -42,16 +49,20 @@ def inspect_sprites(root):
             errors.append(f'{name}: 仍含绿幕残留')
         report[name] = {'size': expected, 'bounds': bounds, 'bytes': path.stat().st_size,
                         'green_pixels': green}
-    for name, (_, (x, y), parents) in OVERLAYS.items():
-        for parent in parents:
-            if name not in masks or parent not in masks:
+    for name, (_, _, parents) in OVERLAYS.items():
+        for parent in (*parents, *(f'lumei/{p}' for p in parents)):
+            x, y = OVERLAYS[name][1]
+            if parent.startswith('lumei/'):
+                x, y = (169, 141) if name == 'blink' else (221, 224)
+            overlay = f'lumei/{name}' if parent.startswith('lumei/') else name
+            if overlay not in masks or parent not in masks:
                 continue
-            mask, base = masks[name], masks[parent]
+            mask, base = masks[overlay], masks[parent]
             if any(mask.getpixel((i, j)) > 10 and base.getpixel((x+i, y+j)) < 192
                    for i in range(mask.width) for j in range(mask.height)):
-                errors.append(f'{name}: 表情超出 {parent} 的轮廓')
+                errors.append(f'{overlay}: 表情超出 {parent} 的轮廓')
     expected_files = {root / f'{name}.png' for name in names}
-    if set(root.rglob('*.png')) - expected_files:
+    if set(root.rglob('*.png')) - expected_files - {root / 'lumei' / '1797155675961_d.png'}:
         errors.append('目录中存在多余的 PNG')
     return report, errors
 

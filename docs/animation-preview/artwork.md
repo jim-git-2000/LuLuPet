@@ -1,4 +1,4 @@
-# 噜噜的图片和修饰提示词
+# 噜噜和噜妹的图片与修饰提示词
 
 图片由内置 ImageGen 根据项目原图做透明背景修饰。角色保留金黄色身体、橙色短裤、头顶带梗的小橘子、圆耳朵、大口鼻部和深色眼睛。主要改动是减少轮廓锯齿和边缘杂色，整理高光、柔和阴影和眼睛的反光。
 
@@ -24,10 +24,40 @@ Use case: identity-preserve. Image 1 is the edit target, a transparent 512x512 P
 | [walk.png](../../assets/pet/walk.png) | 保留向右行走的视角、转头和前后摆臂方向，两脚分开。 |
 | [happy.png](../../assets/pet/happy.png) | 正面举起两臂，张嘴笑，保留原有眼神。 |
 | [surprised.png](../../assets/pet/surprised.png) | 略抬双手，睁大眼睛，保留小圆嘴。 |
-| [drag.png](../../assets/pet/drag.png) | 保留歪头、低垂手臂和有些委屈的眉眼与嘴角。 |
+| [drag.png](../../assets/pet/drag.png) | 去掉眉毛，保留歪头、低垂手臂和委屈的波浪嘴。 |
 | [angry.png](../../assets/pet/angry.png) | 双手叉腰，眼神收紧、嘴角下压，保留两脚站距。 |
 | [sleep.png](../../assets/pet/sleep.png) | 向左侧卧，闭眼，手臂垫在头部下面。鼻泡由程序单独绘制。 |
 | [eat.png](../../assets/pet/eat.png) | 双手捧着原图里的橘瓣，睁眼微笑，保留分瓣纹理。 |
 | [blink.png](../../assets/pet/blink.png) 和 [chew.png](../../assets/pet/chew.png) | 以修好的进食图为底图，只把两眼改为自然闭合的弧线，嘴微张、轻轻咀嚼。保持橘瓣、手部、头部和光影固定。 |
 
-主图均为 512 × 512 RGBA。闭眼局部图为 176 × 60，左上角坐标为 (168, 131)。咀嚼局部图为 72 × 32，左上角坐标为 (220, 244)。可在[动作预览页](index.html)中用深色与浅色背景检查边缘和衔接。
+主图均为 512 × 512 RGBA。噜噜的闭眼局部图为 176 × 60，左上角坐标为 (168, 131)。咀嚼局部图为 72 × 32，左上角坐标为 (220, 244)。可在[动作预览页](index.html)中用深色与浅色背景检查边缘和衔接。
+
+## 噜妹与新版拖拽动作
+
+噜妹参考[野餐照片右侧的角色](../../assets/pet/lumei/1797155675961_d.png)。这张参考图只用于设计，发布包和单文件预览只包含运行时贴图。内置 ImageGen 先生成正面站姿，再以站姿为参考绘制各个姿态。保留亮黑圆眼、白色荷叶帽、橘子小芽、绣花上衣、奶白蓬蓬裤和雏菊凉鞋。开心动作采用短圆手和小笑嘴。
+
+[噜妹目录](../../assets/pet/lumei/)包含八张主图及独立的眨眼、咀嚼贴图。站姿按 430 像素高导出，鞋底对齐画布第 464 行。闭眼图的左上角为 (169, 141)，嘴部为 (221, 224)，腿部从裤脚附近的第 397 行开始摆动。睡姿按 420 像素宽导出。
+
+### 站姿提示词
+
+```text
+Extract and faithfully recreate ONLY the little yellow character on the RIGHT in this picnic reference as a single high quality transparent desktop pet sprite. Rotate her upright standing straight, front facing orthographic view, arms slightly out to sides, tiny feet apart, same short baby proportions. Match the right character's silhouette, gentle picnic pastel colors and soft warm matte flocked collectible toy finish. Oversized round golden butter yellow head wider than body, two tiny round ears, large sweet round glossy nearly black eyes with tiny white glints and very narrow white rim, NO blue irises, no eyebrows. Large softly rounded smooth warm apricot muzzle blends into cheeks, tiny delicate curved closed smile, no nostrils. Ivory ruffled scallop bonnet around face, orange with white ring and green two leaves on top. Tiny pale blush pink top with white round collar, tiny pink bow and embroidered peach flowers, fine ruffled hem, fluffy cream bloomer shorts with lace elastic frills and tiny yellow feet in pastel pink and ivory sandals with tiny daisy. Hands empty. Keep her plump little toddler body and short arms just as pictured. Head including sprout is 58% height. Cozy soft diffused studio light, polished 3D, crisp edges. Full body centered on transparent square with margin. No scene, no blanket, no shadow, no other character, no fruit in hands, no words.
+```
+
+### 动作提示词
+
+开心图在初稿和站姿的基础上缩短了手臂，缩小了嘴型。其他动作沿用相同的角色描述，按动作切换姿态和道具。以下为开心图、行走图和局部表情原图的提示词。
+
+```text
+Edit image 1 for a joyful hug pose. Replace BOTH long thin outstretched arms with the exact same short chubby rounded mitten-like paws as image 2, raised and angled up in a happy little V, reaching out past the sides of the head a little. Cute tiny round paddle paws, NO individual human fingers. Smile open mouth with a tiny pink tongue, a little smaller smile. Keep all other design, eye positions, outfit, framing, body, face, texture and shape identical. Full body complete with sandals and sprout. No ground or shadow. Transparent.
+
+Edit this exact transparent desktop pet sprite. Walking toward viewer, feet parallel flat level and apart, one little arm swung forward and other back, head slightly turned toward screen right, sweet closed smile. Preserve precise character identity, proportions, size, all details of this pink floral top and ivory shorts and sandals, bonnet, sprout orange, texture, soft light, perfectly smooth golden muzzle without nostrils. Full body including shoes and sprout with clear transparent margins, nothing clipped, one isolated sprite, no background, no ground shadow, no text.
+
+Edit this exact transparent desktop pet sprite. Exactly same upright idle pose and position, only close both eyes into two curved thin brown lines, tiny open smiling mouth showing a little pink tongue. No hands near face. Preserve precise character identity, proportions, size, all details of this pink floral top and ivory shorts and sandals, bonnet, sprout orange, texture, soft light, perfectly smooth golden muzzle without nostrils. Full body including shoes and sprout with clear transparent margins, nothing clipped, one isolated sprite, no background, no ground shadow, no text.
+```
+
+噜噜拖拽图的修改提示词如下。
+
+```text
+Precise minimal restoration. Erase ONLY the two tiny brown eyebrow lines above the eyes and fill those pixels with smooth matching golden forehead skin. NO eyebrows left. Preserve every other pixel as closely as possible including the tilted head, wiggly mouth, ears, eyes, hanging arms, body and feet, orange, orange shorts, soft shading, exact framing, transparent background. One full body sprite. No ground or shadow.
+```

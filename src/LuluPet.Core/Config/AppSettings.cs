@@ -33,6 +33,8 @@ public sealed class WindowSettings
 
 public sealed class AppearanceSettings
 {
+    public string Character { get; set; } = "lulu";
+
     public double Scale { get; set; } = 1.0;
 
     public double Opacity { get; set; } = 1.0;

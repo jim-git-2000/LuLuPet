@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows.Media.Imaging;
 using LuluPet.App.Controls;
 using LuluPet.Core;
+using LuluPet.Core.Animation;
 using LuluPet.Core.Behavior;
 using LuluPet.Win32;
 using Forms = System.Windows.Forms;
@@ -22,12 +23,48 @@ public partial class MainWindow
     private readonly Forms.ToolStripMenuItem _walkModeMenuItem;
     private readonly Forms.ToolStripMenuItem _autoStartMenuItem;
 
+    private readonly Forms.ToolStripMenuItem _luluItem = new("噜噜");
+    private readonly Forms.ToolStripMenuItem _lumeiItem = new("噜妹");
+    private PetCharacter Character => _settings.Appearance.Character == "lumei" ? PetCharacter.Lumei : PetCharacter.Lulu;
+    private string CharacterName => Character == PetCharacter.Lumei ? "噜妹" : "噜噜";
+
+    private void SwitchCharacter(PetCharacter next)
+    {
+        if (Character == next) return;
+        CancelDrag();
+        var action = _movement.IsOnLap ? PetAction.Walk : StateAction;
+        if (!PetImage.TryPlay(action, next)) return;
+        _interactionTimer.Stop();
+        MissingAssetFallback.Visibility = System.Windows.Visibility.Collapsed;
+        _settings.Appearance.Character = next.ToString().ToLowerInvariant();
+        if (_lapMessage != null)
+        {
+            _lapMessage = _lapMessage.Replace("噜噜", CharacterName).Replace("噜妹", CharacterName);
+            ShowSpeech(_lapMessage, autoHide: false);
+        }
+        else if (action == PetAction.Walk && IsVisible)
+        {
+            _movement.Resume();
+            ShowSpeech(Line(action), autoHide: false);
+        }
+        else HideSpeechBubble();
+        ScheduleStateTick();
+        SaveSettings();
+        UpdateTrayMenuState();
+    }
+
     private Forms.NotifyIcon CreateNotifyIcon()
     {
         var exitMenuItem = new Forms.ToolStripMenuItem("退出", null, (_, _) => ExitApplication());
         var contextMenu = new Forms.ContextMenuStrip();
         contextMenu.Items.Add(_showMenuItem);
         contextMenu.Items.Add(_hideMenuItem);
+        var characters = new Forms.ToolStripMenuItem("切换角色");
+        _luluItem.Click += (_, _) => SwitchCharacter(PetCharacter.Lulu);
+        _lumeiItem.Click += (_, _) => SwitchCharacter(PetCharacter.Lumei);
+        characters.DropDownItems.Add(_luluItem);
+        characters.DropDownItems.Add(_lumeiItem);
+        contextMenu.Items.Add(characters);
         contextMenu.Items.Add(_settingsMenuItem);
         contextMenu.Items.Add(_tutorialMenuItem);
         contextMenu.Items.Add(new Forms.ToolStripSeparator());
@@ -156,6 +193,8 @@ public partial class MainWindow
 
     private void UpdateTrayMenuState()
     {
+        _luluItem.Checked = Character == PetCharacter.Lulu;
+        _lumeiItem.Checked = Character == PetCharacter.Lumei;
         _showMenuItem.Enabled = !IsVisible;
         _hideMenuItem.Enabled = IsVisible;
         _clickThroughMenuItem.Checked = _settings.Interaction.ClickThrough;
@@ -280,7 +319,7 @@ public partial class MainWindow
 
         try
         {
-            _notifyIcon.Text = _companionTracker.FormatTrayText();
+            _notifyIcon.Text = _companionTracker.FormatTrayText().Replace("噜噜", CharacterName);
         }
         catch (Exception exception) when (exception is ArgumentException
             or InvalidOperationException)

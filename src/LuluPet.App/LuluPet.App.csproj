@@ -44,8 +44,9 @@
              CopyToOutputDirectory="PreserveNewest"
              ExcludeFromSingleFile="true"
              CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\..\assets\pet\*.png"
-             Link="Assets\pet\%(Filename)%(Extension)"
+    <Content Include="..\..\assets\pet\**\*.png"
+             Exclude="..\..\assets\pet\lumei\1797155675961_d.png"
+             Link="Assets\pet\%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest"
              ExcludeFromSingleFile="true"
              CopyToPublishDirectory="PreserveNewest" />

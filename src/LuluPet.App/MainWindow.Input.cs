@@ -11,7 +11,27 @@ namespace LuluPet.App;
 
 public partial class MainWindow
 {
-    private const double DragThreshold = 4;
+    private readonly System.Windows.Threading.DispatcherTimer _holdTimer = new() { Interval = PetInteractions.Hold };
+    private readonly System.Windows.Threading.DispatcherTimer _clickTimer = new();
+    private PetAction? _hit;
+    private bool _hugged;
+
+    private void InitializeGestures()
+    {
+        _clickTimer.Tick += (_, _) =>
+        {
+            _clickTimer.Stop();
+            HandlePetClick(_hit);
+        };
+        _holdTimer.Tick += (_, _) =>
+        {
+            _holdTimer.Stop();
+            if (!_isPotentialDrag || _isDraggingWindow || Mouse.LeftButton != MouseButtonState.Pressed) return;
+            _hugged = true;
+            Respond(PetAction.Hug, "hug");
+        };
+    }
+
     private Point _dragStartScreenPoint;
     private Point _dragStartWindow;
     private DpiScale _dragDpi;
@@ -24,9 +44,11 @@ public partial class MainWindow
         base.OnMouseLeftButtonDown(e);
         if (e.Handled || e.ButtonState != MouseButtonState.Pressed || ToolPanelHost.IsMouseOver) return;
 
+        var doubleClick = _clickTimer.IsEnabled && e.ClickCount >= 2;
+        _clickTimer.Stop();
         StopScreenLap();
         var onPet = PetImage.IsMouseOver;
-        if (e.ClickCount >= 2 && onPet)
+        if (doubleClick && onPet)
         {
             CancelDrag();
             HandlePetDoubleClick();
@@ -39,7 +61,16 @@ public partial class MainWindow
         _dragDpi = VisualTreeHelper.GetDpi(this);
         _dragStartedOnPet = onPet;
         _isPotentialDrag = CaptureMouse();
-        if (_isPotentialDrag) _movement.Pause();
+        if (_isPotentialDrag)
+        {
+            _movement.Pause();
+            if (onPet)
+            {
+                var point = e.GetPosition(PetImage);
+                _hit = PetInteractions.Hit(point.X, point.Y, PetImage.ActualWidth, PetImage.ActualHeight, PetImage.IsMirrored);
+                _holdTimer.Start();
+            }
+        }
         ScheduleStateTick();
         e.Handled = true;
     }
@@ -48,6 +79,7 @@ public partial class MainWindow
     {
         base.OnMouseRightButtonUp(e);
         if (e.Handled || !PetImage.IsMouseOver || _isPotentialDrag) return;
+        _clickTimer.Stop();
         TriggerEat();
         e.Handled = true;
     }
@@ -68,10 +100,13 @@ public partial class MainWindow
         var dy = delta.Y / _dragDpi.DpiScaleY;
         if (!_isDraggingWindow)
         {
-            if (Math.Abs(dx) < DragThreshold && Math.Abs(dy) < DragThreshold) return;
+            if (Math.Abs(dx) < PetInteractions.DragThreshold && Math.Abs(dy) < PetInteractions.DragThreshold) return;
+            _holdTimer.Stop();
+            if (_hugged) return;
             _isDraggingWindow = true;
             _interactionTimer.Stop();
             TryPlay(PetAction.Drag);
+            if (!_reminderVisible) ShowSpeech(Line(PetAction.Drag));
         }
 
         var x = _dragStartWindow.X + dx;
@@ -84,9 +119,13 @@ public partial class MainWindow
     {
         base.OnMouseLeftButtonUp(e);
         if (!_isPotentialDrag) return;
-        var click = !_isDraggingWindow && _dragStartedOnPet;
-        CancelDrag();
-        if (click) HandlePetClick();
+        var click = !_isDraggingWindow && !_hugged && _dragStartedOnPet;
+        CancelDrag(land: _isDraggingWindow);
+        if (click)
+        {
+            _clickTimer.Interval = TimeSpan.FromMilliseconds(System.Windows.Forms.SystemInformation.DoubleClickTime);
+            _clickTimer.Start();
+        }
         e.Handled = true;
     }
 
@@ -96,19 +135,28 @@ public partial class MainWindow
         if (_isPotentialDrag && !IsMouseCaptured) CancelDrag();
     }
 
-    private void CancelDrag()
+    private void CancelDrag(bool land = false)
     {
+        _clickTimer.Stop();
+        _holdTimer.Stop();
+        _hugged = false;
         if (!_isPotentialDrag) return;
         var dragged = _isDraggingWindow;
         _isPotentialDrag = _isDraggingWindow = _dragStartedOnPet = false;
         if (IsMouseCaptured) ReleaseMouseCapture();
         if (dragged)
         {
-            PlayStateAnimation();
             SaveWindowPosition();
+            if (land && TryPlay(PetAction.Land))
+            {
+                RecordInteraction("land", _reminderVisible ? null : ShowSpeech(Line(PetAction.Land)));
+                StartInteractionTimer();
+                return;
+            }
+            PlayStateAnimation();
         }
 
-        if (_stateMachine.CurrentState == PetState.Walk) _movement.Resume();
+        if (!_interactionTimer.IsEnabled && _stateMachine.CurrentState == PetState.Walk) _movement.Resume();
         ScheduleStateTick();
     }
 

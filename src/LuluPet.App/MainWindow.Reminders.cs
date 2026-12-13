@@ -31,7 +31,7 @@ public partial class MainWindow
         // Record all events, then show one message and start the lap only once.
         foreach (var reminder in due)
         {
-            RecordInteraction(reminder.InteractionType, reminder.Message);
+            RecordInteraction(reminder.InteractionType, reminder.Message.Replace("噜噜", CharacterName));
         }
         var message = due.Count == 1 ? due[0].Message : string.Concat(due.Select(r => r.Message));
         ShowReminder(due[0] with { Message = message });

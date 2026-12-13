@@ -10,11 +10,12 @@ while (root is not null && !File.Exists(Path.Combine(root.FullName, "LuluPet.sln
 if (root is null) throw new DirectoryNotFoundException("Run from the LuluPet checkout.");
 var folder = Path.Combine(root.FullName, "docs", "animation-preview");
 var assets = Path.Combine(root.FullName, "assets", "pet");
-var clips = Enum.GetValues<PetAction>().Select(action =>
+var clips = Enum.GetValues<PetCharacter>().SelectMany(character => Enum.GetValues<PetAction>().Select(action =>
 {
-    var motion = PetMotion.For(action);
+    var motion = PetMotion.For(action, character);
     return new
     {
+        character = character.ToString().ToLowerInvariant(),
         name = action.ToString().ToLowerInvariant(),
         seconds = motion.Duration.TotalSeconds,
         count = motion.SampleCount,
@@ -26,14 +27,18 @@ var clips = Enum.GetValues<PetAction>().Select(action =>
             track = Convert.ToBase64String(MemoryMarshal.AsBytes(motion.CreateTrack(layer).AsSpan()))
         })
     };
-});
+})).ToArray();
 const string prefix = "const clips = ";
 var json = JsonSerializer.Serialize(clips);
-var js = prefix + json + ";\n";
+var dialogue = JsonNode.Parse(File.ReadAllText(Path.Combine(root.FullName, "assets", "dialogues", "lines.json")));
+var speech = "const dialogue = " + dialogue!.ToJsonString() + ";";
+var js = speech + "\n" + prefix + json + ";\n";
 var dataPath = Path.Combine(folder, "motions.js");
 if (args.Contains("--check"))
 {
-    var saved = File.ReadAllText(dataPath).TrimEnd();
+    var lines = File.ReadAllLines(dataPath);
+    if (lines.Length != 2 || lines[0] != speech) throw new InvalidDataException("Regenerate the dialogue preview.");
+    var saved = lines[1];
     if (!saved.StartsWith(prefix, StringComparison.Ordinal) || !saved.EndsWith(';')
         || !SameTracks(saved[prefix.Length..^1], json))
         throw new InvalidDataException("Regenerate the preview tracks with tools/LuluPet.MotionPreview.");
@@ -42,8 +47,10 @@ if (args.Contains("--check"))
 }
 
 File.WriteAllText(dataPath, js);
-var images = Directory.GetFiles(assets, "*.png").Order()
-    .ToDictionary(path => Path.GetFileName(path), path => "data:image/png;base64," + Convert.ToBase64String(File.ReadAllBytes(path)));
+var images = clips.SelectMany(clip => clip.layers).Select(layer => layer.texture)
+    .OfType<string>().Distinct().Order()
+    .ToDictionary(name => name, name => "data:image/png;base64," +
+        Convert.ToBase64String(File.ReadAllBytes(Path.Combine(assets, name))));
 var page = File.ReadAllText(Path.Combine(folder, "index.html"))
     .Replace("<script src=\"motions.js\"></script>", "<script>" + js + "const embedded = " + JsonSerializer.Serialize(images) + ";</script>");
 var output = Directory.CreateDirectory(Path.Combine(root.FullName, "publish"));

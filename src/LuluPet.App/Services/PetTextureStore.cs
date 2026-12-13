@@ -38,7 +38,7 @@ internal sealed class PetTextureStore
             }
 
             // Idle and eat share the same expression, including its two rasterized masks.
-            if (layer.IsExpression && _current?.Find(layer) is { } shared)
+            if (_current?.Find(layer) is { } shared)
             {
                 layers.Add((layer, shared));
                 continue;
@@ -70,7 +70,7 @@ internal sealed class PetTextureStore
             layers.Add((layer, layer.Mask is { } mask ? ClipEyelids(source, mask) : source));
         }
 
-        _previous = _current;
+        _previous = _current?.Motion.Character == motion.Character ? _current : null;
         _current = new SpriteSet(motion, layers);
         return _current;
     }

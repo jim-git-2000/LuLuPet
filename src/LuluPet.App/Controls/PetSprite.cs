@@ -48,12 +48,14 @@ public sealed class PetSprite : FrameworkElement, IDisposable
     public string Renderer => _scene is null ? "WPF" : _scene.UsesWarp ? "DirectComposition-WARP" : "DirectComposition";
     public event Action? RendererChanged;
 
-    public bool TryPlay(PetAction action)
+    public bool IsMirrored => _mirror;
+
+    public bool TryPlay(PetAction action, PetCharacter character = PetCharacter.Lulu)
     {
         if (_disposed || !Enum.IsDefined(action)) return false;
         try
         {
-            _sprites = _textures.Load(PetMotion.For(action));
+            _sprites = _textures.Load(PetMotion.For(action, character));
         }
         catch (Exception ex) when (PetTextureStore.IsLoadError(ex))
         {

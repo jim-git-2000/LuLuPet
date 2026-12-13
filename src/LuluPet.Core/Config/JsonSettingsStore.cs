@@ -84,6 +84,7 @@ public sealed class JsonSettingsStore
             normalized.Window.Top = 650;
         }
 
+        normalized.Appearance.Character = normalized.Appearance.Character == "lumei" ? "lumei" : "lulu";
         normalized.Appearance.Scale = ClampFinite(
             normalized.Appearance.Scale,
             min: 0.3,

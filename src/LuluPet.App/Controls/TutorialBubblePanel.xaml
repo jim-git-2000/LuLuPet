@@ -49,6 +49,9 @@
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
+                    <TextBlock Text="角色与互动" FontWeight="SemiBold" Foreground="#FF5A3A18" Margin="0,0,0,8" />
+                    <TextBlock Text="托盘里选「切换角色」，下次会记住你选的噜噜或噜妹。点头摸摸，戳肚子逗逗，按住 0.8 秒抱抱。拖动后松手看落地，双击看跺脚，右键喂橘子。"
+                               TextWrapping="Wrap" Foreground="#FF6B4B21" Margin="0,0,0,12" />
                     <TextBlock Text="快捷键"
                                FontWeight="SemiBold"
                                Foreground="#FF5A3A18"
@@ -64,7 +67,7 @@
                                TextWrapping="Wrap"
                                Foreground="#FF6B4B21"
                                Margin="0,4,0,0" />
-                    <TextBlock Text="W：让噜噜进入 Walk 状态。"
+                    <TextBlock Text="W：开始散步。"
                                TextWrapping="Wrap"
                                Foreground="#FF6B4B21"
                                Margin="0,4,0,0" />
@@ -81,7 +84,7 @@
                                FontWeight="SemiBold"
                                Foreground="#FF5A3A18"
                                Margin="0,0,0,8" />
-                    <TextBlock Text="复制文本后，噜噜会记录最近 100 条文本。打开 C 面板后点击任意条目，会把该文本重新写回系统剪切板。剪切板历史只保存在本次运行中。"
+                    <TextBlock Text="复制文本后，桌宠会记录最近 100 条文本。打开 C 面板后点击任意条目，会把该文本重新写回系统剪切板。剪切板历史保存在本地，重启后恢复。"
                                TextWrapping="Wrap"
                                Foreground="#FF6B4B21"
                                Margin="0,0,0,14" />

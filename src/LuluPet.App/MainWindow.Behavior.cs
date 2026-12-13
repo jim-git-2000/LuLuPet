@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using System.Windows.Media.Animation;
 using LuluPet.Core.Animation;
 using LuluPet.Core.Behavior;
 using LuluPet.Core.Reminders;
@@ -10,9 +11,12 @@ namespace LuluPet.App;
 
 public partial class MainWindow
 {
-    private const string WalkSpeechText = "（桌面巡逻中）";
-    private const string AngrySpeechText = "人，再敲打你哦！";
-    private const string EatSpeechText = "开饭啦！";
+    private readonly DispatcherTimer _trickTimer = new();
+    private readonly IPetRandom _random = new SystemPetRandom();
+    private PetAction? _lastTrick;
+    private bool _reminderVisible;
+    private int _speechVersion;
+    private string Line(PetAction action) => _dialogueLineProvider.GetLine(Character, action, DateTime.Now.Hour);
     private readonly PetStateMachine _stateMachine = new();
     private readonly DispatcherTimer _stateTimer = new();
     private readonly Stopwatch _stateClock = new();
@@ -25,6 +29,15 @@ public partial class MainWindow
 
     private void InitializeBehavior()
     {
+        InitializeGestures();
+        _trickTimer.Tick += (_, _) =>
+        {
+            ScheduleTrick();
+            if (!CanChat()) return;
+            _lastTrick = PetInteractions.NextTrick(_lastTrick, _random);
+            PlayInteraction(_lastTrick.Value, PetAction.Idle);
+            ShowSpeech(Line(_lastTrick.Value));
+        };
         _stateMachine.AllowAutomaticWalk = _settings.Interaction.WalkMode;
         _stateMachine.StateChanged += (_, args) =>
         {
@@ -41,6 +54,7 @@ public partial class MainWindow
         {
             _interactionTimer.Stop();
             PlayStateAnimation();
+            if (_stateMachine.CurrentState == PetState.Walk && !_isPotentialDrag) _movement.Resume();
             ScheduleStateTick();
         };
         _stateTimer.Tick += (_, _) =>
@@ -72,19 +86,35 @@ public partial class MainWindow
         _stateTimer.Start();
     }
 
+    private bool CanChat() => IsVisible && !_isExitRequested && !_movement.IsOnLap &&
+        _stateMachine.CurrentState == PetState.Idle && !_interactionTimer.IsEnabled &&
+        !_isPotentialDrag && !_clickTimer.IsEnabled && _activeToolPanel == ToolPanelKind.None &&
+        SpeechBubble.Visibility != Visibility.Visible;
+
+    private void ScheduleTrick()
+    {
+        _trickTimer.Stop();
+        if (!IsVisible || _isExitRequested) return;
+        _trickTimer.Interval = TimeSpan.FromSeconds(_random.NextInt(45, 121));
+        _trickTimer.Start();
+    }
+
     private void ResumeBehavior()
     {
         ScheduleStateTick();
         _periodicSpeechTimer.Start();
+        ScheduleTrick();
         if (_movement.IsOnLap || _stateMachine.CurrentState == PetState.Walk)
         {
             _movement.Resume();
-            ShowSpeech(_lapMessage ?? WalkSpeechText, autoHide: false);
+            ShowSpeech(_lapMessage ?? Line(PetAction.Walk), autoHide: false);
         }
     }
 
     private void PauseBehavior()
     {
+        CancelDrag();
+        _trickTimer.Stop();
         _movement.Pause();
         _stateTimer.Stop();
         _stateClock.Stop();
@@ -100,6 +130,7 @@ public partial class MainWindow
 
     private void ForceState(PetState state)
     {
+        _clickTimer.Stop();
         _interactionTimer.Stop();
         StopScreenLap(restore: false);
         _stateClock.Reset();
@@ -113,25 +144,27 @@ public partial class MainWindow
         PlayStateAnimation();
         if (state != PetState.Walk) return;
         _movement.BeginWalk();
-        ShowSpeech(WalkSpeechText, autoHide: false);
+        if (!_reminderVisible) ShowSpeech(Line(PetAction.Walk), autoHide: false);
     }
 
     private bool TryPlay(PetAction action)
     {
-        if (!PetImage.TryPlay(action)) return false;
+        if (!PetImage.TryPlay(action, Character)) return false;
         MissingAssetFallback.Visibility = Visibility.Collapsed;
         return true;
     }
 
+    private PetAction StateAction => _stateMachine.CurrentState switch
+    {
+        PetState.Sleep => PetAction.Sleep,
+        PetState.Walk => PetAction.Walk,
+        _ => PetAction.Idle
+    };
+
     private void PlayStateAnimation()
     {
         if (_isDraggingWindow || _movement.IsOnLap || _interactionTimer.IsEnabled) return;
-        var action = _stateMachine.CurrentState switch
-        {
-            PetState.Sleep => PetAction.Sleep,
-            PetState.Walk => PetAction.Walk,
-            _ => PetAction.Idle
-        };
+        var action = StateAction;
         if (TryPlay(action) || (action != PetAction.Idle && TryPlay(PetAction.Idle))
             || (action != PetAction.Walk && TryPlay(PetAction.Walk))
             || (action != PetAction.Sleep && TryPlay(PetAction.Sleep))) return;
@@ -155,33 +188,41 @@ public partial class MainWindow
             return;
         }
 
+        StartInteractionTimer();
+    }
+
+    private void StartInteractionTimer()
+    {
         _interactionTimer.Interval = PetImage.Motion!.Duration;
         _interactionTimer.Start();
         ScheduleStateTick();
     }
 
-    private void HandlePetClick()
+    private void Respond(PetAction action, string kind)
     {
-        if (Random.Shared.Next(2) == 0) PlayInteraction(PetAction.Happy, PetAction.Surprised);
-        else PlayInteraction(PetAction.Surprised, PetAction.Happy);
-        RecordInteraction("click", ShowRandomSpeech());
+        PlayInteraction(action, action == PetAction.Happy ? PetAction.Surprised : PetAction.Happy);
+        RecordInteraction(kind, _reminderVisible ? null : ShowSpeech(Line(action)));
     }
 
-    private void TriggerEat()
+    private void HandlePetClick(PetAction? hit)
     {
-        PlayInteraction(PetAction.Eat, PetAction.Happy);
-        RecordInteraction("feed", ShowSpeech(EatSpeechText));
+        var action = hit ?? (_random.NextInt(0, 2) == 0 ? PetAction.Happy : PetAction.Surprised);
+        Respond(action, action switch
+        {
+            PetAction.HeadPat => "head_pat",
+            PetAction.BellyPoke => "belly_poke",
+            _ => "click"
+        });
     }
 
-    private void HandlePetDoubleClick()
-    {
-        PlayInteraction(PetAction.Angry, PetAction.Surprised);
-        RecordInteraction("double_click", ShowSpeech(AngrySpeechText));
-    }
+    private void TriggerEat() => Respond(PetAction.Eat, "feed");
+
+    private void HandlePetDoubleClick() => Respond(PetAction.Angry, "double_click");
 
     private void ShowReminder(ReminderEvent reminder)
     {
         CancelDrag();
+        reminder = reminder with { Message = reminder.Message.Replace("噜噜", CharacterName) };
         if (reminder.Kind is ReminderKind.PomodoroFocusDone or ReminderKind.PomodoroRestDone
             or ReminderKind.Water or ReminderKind.Stand)
         {
@@ -199,10 +240,10 @@ public partial class MainWindow
             }
         }
 
-        ShowSpeech(reminder.Message);
         var action = Enum.TryParse<PetAction>(reminder.PreferredAction, out var preferred)
             ? preferred : PetAction.Happy;
         PlayInteraction(action, PetAction.Happy);
+        ShowSpeech(reminder.Message, reminder: true);
     }
 
     private void EndScreenLap()
@@ -210,7 +251,7 @@ public partial class MainWindow
         var message = _lapMessage;
         _lapMessage = null;
         ForceState(PetState.Idle);
-        if (message is not null) ShowSpeech(message);
+        if (message is not null) ShowSpeech(message, reminder: true);
     }
 
     private void StopScreenLap(bool restore = true)
@@ -228,25 +269,29 @@ public partial class MainWindow
             Path.Combine(AppContext.BaseDirectory, "Assets", "ui", "bubble_default.png"));
         _periodicSpeechTimer.Tick += (_, _) =>
         {
-            if (!_movement.IsOnLap && !_isWalkSpeechVisible && !_isDraggingWindow
-                && !_interactionTimer.IsEnabled && _activeToolPanel == ToolPanelKind.None)
-                ShowRandomSpeech();
+            if (CanChat()) ShowSpeech(Line(PetAction.Idle));
         };
-        _bubbleHideTimer.Tick += (_, _) => HideSpeechBubble();
+        _bubbleHideTimer.Tick += (_, _) =>
+        {
+            _bubbleHideTimer.Stop();
+            var version = _speechVersion;
+            var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(180));
+            fade.Completed += (_, _) =>
+            {
+                if (version == _speechVersion) HideSpeechBubble();
+            };
+            SpeechBubble.BeginAnimation(OpacityProperty, fade);
+        };
     }
 
-    private string? ShowRandomSpeech()
+    private string ShowSpeech(string line, bool autoHide = true, bool reminder = false)
     {
-        var line = _dialogueLineProvider.GetRandomLine();
-        return string.IsNullOrWhiteSpace(line) || line.Trim() is WalkSpeechText or AngrySpeechText or EatSpeechText
-            ? null : ShowSpeech(line);
-    }
-
-    private string ShowSpeech(string line, bool autoHide = true)
-    {
-        _isWalkSpeechVisible = !autoHide && line == WalkSpeechText;
+        _speechVersion++;
+        _reminderVisible = reminder || _movement.IsOnLap;
+        _isWalkSpeechVisible = !autoHide && !_movement.IsOnLap;
         SpeechBubble.SetText(line);
         SpeechBubble.Visibility = Visibility.Visible;
+        SpeechBubble.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(140)));
         _bubbleHideTimer.Stop();
         if (autoHide) _bubbleHideTimer.Start();
         return line;
@@ -254,8 +299,11 @@ public partial class MainWindow
 
     private void HideSpeechBubble()
     {
+        _speechVersion++;
+        _reminderVisible = false;
         _bubbleHideTimer.Stop();
         _isWalkSpeechVisible = false;
         SpeechBubble.Visibility = Visibility.Collapsed;
+        SpeechBubble.BeginAnimation(OpacityProperty, null);
     }
 }

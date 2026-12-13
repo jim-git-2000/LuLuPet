@@ -22,7 +22,7 @@ class SpriteChecks(unittest.TestCase):
     def test_runtime_layers_match_standing_baseline_and_face_masks(self):
         report, errors = inspect(self.root)
         self.assertEqual([], errors)
-        self.assertEqual(set(ACTIONS) | set(OVERLAYS), set(report))
+        self.assertEqual(set(ACTIONS) | set(OVERLAYS) | {'lumei/' + name for name in (*ACTIONS, *OVERLAYS)}, set(report))
         self.assertTrue(all(entry['green_pixels'] == 0 for entry in report.values()))
 
     def test_rejects_a_shifted_sprite_a_missing_layer_and_extra_files(self):

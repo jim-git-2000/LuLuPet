@@ -11,8 +11,8 @@ $required = @(
     'LuluPet.exe', 'LuluPet.Composition.dll', 'settings.json', 'release-metadata.json',
     'Assets/icons/app.ico', 'Assets/ui/bubble_default.png', 'Assets/dialogues/lines.json'
 )
-$required += @('idle', 'walk', 'sleep', 'happy', 'eat', 'drag', 'angry', 'surprised', 'blink', 'chew') |
-    ForEach-Object { "Assets/pet/$_.png" }
+$poses = @('idle', 'walk', 'sleep', 'happy', 'eat', 'drag', 'angry', 'surprised', 'blink', 'chew')
+$required += $poses | ForEach-Object { "Assets/pet/$_.png", "Assets/pet/lumei/$_.png" }
 
 if ((Get-Item $exe).Length -lt 1MB) { throw "$exe is suspiciously small" }
 Get-FileHash $exe -Algorithm SHA256 | Out-File "$exe.sha256.txt" -Encoding utf8
@@ -42,7 +42,7 @@ try {
     foreach ($entry in $required) {
         if ($entry -notin $names) { throw "$entry missing from $zipPath" }
     }
-    if (($names | Where-Object { $_ -like 'Assets/pet/*.png' }).Count -ne 10) {
+    if (($names | Where-Object { $_ -like 'Assets/pet/*.png' }).Count -ne (2 * $poses.Count)) {
         throw "Wrong animation asset count in $zipPath"
     }
 } finally {

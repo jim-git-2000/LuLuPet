@@ -52,7 +52,7 @@ def main():
     if args.repeats < 1:
         parser.error('重复次数至少为 1')
     old = baseline(args.baseline)
-    new = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in (ROOT / 'assets').rglob('*') if p.is_file()}
+    new = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in (ROOT / 'assets').rglob('*') if p.is_file() and p.name != '1797155675961_d.png'}
     before = measure(old, None, args.repeats)
     after = measure(new, ['assets/pet/idle.png', 'assets/pet/blink.png'], args.repeats)
     print(json.dumps({

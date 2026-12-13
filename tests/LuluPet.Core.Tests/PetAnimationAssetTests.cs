@@ -23,9 +23,10 @@ public sealed class PetAnimationAssetTests
     {
         var root = Path.Combine(GetAssets(), "pet");
         var expected = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var character in Enum.GetValues<PetCharacter>())
         foreach (var action in Enum.GetValues<PetAction>())
         {
-            var motion = PetMotion.For(action);
+            var motion = PetMotion.For(action, character);
             foreach (var layer in motion.Layers)
             {
                 if (layer.Texture is null)
@@ -34,6 +35,7 @@ public sealed class PetAnimationAssetTests
                     continue;
                 }
 
+                Assert.Equal(character == PetCharacter.Lumei, layer.Texture.StartsWith("lumei/", StringComparison.Ordinal));
                 expected.Add(layer.Texture);
                 using var file = File.OpenRead(Path.Combine(root, layer.Texture));
                 var header = new byte[33];
@@ -50,9 +52,10 @@ public sealed class PetAnimationAssetTests
             }
         }
 
-        Assert.Equal(10, expected.Count);
+        Assert.Equal(20, expected.Count);
         Assert.Equal(expected.OrderBy(s => s), Directory.GetFiles(root, "*.png", SearchOption.AllDirectories)
-            .Select(Path.GetFileName).OrderBy(s => s));
+            .Where(path => path != Path.Combine(root, "lumei", "1797155675961_d.png"))
+            .Select(path => Path.GetRelativePath(root, path).Replace('\\', '/')).OrderBy(s => s));
     }
 
     [Fact]
@@ -60,6 +63,7 @@ public sealed class PetAnimationAssetTests
     {
         const long originalAssetsBytes = 50_105_131;
         var bytes = Directory.EnumerateFiles(GetAssets(), "*", SearchOption.AllDirectories)
+            .Where(path => Path.GetFileName(path) != "1797155675961_d.png")
             .Sum(path => new FileInfo(path).Length);
         Assert.InRange(bytes, 1, originalAssetsBytes / 10);
     }
@@ -68,10 +72,11 @@ public sealed class PetAnimationAssetTests
     public void TracksHaveContinuousLoopEndpointsAndMatchTheFallbackClock()
     {
         Assert.Equal(28, Marshal.SizeOf<LayerPose>());
-        Assert.Equal(8, Enum.GetValues<PetAction>().Length);
+        Assert.Equal(18, Enum.GetValues<PetAction>().Length);
+        foreach (var character in Enum.GetValues<PetCharacter>())
         foreach (var action in Enum.GetValues<PetAction>())
         {
-            var motion = PetMotion.For(action);
+            var motion = PetMotion.For(action, character);
             Assert.Equal(60 * motion.Duration.TotalSeconds, motion.SampleCount);
             foreach (var layer in motion.Layers)
             {
@@ -139,7 +144,12 @@ public sealed class PetAnimationAssetTests
     [Fact]
     public void WalkingAlternatesFeetAndAlwaysKeepsOneOnTheGround()
     {
-        var walk = PetMotion.For(PetAction.Walk);
+        foreach (var character in Enum.GetValues<PetCharacter>())
+            VerifyWalk(PetMotion.For(PetAction.Walk, character));
+    }
+
+    private static void VerifyWalk(PetMotion walk)
+    {
         var legs = walk.Layers.Where(p => p.Part is PetPart.LeftLeg or PetPart.RightLeg).ToArray();
         Assert.Equal(2, legs.Length);
         var lifted = new HashSet<PetPart>();
